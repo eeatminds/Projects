@@ -14,7 +14,7 @@ The phone number on every creative is **+91 99640 06920**, taken from rnsnursing
 | `gnm` | G.N.M | GNM for 12th pass-outs | Jharkhand, Tripura, Nagaland | Aug–Oct |
 | `neet` | NEET score not enough for MBBS? | NEET backup | Assam, Manipur, Kerala | Apr–Jul |
 | `campus` | Study B.Sc Nursing & GNM | Recognition proof | West Bengal, Assam | All year |
-| `fee` | One fee. Zero capitation. | All-in price | West Bengal, Jharkhand | All year |
+| `fee` | One fee. No surprises. | All-in price | West Bengal, Jharkhand | All year |
 | `par` | Dear Parents, your daughter is safe | Distance feels safe | All (parents 35–55) | All year |
 | `car` | From Murudeshwar to Ireland | Career path | Kerala, Manipur | All year |
 | `reel` | 23 s campus Reel | Awareness | All | All year |
@@ -47,8 +47,8 @@ The phone number on every creative is **+91 99640 06920**, taken from rnsnursing
 - **Description:** INC approved · RGUHS affiliated
 
 ### fee · One fee
-- **Primary text:** One fee covers tuition, hostel, food and exams. Zero capitation, no hidden charges, and easy instalments. WhatsApp "FEE" to get the full 2027 fee sheet for B.Sc Nursing and GNM.
-- **Headline:** One Fee. Zero Capitation.
+- **Primary text:** One fee covers tuition, hostel, food and exams, with no hidden charges and easy instalments. WhatsApp "FEE" to get the full 2027 fee sheet for B.Sc Nursing and GNM.
+- **Headline:** One Fee. Everything Included.
 - **Description:** WhatsApp "FEE" for the fee sheet
 
 ### par · Parents
