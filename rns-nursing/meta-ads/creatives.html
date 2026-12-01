@@ -6,143 +6,228 @@
 <title>RNS Meta Ad Creatives</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800;1,900&family=Kaushan+Script&display=swap" rel="stylesheet">
 <!--
-  Meta ad creative templates for RNS College of Nursing (English set).
-  Render one creative:  creatives.html?id=01&size=fd   (size: sq 1080x1080 | fd 1080x1350 | st 1080x1920)
+  Poster-style Meta ad creatives for RNS College of Nursing (English).
+  Preview one:  creatives.html?id=bsc&size=fd     sizes: sq 1080x1080 | fd 1080x1350 | st 1080x1920
   render.mjs screenshots every id x size into out/en/.
+  PHONE / WHATSAPP below is the number on rnsnursingcollege.com. Swap it for the head-office WhatsApp line if different.
 -->
 <style>
 :root{
-  --navy:#011A41; --navy-2:#0A2B5E; --slate:#273244; --orange:#FF6501; --orange-2:#FF8A3D;
-  --paper:#FFFFFF; --mist:#EEF2F9; --muted:#5B6B86; --soft:#C5D0E4; --line:rgba(255,255,255,.16);
+  --navy:#011A41; --navy2:#062B66; --blue:#0B4DA2; --orange:#FF6501; --orange2:#FF8A00; --red:#E3262B;
+  --yellow:#FFC72C; --gold:#F5B700; --green:#1DB954; --wa:#25D366; --ink:#0B1530; --mist:#EAF1FB; --white:#fff;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#d9dde5}
-body{font-family:'Open Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-em{font-style:normal;color:var(--orange)}
+html,body{background:#cfd4dd}
+body{font-family:Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.anton{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px}
 
-/* ---------- frame + sizes ---------- */
-.cr{position:relative;overflow:hidden;width:1080px;background:var(--navy);color:#fff}
-.cr.sq{height:1080px;--ph:430px;--bt:44px;--px:60px;--pb:52px;--h1:70px;--sub:29px;--li:28px;--gap:22px}
-.cr.fd{height:1350px;--ph:590px;--bt:48px;--px:64px;--pb:64px;--h1:84px;--sub:32px;--li:31px;--gap:30px}
-.cr.st{height:1920px;--ph:680px;--bt:290px;--px:68px;--pb:380px;--h1:92px;--sub:34px;--li:33px;--gap:34px}
+/* ---------- frame ---------- */
+.cr{position:relative;overflow:hidden;width:1080px;color:#fff;background:var(--navy)}
+.sq{height:1080px;--k:.84;--top:34px;--bot:0px}
+.fd{height:1350px;--k:1;--top:40px;--bot:0px}
+.st{height:1920px;--k:1.04;--top:240px;--bot:300px}
+.layer{position:absolute;inset:0}
+.stack{position:absolute;left:0;right:0;top:var(--top);bottom:var(--bot);display:flex;flex-direction:column;align-items:stretch;z-index:5}
+.fill{flex:1;min-height:0;position:relative}
+.px{padding-left:56px;padding-right:56px}
+.st .px{padding-left:64px;padding-right:64px}
 
-/* ---------- photo ---------- */
-.photo{position:absolute;left:0;top:0;width:100%;height:calc(var(--ph) + 60px);background-size:cover;background-position:var(--pos,center)}
-.photo::after{content:'';position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(1,26,65,.55) 0%,rgba(1,26,65,0) 22%,rgba(1,26,65,0) 70%,rgba(1,26,65,.35) 100%)}
+/* ---------- header ---------- */
+.hdr{display:flex;align-items:center;gap:calc(18px*var(--k));padding:0 56px}
+.hdr .lg{flex:none;width:calc(104px*var(--k));height:calc(104px*var(--k));border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);border:4px solid var(--gold)}
+.hdr .lg img{width:84%;height:84%;object-fit:contain}
+.hdr b{display:block;font-weight:900;font-size:calc(40px*var(--k));letter-spacing:.5px;line-height:1;text-transform:uppercase}
+.hdr small{display:block;margin-top:calc(8px*var(--k));font-weight:700;font-size:calc(19px*var(--k));letter-spacing:1.2px;text-transform:uppercase;opacity:.9}
+.hdr.dark{color:var(--navy)} .hdr.dark small{color:var(--orange)} .c-fee .hdr.dark small{color:var(--navy);opacity:.75}
+.hdr .sp{flex:1}
 
-/* ---------- brand pill + tag ---------- */
-.brand{position:absolute;z-index:3;left:var(--px);top:var(--bt);display:flex;align-items:center;gap:16px;
-  background:#fff;border-radius:999px;padding:9px 30px 9px 9px;color:var(--navy);box-shadow:0 10px 30px rgba(1,26,65,.25)}
-.brand img{width:66px;height:66px;border-radius:50%;object-fit:contain;background:#fff;padding:3px}
-.brand b{display:block;font-family:Jost;font-weight:700;font-size:27px;line-height:1.05}
-.brand small{display:block;font-size:18px;font-weight:600;color:var(--muted);margin-top:3px;letter-spacing:.2px}
-.tag{position:absolute;z-index:3;right:var(--px);top:calc(var(--bt) + 10px);background:var(--orange);color:#fff;
-  font-family:Jost;font-weight:700;font-size:24px;letter-spacing:1.6px;text-transform:uppercase;padding:16px 26px;border-radius:999px;
-  box-shadow:0 10px 30px rgba(255,101,1,.35)}
+/* ---------- ribbon / tags ---------- */
+.ribbon{position:relative;display:inline-block;align-self:center;padding:calc(14px*var(--k)) calc(54px*var(--k));
+  background:linear-gradient(180deg,#FF2E2E,#C8101A);transform:skewX(-10deg);border:5px solid #fff;border-radius:14px;
+  box-shadow:0 10px 0 #7A0A10, 0 22px 40px rgba(0,0,0,.35)}
+.ribbon span{display:block;transform:skewX(10deg);font-family:Anton;font-size:calc(96px*var(--k));line-height:1;letter-spacing:2px;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.tagy{display:inline-flex;align-items:center;gap:12px;align-self:center;background:var(--yellow);color:var(--navy);font-family:Anton;font-size:calc(50px*var(--k));letter-spacing:1px;padding:calc(8px*var(--k)) calc(30px*var(--k));border-radius:12px;box-shadow:0 8px 0 #B98900}
+.chip{display:inline-flex;align-items:center;gap:10px;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;font-size:calc(24px*var(--k));padding:calc(12px*var(--k)) calc(24px*var(--k));border-radius:999px}
+.chip.red{background:var(--red);color:#fff}
+.chip.wh{background:#fff;color:var(--navy)}
 
-/* ---------- content panel ---------- */
-.panel{position:absolute;z-index:2;left:0;right:0;bottom:0;top:var(--ph);background:var(--navy);
-  border-radius:46px 46px 0 0;padding:52px var(--px) var(--pb);display:flex;flex-direction:column;gap:var(--gap)}
-.sq .panel{padding-top:40px}
-.eyebrow{font-family:Jost;font-weight:600;font-size:25px;letter-spacing:3.2px;text-transform:uppercase;color:var(--orange-2);display:flex;align-items:center;gap:14px}
-.eyebrow::before{content:'';width:44px;height:4px;border-radius:2px;background:var(--orange)}
-h1{font-family:Jost;font-weight:700;font-size:var(--h1);line-height:1.02;letter-spacing:-1.2px;margin-top:-6px;text-wrap:balance}
-.sub{font-size:var(--sub);line-height:1.42;color:var(--soft);text-wrap:pretty}
-.sub b{color:#fff}
+/* ---------- seals ---------- */
+.seals{display:flex;justify-content:center;gap:calc(26px*var(--k))}
+.seal{width:calc(168px*var(--k));height:calc(168px*var(--k));filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
 
-/* bullets */
-.bullets{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:20px 30px}
-.st .bullets.one{grid-template-columns:1fr}
-.bullets li{display:flex;align-items:center;gap:16px;font-size:var(--li);font-weight:600;line-height:1.25}
-.ic{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:rgba(255,101,1,.18);color:var(--orange-2)}
-.ic svg{width:32px;height:32px}
-.sq .ic{width:46px;height:46px;border-radius:14px}.sq .ic svg{width:25px;height:25px}
+/* ---------- CTA bar ---------- */
+.cta{position:relative;display:flex;align-items:center;gap:calc(22px*var(--k));background:#fff;color:var(--navy);padding:calc(22px*var(--k)) 48px;border-top:8px solid var(--orange)}
+.cta .wa{flex:none;width:calc(104px*var(--k));height:calc(104px*var(--k));border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 0 #149a45}
+.cta .wa svg{width:62%;height:62%}
+.cta .num{flex:1;min-width:0}
+.cta .num small{display:block;font-weight:900;font-size:calc(23px*var(--k));letter-spacing:2px;text-transform:uppercase;color:var(--orange)}
+.cta .num b{display:block;font-family:Anton;font-weight:400;font-size:calc(72px*var(--k));line-height:1.02;letter-spacing:1px;white-space:nowrap}
+.btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--yellow);color:var(--navy);font-family:Anton;font-size:calc(42px*var(--k));letter-spacing:1px;padding:calc(18px*var(--k)) calc(30px*var(--k));border-radius:16px;box-shadow:0 9px 0 #B98900,0 16px 30px rgba(0,0,0,.25);white-space:nowrap}
+.btn svg{width:calc(40px*var(--k));height:calc(40px*var(--k))}
+.btn.or{background:var(--orange);color:#fff;box-shadow:0 9px 0 #A84000,0 16px 30px rgba(0,0,0,.25)}
+.addr{display:flex;justify-content:center;align-items:center;gap:14px;background:var(--navy);color:#fff;font-weight:700;font-size:calc(21px*var(--k));letter-spacing:1px;padding:calc(12px*var(--k)) 20px;text-transform:uppercase}
+.addr i{width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.sq .addr{display:none}
+.st .cta{border-radius:30px;margin:0 40px;border:none;box-shadow:0 20px 50px rgba(0,0,0,.35);flex-wrap:wrap;row-gap:22px;padding:28px 36px 34px}
+.st .cta .btn{flex-basis:100%;font-size:52px;padding:22px}
+.st .addr{position:absolute;left:0;right:0;bottom:-170px;background:none;z-index:6}
+.st.c-gnm .addr,.st.c-par .addr,.st.c-fee .addr{color:var(--navy)}
 
-/* course cards */
-.courses{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.course{border:1.5px solid var(--line);background:rgba(255,255,255,.06);border-radius:26px;padding:26px 28px}
-.course b{display:block;font-family:Jost;font-weight:700;font-size:42px;line-height:1.05}
-.course span{display:block;margin-top:10px;font-size:24px;color:var(--soft);line-height:1.35}
-.course i{font-style:normal;display:inline-block;margin-top:14px;font-family:Jost;font-weight:600;font-size:22px;color:var(--orange-2);letter-spacing:1px;text-transform:uppercase}
-.sq .course{padding:20px 24px}.sq .course b{font-size:36px}.sq .course span{font-size:22px;margin-top:6px}.sq .course i{margin-top:8px;font-size:20px}
+/* ---------- misc ---------- */
+.ticks{list-style:none;display:grid;gap:calc(14px*var(--k))}
+.ticks li{display:flex;align-items:center;gap:calc(16px*var(--k));font-weight:800;font-size:calc(31px*var(--k));line-height:1.2}
+.ticks li::before{content:'';flex:none;width:calc(40px*var(--k));height:calc(40px*var(--k));border-radius:50%;
+  background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/64% no-repeat}
+.burst{position:absolute;z-index:7;display:grid;place-items:center;text-align:center}
+.burst svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 16px rgba(0,0,0,.3))}
+.burst div{position:relative;font-family:Anton;line-height:1.02;letter-spacing:.5px}
+.cut{position:absolute;z-index:3;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.outline{filter:drop-shadow(6px 0 0 #fff) drop-shadow(-6px 0 0 #fff) drop-shadow(0 -6px 0 #fff) drop-shadow(0 24px 30px rgba(0,0,0,.4))}
+.dots{background-image:radial-gradient(rgba(255,255,255,.16) 2.2px,transparent 2.6px);background-size:26px 26px}
+.stripes{background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.07) 0 18px,transparent 18px 44px)}
+.script{font-family:'Kaushan Script',cursive}
+.hl{color:var(--yellow)}
 
-/* fee equation */
-.eq{display:flex;align-items:stretch;gap:12px}
-.eq .t{flex:1;border-radius:22px;background:rgba(255,255,255,.07);border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 6px;font-family:Jost;font-weight:600;font-size:27px}
-.eq .t .ic{background:rgba(255,101,1,.16)}
-.eq .op{align-self:center;font-family:Jost;font-weight:700;font-size:40px;color:var(--orange)}
-.total{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--orange);border-radius:22px;padding:22px 30px;font-family:Jost;font-weight:700;font-size:38px}
-.total small{font-family:'Open Sans';font-weight:600;font-size:23px;opacity:.95;text-align:right;line-height:1.3}
-.sq .eq .t{padding:14px 4px;font-size:24px;gap:8px}.sq .total{padding:16px 26px;font-size:32px}.sq .total small{font-size:20px}
+/* =================== 1. ADMISSIONS OPEN (master) =================== */
+.c-adm{background:radial-gradient(120% 70% at 50% 0%,#0B3A85 0%,var(--navy) 60%)}
+.c-adm .bgph{position:absolute;left:0;right:0;top:0;height:46%;background:url('../assets/img/contact-us-banner.jpg') center 35%/cover;opacity:.3;
+  -webkit-mask-image:linear-gradient(#000 40%,transparent)}
+.c-adm .swoosh{position:absolute;left:-10%;right:-10%;height:120px;border-top:10px solid var(--gold);border-radius:50%/100% 100% 0 0}
+.c-adm .head{display:flex;flex-direction:column;align-items:center;gap:calc(16px*var(--k));margin-top:calc(26px*var(--k))}
+.c-adm .for{font-weight:900;font-size:calc(30px*var(--k));letter-spacing:6px;text-transform:uppercase;display:flex;align-items:center;gap:18px}
+.c-adm .for::before,.c-adm .for::after{content:'';width:70px;height:3px;background:#fff;opacity:.6}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:calc(26px*var(--k));padding:0 56px}
+.card{background:#fff;color:var(--navy);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.card .ct{padding:calc(16px*var(--k)) 20px calc(14px*var(--k));text-align:center;color:#fff}
+.card .ct b{display:block;font-family:Anton;font-weight:400;font-size:calc(70px*var(--k));line-height:1}
+.card .ct small{display:block;font-weight:800;font-size:calc(19px*var(--k));letter-spacing:1px;text-transform:uppercase;margin-top:6px;opacity:.95}
+.card .cp{flex:1;min-height:calc(150px*var(--k));background-size:cover;background-position:center}
+.card .cf{display:flex;justify-content:space-between;align-items:center;padding:calc(14px*var(--k)) 22px;font-weight:900;font-size:calc(25px*var(--k));text-transform:uppercase}
+.card .cf em{font-style:normal;background:var(--navy);color:var(--yellow);border-radius:10px;padding:6px 12px;font-family:Anton;font-weight:400;font-size:calc(27px*var(--k));letter-spacing:1px}
+.c1{background:linear-gradient(135deg,#FF6501,#E64600)} .c2{background:linear-gradient(135deg,#0B4DA2,#062B66)}
 
-/* route */
-.route{display:flex;align-items:center;gap:18px}
-.cities{display:flex;flex-direction:column;gap:14px}
-.city{display:flex;align-items:center;gap:14px;font-family:Jost;font-weight:600;font-size:34px}
-.city::before{content:'';width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.18)}
-.track{flex:1;position:relative;height:150px}
-.track svg{position:absolute;inset:0;width:100%;height:100%}
-.dest{flex:none;background:#fff;color:var(--navy);border-radius:26px;padding:22px 28px;text-align:center}
-.dest b{display:block;font-family:Jost;font-weight:700;font-size:36px;line-height:1.05}
-.dest span{display:block;font-size:20px;font-weight:600;color:var(--muted);margin-top:6px}
-.sq .city{font-size:30px}.sq .track{height:130px}.sq .dest b{font-size:32px}
+/* =================== 2. B.Sc NURSING (hero cutout) =================== */
+.c-bsc{background:linear-gradient(160deg,#FF7A00 0%,#FF5A00 55%,#E43F00 100%)}
+.c-bsc .ring{position:absolute;border-radius:50%;background:rgba(255,255,255,.14);border:3px solid rgba(255,255,255,.35)}
+.c-bsc .adm1{font-family:Anton;font-size:calc(92px*var(--k));line-height:.98;letter-spacing:1px;text-shadow:0 6px 0 rgba(0,0,0,.12)}
+.c-bsc .adm1 span{display:inline-block;margin-top:10px;background:var(--yellow);color:var(--navy);padding:2px 18px;border-radius:10px;box-shadow:0 8px 0 #B98900}
+.bigcard{position:relative;z-index:6;background:var(--navy);border-radius:30px;padding:calc(34px*var(--k)) calc(40px*var(--k));box-shadow:0 26px 60px rgba(0,0,0,.35);border:4px solid rgba(255,255,255,.18)}
+.bigcard .pre{font-weight:800;font-size:calc(38px*var(--k));line-height:1.1}
+.bigcard .big{font-family:Anton;font-size:calc(150px*var(--k));line-height:.95;color:#fff;letter-spacing:1px}
+.bigcard .post{display:inline-block;margin-top:calc(14px*var(--k));font-weight:900;font-size:calc(23px*var(--k));letter-spacing:1.6px;text-transform:uppercase;color:var(--yellow)}
+.appr{display:flex;align-items:center;gap:18px;margin-top:calc(22px*var(--k))}
+.appr .seal{width:calc(120px*var(--k));height:calc(120px*var(--k))}
+.appr p{font-weight:800;font-size:calc(22px*var(--k));line-height:1.3;text-transform:uppercase;letter-spacing:.8px}
+.appr p b{display:block;font-family:Anton;font-weight:400;font-size:calc(36px*var(--k));letter-spacing:1px;color:var(--yellow)}
 
-/* footer row: chips + CTA */
-.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.chips{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.chips span{font-size:19px;font-weight:600;color:var(--soft);letter-spacing:.6px;text-transform:uppercase;margin-right:4px}
-.chips b{font-family:Jost;font-weight:700;font-size:23px;letter-spacing:1px;border:2px solid rgba(255,255,255,.35);border-radius:12px;padding:7px 13px}
-.note{font-size:21px;color:var(--soft);font-weight:600;line-height:1.35}
-.cta{flex:none;display:flex;align-items:center;gap:14px;background:var(--orange);color:#fff;font-family:Jost;font-weight:700;font-size:30px;padding:22px 34px;border-radius:999px;box-shadow:0 14px 34px rgba(255,101,1,.38)}
-.cta svg{width:32px;height:32px}
-.sq .cta{font-size:27px;padding:19px 28px}
-.st .panel{justify-content:center}
-.st .foot{margin-top:22px;flex-direction:column;align-items:stretch;gap:26px}
-.st .cta{justify-content:center;font-size:34px;padding:28px 34px}
-.st .chips{justify-content:center}
+/* =================== 3. G.N.M =================== */
+.c-gnm{background:linear-gradient(180deg,#F4F8FF 0%,#E4EEFC 100%);color:var(--navy)}
+.c-gnm .blob{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2F7BE0,#0B4DA2 70%);box-shadow:0 30px 60px rgba(11,77,162,.35)}
+.c-gnm .blob::after{content:'';position:absolute;inset:-26px;border-radius:50%;border:3px dashed rgba(11,77,162,.35)}
+.c-gnm .gnm{font-family:Anton;font-size:calc(250px*var(--k));line-height:.9;letter-spacing:2px;background:linear-gradient(180deg,#0B4DA2,#011A41);-webkit-background-clip:text;color:transparent}
+.c-gnm .full{font-weight:900;font-size:calc(38px*var(--k));line-height:1.1}
+.c-gnm .full em{font-style:normal;color:var(--orange)}
+.infos{display:grid;gap:calc(14px*var(--k));margin-top:calc(22px*var(--k))}
+.st.c-gnm .gnm{font-size:220px}
+.info{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:calc(12px*var(--k)) 20px calc(12px*var(--k)) 12px;box-shadow:0 8px 20px rgba(1,26,65,.12);width:max-content}
+.info .ib{width:calc(58px*var(--k));height:calc(58px*var(--k));border-radius:14px;background:var(--navy);display:grid;place-items:center;color:#fff}
+.info .ib svg{width:60%;height:60%}
+.info small{display:block;font-weight:800;font-size:calc(16px*var(--k));letter-spacing:1.5px;color:#5B6B86;text-transform:uppercase}
+.info b{display:block;font-weight:900;font-size:calc(29px*var(--k))}
+.seatbox{display:flex;align-items:stretch;background:var(--navy);color:#fff;border-radius:24px;overflow:hidden;box-shadow:0 18px 40px rgba(1,26,65,.3)}
+.seatbox .cal{flex:none;width:calc(190px*var(--k));background:#fff;color:var(--navy);text-align:center;margin:14px;border-radius:16px;overflow:hidden}
+.seatbox .cal small{display:block;background:var(--red);color:#fff;font-weight:900;font-size:calc(22px*var(--k));letter-spacing:2px;padding:6px 0}
+.seatbox .cal b{display:block;font-family:Anton;font-weight:400;font-size:calc(92px*var(--k));line-height:1.05}
+.seatbox .cal span{display:block;font-weight:900;font-size:calc(20px*var(--k));letter-spacing:2px;color:var(--red);padding-bottom:8px}
+.seatbox .tx{padding:calc(20px*var(--k)) 26px calc(20px*var(--k)) 6px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.seatbox .tx small{font-weight:900;color:var(--yellow);letter-spacing:2px;font-size:calc(21px*var(--k));text-transform:uppercase}
+.seatbox .tx b{font-family:Anton;font-weight:400;font-size:calc(52px*var(--k));line-height:1.05}
+.seatbox .tx span{font-weight:700;font-size:calc(22px*var(--k));opacity:.9}
 
-/* story bottom zone (kept free of key info; Reels/Stories UI sits here) */
-.safe{display:none}
-.st .safe{display:flex;position:absolute;z-index:3;left:0;right:0;bottom:120px;justify-content:center;gap:16px;align-items:center;font-size:22px;color:var(--soft);font-weight:600;letter-spacing:.4px}
-.st .safe i{width:6px;height:6px;border-radius:50%;background:var(--orange)}
+/* =================== 4. NEET =================== */
+.c-neet{background:radial-gradient(90% 60% at 80% 10%,#123F8A 0%,var(--navy) 65%)}
+.c-neet .q1{font-family:Anton;font-size:calc(120px*var(--k));line-height:.98;letter-spacing:1px}
+.c-neet .q2{font-family:Anton;font-size:calc(92px*var(--k));line-height:1;color:var(--yellow)}
+.slab{display:inline-block;background:var(--red);transform:rotate(-2deg);padding:calc(10px*var(--k)) calc(26px*var(--k));box-shadow:0 8px 0 #7A0A10}
+.slab span{font-family:Anton;font-size:calc(62px*var(--k));letter-spacing:1px;line-height:1.05}
+.arrowline{display:flex;align-items:center;gap:16px;font-weight:900;font-size:calc(34px*var(--k));line-height:1.15}
+.arrowline svg{flex:none;width:calc(58px*var(--k));height:calc(58px*var(--k));color:var(--orange)}
+.c-neet .course{display:inline-block;background:var(--orange);font-family:Anton;font-size:calc(80px*var(--k));line-height:1;padding:calc(10px*var(--k)) calc(26px*var(--k));border-radius:14px;box-shadow:0 9px 0 #A84000}
+.c-neet .rowcut{position:absolute;left:50%;transform:translateX(-50%);z-index:3}
+.c-neet .floor{position:absolute;left:0;right:0;z-index:4;background:linear-gradient(transparent,var(--navy) 70%)}
 
-/* ---------- quote layout ---------- */
-.cr.q{background:var(--mist);color:var(--navy)}
-.q .brand{box-shadow:0 6px 20px rgba(1,26,65,.10)}
-.q .qwrap{position:absolute;left:0;right:0;top:calc(var(--bt) + 96px);bottom:var(--band,300px);padding:0 var(--px) 28px;display:flex;flex-direction:column;justify-content:center;gap:var(--gap)}
-.q .top{display:flex;gap:40px;align-items:flex-end}
-.q .top h1{flex:1;color:var(--navy);padding-bottom:8px}
-.q .arch{flex:none;width:var(--aw);height:var(--ah);border-radius:999px 999px 30px 30px;background-size:cover;background-position:var(--pos,center top);
-  border:8px solid #fff;box-shadow:0 24px 50px rgba(1,26,65,.18);position:relative}
-.q .arch::after{content:'Alumna';position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);background:var(--orange);color:#fff;font-family:Jost;font-weight:700;font-size:21px;letter-spacing:2px;text-transform:uppercase;padding:9px 20px;border-radius:999px}
-.q.sq{--aw:290px;--ah:370px}.q.fd{--aw:380px;--ah:490px}.q.st{--aw:340px;--ah:440px}
-.q h1{font-size:calc(var(--h1) * .9)}
-.q blockquote{font-family:Jost;font-weight:500;font-size:var(--qf);line-height:1.3;color:var(--slate);text-wrap:pretty;margin-top:10px}
-.q blockquote::before{content:'\201C';display:block;height:.62em;margin-bottom:6px;font-family:Jost;font-weight:800;font-size:150px;line-height:1;color:var(--orange)}
-.q.sq blockquote::before{font-size:120px}
-.q.sq{--qf:35px}.q.fd{--qf:42px}.q.st{--qf:46px}
-.q .who{border-left:5px solid var(--orange);padding-left:20px}
-.q .who b{display:block;font-family:Jost;font-weight:700;font-size:32px}
-.q .who span{display:block;margin-top:4px;font-size:23px;font-weight:600;color:var(--muted)}
-.q .band{position:absolute;left:0;right:0;bottom:0;background:var(--navy);color:#fff;padding:34px var(--px) var(--pb);border-radius:46px 46px 0 0}
-.q.sq .band{padding:28px var(--px) 40px}
-.q .band .foot{margin-top:0}
-.q.st .band{padding-top:44px}
+/* =================== 5. CAMPUS =================== */
+.c-campus{background:var(--navy)}
+.c-campus .ph{position:absolute;left:0;right:0;top:0;background:url('../assets/img/contact-us-banner.jpg') center 60%/cover}
+.c-campus .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,26,65,.92) 0%,rgba(1,26,65,.55) 42%,rgba(1,26,65,.05) 70%,rgba(1,26,65,.85) 100%)}
+.c-campus .study{font-family:Anton;font-size:calc(78px*var(--k));line-height:1;letter-spacing:2px}
+.c-campus .bsc{font-family:Anton;font-size:calc(150px*var(--k));line-height:.92;letter-spacing:1px}
+.c-campus .bsc em{font-style:normal;color:var(--orange)}
+.c-campus .apv{display:inline-block;margin-top:calc(14px*var(--k));background:var(--wa);color:#fff;font-weight:900;font-size:calc(26px*var(--k));letter-spacing:2px;text-transform:uppercase;padding:10px 22px;border-radius:10px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:#fff;color:var(--navy);border-radius:24px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:calc(20px*var(--k)) 12px;border-right:2px solid #E3E9F3}
+.tile:last-child{border-right:none}
+.tile .ti{width:calc(64px*var(--k));height:calc(64px*var(--k));border-radius:16px;background:var(--mist);color:var(--blue);display:grid;place-items:center}
+.tile .ti svg{width:62%;height:62%}
+.tile b{font-weight:900;font-size:calc(25px*var(--k));line-height:1.15}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;background:rgba(1,26,65,.82);border:2px solid rgba(255,255,255,.14);border-radius:22px;padding:calc(16px*var(--k)) 8px}
+.stat b{display:block;font-family:Anton;font-weight:400;font-size:calc(66px*var(--k));line-height:1;color:var(--yellow)}
+.stat span{display:block;margin-top:6px;font-weight:800;font-size:calc(19px*var(--k));letter-spacing:1px;text-transform:uppercase;line-height:1.25}
+
+/* =================== 6. FEE =================== */
+.c-fee{background:var(--yellow);color:var(--navy)}
+.c-fee .one{font-family:Anton;font-size:calc(170px*var(--k));line-height:.9;letter-spacing:1px}
+.c-fee .zero{font-family:Anton;font-size:calc(112px*var(--k));line-height:.95;color:var(--red);letter-spacing:1px}
+.eqrow{display:flex;align-items:center;gap:calc(10px*var(--k))}
+.eqt{flex:1;background:#fff;border-radius:22px;padding:calc(18px*var(--k)) 8px;text-align:center;box-shadow:0 10px 0 rgba(1,26,65,.15)}
+.eqt .ti{width:calc(70px*var(--k));height:calc(70px*var(--k));margin:0 auto 8px;border-radius:50%;background:var(--navy);color:var(--yellow);display:grid;place-items:center}
+.eqt .ti svg{width:56%;height:56%}
+.eqt b{font-family:Anton;font-weight:400;font-size:calc(36px*var(--k));letter-spacing:1px}
+.eqrow .op{font-family:Anton;font-size:calc(54px*var(--k));color:var(--navy)}
+.allin{display:flex;align-items:center;justify-content:center;gap:18px;background:var(--navy);color:#fff;border-radius:20px;padding:calc(18px*var(--k)) 24px;font-family:Anton;font-size:calc(54px*var(--k));letter-spacing:1px}
+.allin em{font-style:normal;color:var(--yellow)}
+.c-fee .stripes2{position:absolute;inset:0;background-image:repeating-linear-gradient(-45deg,rgba(1,26,65,.05) 0 22px,transparent 22px 54px)}
+.wabig{display:flex;align-items:center;gap:20px;background:#fff;border-radius:22px;padding:calc(18px*var(--k)) 26px;box-shadow:0 12px 0 rgba(1,26,65,.15)}
+.wabig .wa{flex:none;width:calc(84px*var(--k));height:calc(84px*var(--k));border-radius:50%;background:var(--wa);display:grid;place-items:center}
+.wabig .wa svg{width:62%;height:62%}
+.wabig p{font-weight:800;font-size:calc(28px*var(--k));line-height:1.25}
+.wabig p b{font-family:Anton;font-weight:400;font-size:calc(40px*var(--k));letter-spacing:1px;color:var(--red)}
+
+/* =================== 7. PARENTS =================== */
+.c-par{background:linear-gradient(180deg,#FFF6EE 0%,#FFE9D6 100%);color:var(--navy)}
+.c-par .arch{position:relative;border-radius:300px 300px 30px 30px;overflow:hidden;border:8px solid #fff;box-shadow:0 20px 50px rgba(1,26,65,.25);background:url('../assets/img/library/library6.jpg') center 45%/cover}
+.c-par .p1{font-size:calc(60px*var(--k));line-height:1;color:var(--orange)}
+.c-par .p2{font-family:Anton;font-size:calc(96px*var(--k));line-height:.98;letter-spacing:1px;text-wrap:balance}
+.c-par .p2 em{font-style:normal;color:var(--red)}
+.grid6{display:grid;grid-template-columns:1fr 1fr;gap:calc(14px*var(--k))}
+.gi{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:calc(14px*var(--k)) 16px;box-shadow:0 8px 18px rgba(1,26,65,.10);font-weight:800;font-size:calc(25px*var(--k));line-height:1.2}
+.gi .ti{flex:none;width:calc(54px*var(--k));height:calc(54px*var(--k));border-radius:14px;background:var(--navy);color:var(--yellow);display:grid;place-items:center}
+.gi .ti svg{width:60%;height:60%}
+
+/* =================== 8. CAREER =================== */
+.c-car{background:radial-gradient(80% 60% at 75% 35%,#0E4BA8 0%,var(--navy) 70%)}
+.c-car .globe{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.14)}
+.c-car .l1{font-family:Anton;font-size:calc(96px*var(--k));line-height:.98;letter-spacing:1px}
+.c-car .l2{font-family:Anton;font-size:calc(128px*var(--k));line-height:.95;color:var(--yellow);letter-spacing:1px}
+.alum{display:flex;align-items:center;gap:18px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);border-radius:999px;padding:10px 26px 10px 10px;width:max-content;max-width:100%;backdrop-filter:blur(2px)}
+.alum .av{flex:none;width:calc(92px*var(--k));height:calc(92px*var(--k));border-radius:50%;background-size:cover;background-position:center 20%;border:4px solid var(--yellow)}
+.alum b{display:block;font-weight:900;font-size:calc(28px*var(--k))}
+.alum span{display:block;font-weight:700;font-size:calc(21px*var(--k));color:#C9D6EE;margin-top:3px}
+.c-car .cap{position:absolute;z-index:6;background:#fff;color:var(--navy);border-radius:14px;padding:10px 18px;font-weight:800;font-size:calc(19px*var(--k));box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.c-car .cap b{display:block;font-weight:900;font-size:calc(22px*var(--k))}
 </style>
 </head>
 <body>
 <div id="root"></div>
 <script>
-const IMG = '../assets/img/';
+const PHONE = '99640 06920';
+const IMG = '../assets/img/', CUT = '../assets/cutouts/';
 const ICON = {
   check:'<path d="M5 12.5l4.2 4.2L19 7"/>',
   shield:'<path d="M12 3l7.5 3v5.6c0 4.6-3.2 8.2-7.5 9.4-4.3-1.2-7.5-4.8-7.5-9.4V6z"/><path d="M8.8 12.2l2.3 2.3 4.3-4.6"/>',
-  chat:'<path d="M4 5.5h16v10.5H10l-4.8 3.8V16H4z"/><path d="M8.5 10.7h.01M12 10.7h.01M15.5 10.7h.01" stroke-width="2.6"/>',
   book:'<path d="M4 5.5c2.7-1 5.3-1 8 .8 2.7-1.8 5.3-1.8 8-.8V19c-2.7-1-5.3-1-8 .8-2.7-1.8-5.3-1.8-8-.8z"/><path d="M12 6.3v13.5"/>',
-  hosp:'<path d="M4 20V8l8-4 8 4v12z"/><path d="M12 9v6M9 12h6"/>',
   home:'<path d="M4 11l8-6.5 8 6.5"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-5h4v5"/>',
   cam:'<path d="M3.5 7.5l12.5-3 1.5 5.5-12.5 3z"/><path d="M8 12.5l1.2 4.5H5"/><path d="M17.5 8.5l3-1.2"/>',
   moon:'<path d="M19 14.5A7.5 7.5 0 019.5 5a7.5 7.5 0 109.5 9.5z"/>',
@@ -152,136 +237,252 @@ const ICON = {
   lang:'<path d="M4 6h10M9 4v2M6.5 6c.8 3.5 3.3 6 6.5 7.2"/><path d="M11.5 6c-.8 3.5-3.3 6-6.5 7.2"/><path d="M13 20l3.5-8 3.5 8M14.2 17.3h4.6"/>',
   cal:'<rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
   cap:'<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c3.5 2.3 7.5 2.3 11 0v-4.5M21.5 9.5V15"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   rupee:'<path d="M7 5h10M7 9h10M7 5h3.5a4 4 0 010 8H7l7.5 6.5"/>',
   bed:'<path d="M3 18V7M3 14h18v4M21 14v-2.5a3 3 0 00-3-3h-7V14"/><circle cx="7" cy="11" r="2"/>',
   exam:'<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/>',
-  globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5S9.6 5.9 12 3.5z"/>',
-  train:'<rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 10.5h12M9 20l1.5-3.5M15 20l-1.5-3.5"/><circle cx="9.5" cy="13.5" r=".6"/><circle cx="14.5" cy="13.5" r=".6"/>',
-  steth:'<path d="M6 3.5v5a4 4 0 008 0v-5"/><path d="M10 12.5v2.5a4.5 4.5 0 009 0v-2"/><circle cx="19" cy="11" r="2"/>'
+  hosp:'<path d="M4 20V8l8-4 8 4v12z"/><path d="M12 9v6M9 12h6"/>',
+  steth:'<path d="M6 3.5v5a4 4 0 008 0v-5"/><path d="M10 12.5v2.5a4.5 4.5 0 009 0v-2"/><circle cx="19" cy="11" r="2"/>',
+  arrow:'<path d="M4 12h15M13 6l6 6-6 6"/>',
+  train:'<rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 10.5h12M9 20l1.5-3.5M15 20l-1.5-3.5"/>'
 };
-const ic = n => `<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg></span>`;
-const svg = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
+const svg = (n, sw = 2.2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
+const WA = `<svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3C8.8 3 3 8.6 3 15.6c0 2.5.8 4.9 2.1 6.9L3.6 29l6.8-1.7c1.7.9 3.6 1.4 5.6 1.4 7.2 0 13-5.6 13-12.6S23.2 3 16 3zm0 23.4c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4 1 1-3.8-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.5 9.9 10.2 5.4 16 5.4s10.5 4.5 10.5 10.2S21.8 26.4 16 26.4z"/><path fill="#fff" d="M12.2 9.8c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.5 3.1 1.2 3.7 1 4.4.9.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5l-2.5-1.2c-.3-.1-.6-.2-.9.2l-1.2 1.4c-.2.3-.4.3-.8.1-.4-.2-1.6-.6-3-1.8-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7l-1-2.6z"/></svg>`;
 
-const RECOG = `<div class="chips"><span>Recognised by</span><b>INC</b><b>KSNC</b><b>RGUHS</b></div>`;
-
-/* English creative set. Claims come from the admissions plan + rnsnursingcollege.com. */
-const C = {
-  '01': { photo:'banner4.webp', pos:'center 35%', tag:'Admissions 2027',
-    eyebrow:'Training nurses since 2005',
-    h:'Your nursing career <em>starts here.</em>',
-    body:`<div class="courses">
-      <div class="course"><b>B.Sc Nursing</b><span>4-year degree · RGUHS</span><i>60 seats</i></div>
-      <div class="course"><b>GNM</b><span>3-year diploma · KSDNEB</span><i>60 seats</i></div></div>`,
-    foot: RECOG, cta:'Chat on WhatsApp' },
-
-  '02': { photo:'contact-us-banner.jpg', pos:'center 45%', tag:'Admissions 2027',
-    eyebrow:'Check before you choose',
-    h:'Recognised. <em>And we’ll prove it.</em>',
-    sub:'Ask any nursing college for its approval letters. We’ll send you ours.',
-    body:`<ul class="bullets"><li>${ic('shield')}Indian Nursing Council (INC)</li><li>${ic('shield')}Karnataka State Nursing Council</li>
-      <li>${ic('cap')}Affiliated to RGUHS, Bengaluru</li><li>${ic('check')}Recognised by Govt. of Karnataka</li></ul>`,
-    sqHide:['sub'],
-    foot:`<div class="note">Since 2005<br>Murudeshwar, Karnataka</div>`, cta:'Verify us yourself' },
-
-  '03': { photo:'laboratory/lab6.jpg', pos:'center 30%', tag:'NEET-UG 2027',
-    eyebrow:'Missed the MBBS cut?',
-    h:'Your healthcare career <em>isn’t over.</em>',
-    sub:'Choose <b>B.Sc Nursing</b>: a 4-year RGUHS degree that opens careers in India and abroad.',
-    body:`<ul class="bullets"><li>${ic('book')}For 12th Science (PCB) students</li><li>${ic('shield')}Recognised by INC &amp; KSNC</li>
-      <li>${ic('steth')}Hospital-based clinical training</li><li>${ic('home')}Hostel on campus</li></ul>`,
-    sqHide:['sub'],
-    foot: RECOG, cta:'Talk to a counsellor' },
-
-  '04': { photo:'library/library2.jpg', pos:'center 40%', tag:'Admissions 2027',
-    eyebrow:'No capitation. No hidden charges.',
-    h:'One fee. <em>Everything included.</em>',
-    body:`<div class="eq">
-      <div class="t">${ic('book')}Tuition</div><div class="op">+</div>
-      <div class="t">${ic('bed')}Hostel</div><div class="op">+</div>
-      <div class="t">${ic('food')}Food</div><div class="op">+</div>
-      <div class="t">${ic('exam')}Exams</div></div>
-      <div class="total">= One all-in fee <small>Pay in easy<br>instalments</small></div>`,
-    foot: RECOG, cta:'Get the fee sheet' },
-
-  '05': { photo:'library/library6.jpg', pos:'center 40%', tag:'For parents',
-    eyebrow:'Peace of mind for parents',
-    h:'A safe campus <em>for your daughter.</em>',
-    body:`<ul class="bullets"><li>${ic('home')}Girls’ hostel with resident wardens</li><li>${ic('cam')}CCTV across the campus</li>
-      <li>${ic('moon')}Fixed campus curfew</li><li>${ic('phone')}24×7 parent hotline</li></ul>`,
-    foot: RECOG, cta:'Book a video tour' },
-
-  '06': { layout:'quote', photo:'testimonial/Devika-Mohan.jpg', pos:'center 20%',
-    h:'From Murudeshwar <em>to Ireland.</em>',
-    quote:'Now I am an advanced practice nurse in Ireland. All the basics of my nursing career, I learned here.',
-    name:'Devika Mohan', role:'B.Sc Nursing, 2015–19 batch',
-    foot: RECOG, cta:'Start your journey' },
-
-  '07': { layout:'quote', photo:'testimonial/Deeksha-Gouda.jpg', pos:'center 15%',
-    h:'Trained here. <em>Hired at Kasturba Hospital.</em>',
-    quote:'I can never forget how my faculty and every staff member helped me build the skills I needed.',
-    name:'Deeksha Gouda', role:'B.Sc Nursing, 2022 batch · Staff nurse, Manipal',
-    foot: RECOG, cta:'Start your journey' },
-
-  '08': { photo:'extra-curricular/img2.jpg', pos:'center 40%', tag:'All states welcome',
-    eyebrow:'Coming from another state?',
-    h:'Far from home. <em>Never on your own.</em>',
-    body:`<ul class="bullets"><li>${ic('users')}A buddy from your own state</li><li>${ic('food')}Regional food day every week</li>
-      <li>${ic('lang')}Staff who speak Hindi &amp; Bengali</li><li>${ic('cal')}Leave for major festivals</li></ul>`,
-    foot: RECOG, cta:'Talk to a student' },
-
-  '09': { photo:'banner3.webp', pos:'center 55%', tag:'Admission month',
-    eyebrow:'Group journey · staff escort',
-    h:'We’ll make the journey <em>with you.</em>',
-    body:`<div class="route">
-      <div class="cities"><div class="city">Kolkata</div><div class="city">Guwahati</div><div class="city">Ranchi</div></div>
-      <div class="track"><svg viewBox="0 0 300 150" preserveAspectRatio="none" fill="none">
-        <path d="M0 22 C120 22 150 75 290 75 M0 75 H290 M0 128 C120 128 150 75 290 75" stroke="#FF6501" stroke-width="3.5" stroke-dasharray="10 9" vector-effect="non-scaling-stroke"/></svg></div>
-      <div class="dest"><b>Murudeshwar</b><span>via Konkan Railway</span></div></div>`,
-    sub:'Travel with other new students. Our staff escort you all the way to campus.',
-    sqHide:['sub'],
-    foot: RECOG, cta:'Book your journey' },
-
-  '10': { photo:'laboratory/lab1.jpg', pos:'center 30%', tag:'GNM 2027',
-    eyebrow:'General Nursing & Midwifery',
-    h:'Looking for a GNM seat? <em>It’s here.</em>',
-    body:`<ul class="bullets"><li>${ic('shield')}3-year INC-recognised diploma</li><li>${ic('book')}For 12th pass-outs</li>
-      <li>${ic('rupee')}One all-in fee, in instalments</li><li>${ic('cap')}Path to Post Basic B.Sc Nursing</li></ul>`,
-    foot: RECOG, cta:'Check your eligibility' }
-};
-
-const p = new URLSearchParams(location.search);
-const id = p.get('id') || '01', size = p.get('size') || 'fd';
-const d = C[id];
-const brand = `<div class="brand"><img src="${IMG}Nursing-logo.png" alt=""><div><b>RNS College of Nursing</b><small>Murudeshwar, Karnataka</small></div></div>`;
-const cta = `<div class="cta">${svg('chat')}${d.cta}</div>`;
-const safe = `<div class="safe">B.Sc Nursing <i></i> GNM <i></i> Admissions 2027</div>`;
-let html;
-if (d.layout === 'quote') {
-  html = `<div class="cr q ${size}" style="--pos:${d.pos}">${brand}
-    <div class="qwrap">
-      <div class="top"><h1>${d.h}</h1><div class="arch" style="background-image:url('${IMG}${d.photo}')"></div></div>
-      <blockquote>${d.quote}</blockquote>
-      <div class="who"><b>${d.name}</b><span>${d.role}</span></div>
-    </div>
-    <div class="band"><div class="foot">${d.foot}${cta}</div></div>${safe}</div>`;
-} else {
-  const hide = size === 'sq' ? (d.sqHide || []) : [];
-  html = `<div class="cr ${size}" style="--pos:${d.pos}">
-    <div class="photo" style="background-image:url('${IMG}${d.photo}')"></div>${brand}
-    ${d.tag ? `<div class="tag">${d.tag}</div>` : ''}
-    <div class="panel">
-      <div class="eyebrow">${d.eyebrow}</div>
-      <h1>${d.h}</h1>
-      ${d.sub && !hide.includes('sub') && id !== '09' ? `<p class="sub">${d.sub}</p>` : ''}
-      ${d.body || ''}
-      ${d.sub && !hide.includes('sub') && id === '09' ? `<p class="sub">${d.sub}</p>` : ''}
-      <div class="foot">${d.foot}${cta}</div>
-    </div>${safe}</div>`;
+let sealN = 0;
+function seal(top, bottom, mid, status, ring = '#F5B700', fill = '#011A41') {
+  const i = ++sealN;
+  return `<svg class="seal" viewBox="0 0 200 200">
+    <defs><path id="st${i}" d="M 31,100 A 69,69 0 0 1 169,100"/><path id="sb${i}" d="M 21,100 A 79,79 0 0 0 179,100"/></defs>
+    <circle cx="100" cy="100" r="98" fill="${ring}"/><circle cx="100" cy="100" r="90" fill="${fill}"/>
+    <circle cx="100" cy="100" r="88" fill="none" stroke="${ring}" stroke-width="1.5" stroke-dasharray="1 5"/>
+    <circle cx="100" cy="100" r="56" fill="none" stroke="${ring}" stroke-width="2.5"/>
+    <text font-family="Montserrat" font-weight="900" font-size="15" fill="#fff" letter-spacing="1.5"><textPath href="#st${i}" startOffset="50%" text-anchor="middle">${top}</textPath></text>
+    <text font-family="Montserrat" font-weight="900" font-size="15" fill="#fff" letter-spacing="1.5"><textPath href="#sb${i}" startOffset="50%" text-anchor="middle">${bottom}</textPath></text>
+    <text x="100" y="104" text-anchor="middle" font-family="Anton" font-size="${mid.length > 4 ? 36 : 46}" fill="${ring}" letter-spacing="1">${mid}</text>
+    <rect x="44" y="114" width="112" height="24" rx="5" fill="#E3262B"/>
+    <text x="100" y="131.5" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="13.5" fill="#fff" letter-spacing="1.5">${status}</text>
+    <text x="22" y="105" font-size="12" fill="${ring}">★</text><text x="168" y="105" font-size="12" fill="${ring}">★</text>
+  </svg>`;
 }
-document.getElementById('root').innerHTML = html;
-const band = document.querySelector('.band');
-if (band) document.querySelector('.cr').style.setProperty('--band', band.offsetHeight + 'px');
-window.__IDS = Object.keys(C);
+const SEAL_INC = () => seal('INDIAN NURSING', 'COUNCIL', 'INC', 'APPROVED');
+const SEAL_KSNC = () => seal('KARNATAKA STATE', 'NURSING COUNCIL', 'KSNC', 'RECOGNISED');
+const SEAL_RG = () => seal('RAJIV GANDHI UNIV.', 'OF HEALTH SCIENCES', 'RGUHS', 'AFFILIATED');
+const SEALS = () => `<div class="seals">${SEAL_INC()}${SEAL_KSNC()}${SEAL_RG()}</div>`;
+
+function burst(lines, { size = 220, fill = '#E3262B', color = '#fff', rot = -12, fs = 34, pos = '', cta = null } = {}) {
+  const pts = []; const n = 18;
+  for (let i = 0; i < n * 2; i++) { const r = i % 2 ? 84 : 100; const a = Math.PI * i / n; pts.push(`${100 + r * Math.cos(a)},${100 + r * Math.sin(a)}`); }
+  return `<div class="burst" ${cta !== null ? `data-cta="${cta}"` : ''} style="width:calc(${size}px*var(--k));height:calc(${size}px*var(--k));transform:rotate(${rot}deg);${pos}">
+    <svg viewBox="0 0 200 200"><polygon points="${pts.join(' ')}" fill="${fill}"/><circle cx="100" cy="100" r="76" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 4" opacity=".7"/></svg>
+    <div style="color:${color};font-size:calc(${fs}px*var(--k))">${lines}</div></div>`;
+}
+const LOGO = `<div class="lg"><img src="${IMG}Nursing-logo.png" alt=""></div>`;
+const HDR = (cls = '', extra = '') => `<div class="hdr ${cls}">${LOGO}<div><b>RNS College of Nursing</b><small>Unit of R.N. Shetty Trust · Murudeshwar</small></div><div class="sp"></div>${extra}</div>`;
+const CTA = (label = 'Call / WhatsApp now', btn = 'APPLY NOW') => `<div class="cta"><div class="wa">${WA}</div>
+  <div class="num"><small>${label}</small><b>+91 ${PHONE}</b></div>
+  <div class="btn">${btn} ${svg('arrow', 3)}</div></div>
+  <div class="addr">Murudeshwar, Karnataka <i></i> rnsnursingcollege.com</div>`;
+
+/* ---------------- concepts ---------------- */
+const C = {};
+
+C.adm = s => `
+  <div class="layer"><div class="bgph"></div><div class="layer dots" style="opacity:.5"></div>
+  <div class="swoosh" style="bottom:calc(${s==='st'?'var(--bot) + 120px':'210px'})"></div></div>
+  <div class="stack">
+    ${HDR()}
+    <div class="head">
+      <div class="ribbon"><span>ADMISSIONS OPEN</span></div>
+      <div class="for">for the</div>
+      <div class="tagy">2027 – 28 BATCH</div>
+    </div>
+    <div class="fill" style="display:flex;flex-direction:column;justify-content:center;gap:calc(24px*var(--k));padding:calc(24px*var(--k)) 0">
+      <div class="cards">
+        <div class="card"><div class="ct c1"><b>B.Sc NURSING</b><small>Bachelor of Science in Nursing</small></div>
+          <div class="cp" style="background-image:url('${IMG}laboratory/lab6.jpg');background-position:center 35%"></div>
+          <div class="cf"><span>4 Years · RGUHS</span><em>DEGREE</em></div></div>
+        <div class="card"><div class="ct c2"><b>G.N.M</b><small>General Nursing &amp; Midwifery</small></div>
+          <div class="cp" style="background-image:url('${IMG}laboratory/lab1.jpg');background-position:center 30%"></div>
+          <div class="cf"><span>3 Years · KSDNEB</span><em>DIPLOMA</em></div></div>
+      </div>
+      ${s === 'sq' ? '' : SEALS()}
+    </div>
+    ${CTA()}
+  </div>`;
+
+C.bsc = s => {
+  const h = { sq: 760, fd: 980, st: 960 }[s];
+  return `
+  <div class="layer stripes"></div>
+  <div class="ring" style="width:${h*0.9}px;height:${h*0.9}px;right:-${h*0.2}px;top:${s==='st'?360:120}px"></div>
+  <div class="ring" style="width:${h*0.6}px;height:${h*0.6}px;right:-${h*0.02}px;top:${s==='st'?500:260}px;background:rgba(255,255,255,.12)"></div>
+  <img class="cut outline" data-cta="0" src="${CUT}student-computer.png" style="height:${h}px;right:-30px">
+  <div class="stack">
+    ${HDR()}
+    <div class="px adm1" style="margin-top:calc(${s==='sq'?22:36}px*var(--k))">ADMISSIONS<br>OPEN <span>2027–28</span></div>
+    ${s==='sq'?'':`<ul class="ticks px" style="margin-top:calc(30px*var(--k));width:680px"><li>12th PCB students can apply</li><li>Hostel &amp; food in one fee</li></ul>`}
+    <div class="fill" style="display:flex;flex-direction:column;justify-content:flex-end;padding:0 56px calc(${s==='sq'?26:40}px*var(--k))">
+      <div class="bigcard" style="width:${s==='sq'?600:640}px">
+        <div class="pre">Bachelor of Science in</div>
+        <div class="big">NURSING</div>
+        <div class="post">4-year degree · RGUHS, Bengaluru</div>
+        <div class="appr">${SEAL_INC()}<p><b>INC APPROVED</b>Recognised by KSNC<br>Affiliated to RGUHS</p></div>
+      </div>
+    </div>
+    ${CTA()}
+  </div>
+  ${burst('GIRLS’<br>HOSTEL<br>ON CAMPUS', { size: 200, fill: '#011A41', fs: 30, rot: 10, pos: 'right:40px', cta: 40 })}`;
+};
+
+C.gnm = s => {
+  const b = { sq: 520, fd: 600, st: 720 }[s];
+  return `
+  <div class="blob" style="width:${b}px;height:${b}px;right:-${b*0.16}px;top:calc(var(--top) + ${s==='sq'?150:s==='st'?250:200}px)"></div>
+  <img class="cut" src="${CUT}gnm-students.png" style="height:${b*1.18}px;right:${s==='sq'?-10:10}px;top:calc(var(--top) + ${s==='sq'?120:s==='st'?200:150}px);-webkit-mask-image:linear-gradient(#000 82%,transparent)">
+  <div class="stack" style="color:var(--navy)">
+    ${HDR('dark')}
+    <div class="fill px" style="display:flex;flex-direction:column;justify-content:center">
+      <div><span class="chip red">Admission Open</span></div>
+      <div style="font-weight:900;font-size:calc(46px*var(--k));margin-top:calc(14px*var(--k))">Session <span style="color:var(--orange)">2027–28</span></div>
+      <div class="gnm">G.N.M</div>
+      <div class="full">General Nursing<br>&amp; <em>Midwifery</em></div>
+      <div class="infos">
+        <div class="info"><div class="ib">${svg('clock')}</div><div><small>Duration</small><b>3 Year Diploma</b></div></div>
+        <div class="info"><div class="ib">${svg('cap')}</div><div><small>Eligibility</small><b>12th Pass</b></div></div>
+        ${s==='sq'?'':`<div class="info"><div class="ib">${svg('shield')}</div><div><small>Recognised by</small><b>INC &amp; KSNC</b></div></div>`}
+      </div>
+    </div>
+    <div class="px" style="padding-bottom:calc(26px*var(--k))">
+      <div class="seatbox"><div class="cal"><small>BATCH</small><b style="font-size:calc(66px*var(--k));padding:8px 0 2px">2027</b><span>– 28 –</span></div>
+        <div class="tx"><small>Hurry! Apply now</small><b>Registration Open</b><span>All-inclusive fee · Easy instalments</span></div></div>
+    </div>
+    ${CTA()}
+  </div>
+`;
+};
+
+C.neet = s => {
+  const w = { sq: 820, fd: 980, st: 1060 }[s];
+  return `
+  <div class="layer dots" style="opacity:.35"></div>
+  <img class="rowcut cut outline" data-cta="0" src="${CUT}students-row.png" style="width:${w}px">
+  <div class="floor" data-cta="0" style="height:120px"></div>
+  <div class="stack">
+    ${HDR()}
+    <div class="px" style="margin-top:calc(${s==='sq'?24:40}px*var(--k))">
+      <div class="q1">NEET SCORE<br>NOT ENOUGH</div>
+      <div class="q2">FOR MBBS?</div>
+      <div style="margin-top:calc(18px*var(--k))"><span class="slab"><span>DON’T DROP A YEAR.</span></span></div>
+      <div class="arrowline" style="margin-top:calc(26px*var(--k))">${svg('arrow', 3)}<span>Become a <span class="hl">Registered Nurse</span> with</span></div>
+      <div style="margin-top:calc(14px*var(--k))"><span class="course">B.Sc NURSING 2027</span></div>
+    </div>
+    <div class="fill"></div>
+    ${CTA('Talk to our counsellor', 'APPLY NOW')}
+  </div>
+  ${burst('4-YEAR<br>RGUHS<br>DEGREE', { size: 210, fill: '#FF6501', fs: 32, rot: 12, pos: `right:56px;top:calc(var(--top) + ${s==='sq'?150:190}px)` })}`;
+};
+
+C.campus = s => {
+  const ph = { sq: 640, fd: 820, st: 1180 }[s];
+  return `
+  <div class="ph" style="height:${ph}px;top:${s==='st'?140:0}px"></div>
+  <div class="stack">
+    ${HDR()}
+    <div class="px" style="margin-top:calc(${s==='sq'?18:34}px*var(--k))">
+      <div class="study">STUDY</div>
+      <div class="bsc">B.Sc NURSING<br><em>&amp; GNM</em></div>
+      <div class="apv">✔ INC Approved · RGUHS Affiliated</div>
+    </div>
+    <div class="fill"></div>
+    <div class="px" style="display:flex;flex-direction:column;gap:calc(22px*var(--k));padding-bottom:calc(26px*var(--k))">
+      ${`<div class="stats">
+        <div class="stat"><b>2005</b><span>Nursing<br>education since</span></div>
+        <div class="stat"><b>4 YR</b><span>B.Sc Nursing<br>degree</span></div>
+        <div class="stat"><b>2</b><span>Courses<br>B.Sc &amp; GNM</span></div>
+        <div class="stat"><b>24×7</b><span>Parent<br>hotline</span></div></div>`}
+      <div class="tiles">
+        <div class="tile"><div class="ti">${svg('cap')}</div><b>Affiliated to<br>RGUHS</b></div>
+        <div class="tile"><div class="ti">${svg('shield')}</div><b>Approved by<br>INC &amp; KSNC</b></div>
+        <div class="tile"><div class="ti">${svg('home')}</div><b>Girls’ hostel<br>on campus</b></div>
+      </div>
+    </div>
+    ${CTA()}
+  </div>
+  ${burst('ADMISSIONS<br>OPEN<br>2027', { size: 230, fill: '#E3262B', fs: 32, rot: 10, pos: `right:40px;top:calc(var(--top) + 420px*var(--k))` })}`;
+};
+
+C.fee = s => `
+  <div class="stripes2"></div>
+  <div class="stack">
+    ${HDR('dark')}
+    <div class="fill px" style="display:flex;flex-direction:column;justify-content:center;gap:calc(24px*var(--k))">
+      <div><div class="one">ONE FEE.</div><div class="zero">ZERO CAPITATION.</div></div>
+      <div class="eqrow">
+        <div class="eqt"><div class="ti">${svg('book')}</div><b>TUITION</b></div><div class="op">+</div>
+        <div class="eqt"><div class="ti">${svg('bed')}</div><b>HOSTEL</b></div><div class="op">+</div>
+        <div class="eqt"><div class="ti">${svg('food')}</div><b>FOOD</b></div><div class="op">+</div>
+        <div class="eqt"><div class="ti">${svg('exam')}</div><b>EXAMS</b></div>
+      </div>
+      <div class="allin">= <em>ALL INCLUDED</em> · NO HIDDEN CHARGES</div>
+      ${s==='sq'?'':`<div class="wabig"><div class="wa">${WA}</div><p>WhatsApp <b>“FEE”</b> to get the full<br>2027 fee sheet for B.Sc &amp; GNM</p></div>`}
+    </div>
+    ${CTA('WhatsApp “FEE” to', 'GET FEES')}
+  </div>
+  ${burst('EASY<br>INSTAL-<br>MENTS', { size: 210, fill: '#E3262B', fs: 31, rot: 12, pos: `right:56px;top:calc(var(--top) + ${s==='sq'?140:190}px)` })}`;
+
+C.par = s => {
+  const ah = { sq: 170, fd: 330, st: 520 }[s];
+  return `
+  <div class="stack" style="color:var(--navy)">
+    ${HDR('dark')}
+    <div class="fill px" style="display:flex;flex-direction:column;justify-content:center;gap:calc(22px*var(--k))">
+      <div class="arch" style="height:${ah}px"></div>
+      <div><div class="script p1">Dear Parents,</div>
+      <div class="p2">YOUR DAUGHTER IS <em>SAFE</em> WITH US.</div></div>
+      <div class="grid6">
+        <div class="gi"><div class="ti">${svg('home')}</div>Girls’ hostel with wardens</div>
+        <div class="gi"><div class="ti">${svg('cam')}</div>CCTV across campus</div>
+        <div class="gi"><div class="ti">${svg('moon')}</div>Fixed campus curfew</div>
+        <div class="gi"><div class="ti">${svg('phone')}</div>24×7 parent hotline</div>
+        <div class="gi"><div class="ti">${svg('food')}</div>Regional food every week</div>
+        <div class="gi"><div class="ti">${svg('lang')}</div>Staff speak Hindi &amp; Bengali</div>
+      </div>
+    </div>
+    ${CTA('Book a live video campus tour', 'BOOK TOUR')}
+  </div>`;
+};
+
+C.car = s => {
+  const h = { sq: 700, fd: 900, st: 860 }[s];
+  return `
+  <div class="globe" style="width:900px;height:900px;right:-300px;top:120px"></div>
+  <div class="globe" style="width:640px;height:640px;right:-170px;top:250px"></div>
+  <div class="globe" style="width:380px;height:380px;right:-40px;top:380px"></div>
+  <img class="cut outline" data-cta="0" src="${CUT}alumna-scrubs.png" style="height:${h}px;right:${s==='st'?-170:-150}px">
+  <div class="cap" data-cta="30" style="right:56px"><b>Saranya K.</b>B.Sc Nursing alumna</div>
+  <div class="stack">
+    ${HDR()}
+    <div class="px" style="margin-top:calc(${s==='sq'?22:40}px*var(--k))">
+      <div class="l1">FROM MURUDESHWAR</div>
+      <div class="l2">TO IRELAND.</div>
+      <div style="font-weight:800;font-size:calc(30px*var(--k));margin-top:calc(14px*var(--k));max-width:600px;line-height:1.3">Our nurses build careers in<br><span class="hl">India &amp; abroad.</span> Yours starts here.</div>
+    </div>
+    <div class="fill px" style="display:flex;flex-direction:column;justify-content:center;gap:calc(18px*var(--k))">
+      <div class="alum"><div class="av" style="background-image:url('${IMG}testimonial/Devika-Mohan.jpg')"></div><div><b>Devika Mohan</b><span>Advanced Practice Nurse · Ireland</span></div></div>
+      <div class="alum"><div class="av" style="background-image:url('${IMG}testimonial/Deeksha-Gouda.jpg')"></div><div><b>Deeksha Gouda</b><span>Staff Nurse · Kasturba Hospital</span></div></div>
+    </div>
+    ${CTA('Start your nursing career', 'APPLY NOW')}
+  </div>`;
+};
+
+const ORDER = ['adm', 'bsc', 'gnm', 'neet', 'campus', 'fee', 'par', 'car'];
+const p = new URLSearchParams(location.search);
+const id = p.get('id') || 'adm', size = p.get('size') || 'fd';
+document.getElementById('root').innerHTML = `<div class="cr ${size} c-${id}">${C[id](size)}</div>`;
+const H = document.querySelector('.cr').offsetHeight, ctaTop = document.querySelector('.cta').getBoundingClientRect().top;
+document.querySelectorAll('[data-cta]').forEach(el => { el.style.bottom = (H - ctaTop + +el.dataset.cta) + 'px'; });
+window.__IDS = ORDER;
 </script>
 </body>
 </html>

@@ -1,11 +1,15 @@
 # RNS College of Nursing: Meta ad creatives
 
-Creatives for the Pan-India Admissions Plan (2027 intake), built from photos and the logo on rnsnursingcollege.com (`../assets/img/`).
+Poster-style admission ads and a Reel for the Pan-India Admissions Plan (2027 intake). Everything is built from the college's own photos (`../assets/img/`, from rnsnursingcollege.com) and real students cut out of those photos (`../assets/cutouts/`). No AI-generated people.
 
-- `out/en/`: final PNGs, English. `NN_sq` 1080×1080, `NN_fd` 1080×1350, `NN_st` 1080×1920
-- `out/overview_*.jpg`: contact sheets for review
-- `copy-en.md`: primary text, headline and description per creative, target states, and a pre-launch claims checklist
-- `creatives.html`: the templates. Open `creatives.html?id=03&size=fd` in a browser to preview one
-- `render.mjs`: re-renders everything (`node render.mjs`, or `node render.mjs 03 07` for some). Needs Playwright with Chromium. It also flags text overflow and story CTAs that fall in the bottom safe zone
+- `out/en/`: static ads, English. `<concept>_fd` 1080×1350, `_sq` 1080×1080, `_st` 1080×1920
+- `out/en/video/`: `reel_9x16.mp4` and `reel_4x5.mp4` (23 s, H.264, silent AAC track) plus frame contact sheets
+- `out/overview_*.jpg`: review sheets
+- `copy-en.md`: ad text per creative, target states, timing, and a pre-launch checklist
+- `creatives.html`: static templates. Preview one with `creatives.html?id=bsc&size=fd`
+- `reel.html`: Reel timeline. Preview it playing with `reel.html?fmt=v&play=1`
+- `render.mjs`: renders all statics (`node render.mjs`, or `node render.mjs bsc neet`). Flags overflow, a clipped phone number and Story CTAs in the unsafe zone
+- `reel.mjs`: renders the Reel frame by frame and encodes it with FFmpeg (`node reel.mjs`, or `node reel.mjs v`)
 
-To add a language, copy the `C` object in `creatives.html`, translate the strings, and point the render output at `out/<lang>/`.
+The phone number is the `PHONE` constant at the top of the script in `creatives.html` and `reel.html`.
+Cutouts were made with rembg (`u2net_human_seg` / `isnet-general-use`) from crops of `laboratory/lab3`, `lab5`, `lab7` and the alumni testimonial photo.

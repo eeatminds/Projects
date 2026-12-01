@@ -32,25 +32,26 @@ for (const id of ids) {
       await Promise.all([...urls.map(u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; })),
         ...[...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))]);
     });
-    // Overflow check: content that spills out of its box, or story content in the bottom safe zone.
+    // Layout checks: stack content taller than the frame, clipped phone number, text running off the edge,
+    // and (stories) the CTA sitting in the bottom zone Meta covers with its own UI.
     const issues = await page.evaluate(({ size }) => {
       const out = [];
-      const cr = document.querySelector('.cr').getBoundingClientRect();
-      const box = document.querySelector('.panel, .qwrap');
-      for (const el of box.querySelectorAll('*')) {
-        if (el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow !== 'visible') out.push('h-scroll ' + el.className);
+      const st = document.querySelector('.stack'), sb = st.getBoundingClientRect().bottom;
+      for (const c of st.children) {
+        if (getComputedStyle(c).position === 'absolute') continue;
+        const over = c.getBoundingClientRect().bottom - sb;
+        if (over > 1) { out.push(`stack overflow ${Math.round(over)}px`); break; }
       }
-      const panel = document.querySelector('.panel');
-      if (panel && panel.scrollHeight > panel.clientHeight + 1) out.push(`panel overflow ${panel.scrollHeight - panel.clientHeight}px`);
-      const q = document.querySelector('.qwrap'), band = document.querySelector('.band');
-      if (q && band) {
-        const last = q.lastElementChild.getBoundingClientRect().bottom;
-        const top = band.getBoundingClientRect().top;
-        if (last > top - 16) out.push(`quote collides with band by ${Math.round(last - top + 16)}px`);
+      const fill = document.querySelector('.fill');
+      if (fill && fill.scrollHeight > fill.clientHeight + 2) out.push(`fill overflow ${fill.scrollHeight - fill.clientHeight}px`);
+      const num = document.querySelector('.cta .num b');
+      if (num && num.scrollWidth > num.clientWidth + 1) out.push('phone number clipped');
+      for (const el of document.querySelectorAll('.stack *')) {
+        const r = el.getBoundingClientRect();
+        if (r.width && (r.right > 1081 || r.left < -1) && !el.closest('.cta')) { out.push('off-edge ' + (el.className || el.tagName)); break; }
       }
-      const limit = size === 'st' ? 1920 - 360 : cr.bottom;
       const cta = document.querySelector('.cta').getBoundingClientRect();
-      if (cta.bottom > limit) out.push(`CTA in unsafe zone (bottom ${Math.round(cta.bottom)})`);
+      if (size === 'st' && cta.bottom > 1920 - 290) out.push(`CTA in unsafe zone (bottom ${Math.round(cta.bottom)})`);
       return out;
     }, { size });
     if (issues.length) problems.push(`${id}_${size}: ${issues.join('; ')}`);

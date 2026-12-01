@@ -1,87 +1,78 @@
 # RNS College of Nursing: Meta ad copy (English)
 
-Pairs with the creatives in `out/en/`. Each concept comes in three files:
-`_sq` 1080×1080 (feed 1:1), `_fd` 1080×1350 (feed 4:5), `_st` 1080×1920 (Stories/Reels 9:16).
+Pairs with the creatives in `out/en/`. Each static concept has three files:
+`_fd` 1080×1350 (feed 4:5, use this one first), `_sq` 1080×1080 (feed 1:1), `_st` 1080×1920 (Stories/Reels 9:16).
+Videos are in `out/en/video/`: `reel_9x16.mp4` (Reels/Stories) and `reel_4x5.mp4` (feed), 23 s each.
 
-All ads are click-to-WhatsApp, so the Meta button is **Send WhatsApp message** unless noted.
-The first reply is automated, and the call centre calls back within 1 hour (per the admissions plan).
+Every ad runs as click-to-WhatsApp, so the Meta button is **Send WhatsApp message**.
+The phone number on every creative is **+91 99640 06920**, taken from rnsnursingcollege.com. If the head-office WhatsApp line is different, change `PHONE` in `creatives.html` and `reel.html` and re-render.
 
-| # | Concept | Plan move | Best states | When to run |
-|---|---------|-----------|-------------|-------------|
-| 01 | Admissions open | General | All | Feb–Oct |
-| 02 | Verify our recognition | Recognition proof | West Bengal, Assam | All year |
-| 03 | NEET backup | NEET backup (B.Sc) | Assam, Manipur, Kerala | Apr–Jul |
-| 04 | One all-in fee | All-in price | West Bengal, Jharkhand | All year |
-| 05 | Safe campus (parents) | Distance feels safe | All | All year |
-| 06 | Alumna in Ireland | Career path | Kerala, Manipur | All year |
-| 07 | Alumna at Kasturba | Career path | All | All year |
-| 08 | Home away from home | Distance feels safe | Tripura, Nagaland, WB, Jharkhand | Apr–Oct |
-| 09 | Group journey | Distance feels safe | WB, Assam, Jharkhand | Aug–Oct |
-| 10 | GNM seat | GNM for 12th pass-outs | Jharkhand, Tripura, Nagaland | Aug–Oct |
+| File | Concept | Plan move | Best states | When |
+|------|---------|-----------|-------------|------|
+| `adm` | Admissions open: B.Sc + GNM | General | All | Feb–Oct |
+| `bsc` | B.Sc Nursing, INC approved | Recognition proof | All | Feb–Sep |
+| `gnm` | G.N.M | GNM for 12th pass-outs | Jharkhand, Tripura, Nagaland | Aug–Oct |
+| `neet` | NEET score not enough for MBBS? | NEET backup | Assam, Manipur, Kerala | Apr–Jul |
+| `campus` | Study B.Sc Nursing & GNM | Recognition proof | West Bengal, Assam | All year |
+| `fee` | One fee. Zero capitation. | All-in price | West Bengal, Jharkhand | All year |
+| `par` | Dear Parents, your daughter is safe | Distance feels safe | All (parents 35–55) | All year |
+| `car` | From Murudeshwar to Ireland | Career path | Kerala, Manipur | All year |
+| `reel` | 23 s campus Reel | Awareness | All | All year |
 
 ---
 
-### 01 · Admissions open
-- **Primary text:** Admissions 2027 are open for B.Sc Nursing and GNM at RNS College of Nursing, Murudeshwar. Recognised by INC and KSNC, affiliated to RGUHS. Message us on WhatsApp for eligibility, fees and hostel details.
-- **Headline:** Admissions 2027: B.Sc Nursing & GNM
-- **Description:** Recognised by INC · KSNC · RGUHS
+### adm · Admissions open
+- **Primary text:** Admissions are open for the 2027–28 batch of B.Sc Nursing and GNM at RNS College of Nursing, Murudeshwar. INC approved, recognised by KSNC, affiliated to RGUHS. Call or WhatsApp us for eligibility, fees and hostel details.
+- **Headline:** Admissions Open: B.Sc Nursing & GNM
+- **Description:** INC · KSNC · RGUHS
 
-### 02 · Verify our recognition
-- **Primary text:** Before you pay any nursing college, check its recognition. We're recognised by INC and KSNC and affiliated to RGUHS. Message us and we'll send you our approval letters so you can verify them yourself.
-- **Headline:** Verify our recognition yourself
-- **Description:** INC · KSNC · RGUHS · Since 2005
+### bsc · B.Sc Nursing
+- **Primary text:** Become a registered nurse with a 4-year B.Sc Nursing degree from RGUHS. INC approved, girls' hostel on campus, and hostel and food in one fee. 12th PCB students can apply for 2027–28.
+- **Headline:** B.Sc Nursing 2027–28: INC Approved
+- **Description:** 4-year degree · RGUHS
 
-### 03 · NEET backup
-- **Primary text:** NEET didn't go your way? B.Sc Nursing is a 4-year RGUHS degree that opens careers in hospitals across India and abroad. Talk to our counsellor on WhatsApp about eligibility for the 2027 intake.
-- **Headline:** Missed MBBS? Choose B.Sc Nursing
+### gnm · G.N.M
+- **Primary text:** GNM admissions are open for 2027–28. A 3-year General Nursing & Midwifery diploma, recognised by INC and KSNC, with an all-inclusive fee you can pay in instalments. WhatsApp us to check your eligibility.
+- **Headline:** GNM Admissions Open: 2027–28
+- **Description:** 3-year diploma · 12th pass
+
+### neet · NEET backup
+- **Primary text:** NEET score not enough for MBBS? Don't drop a year. B.Sc Nursing is a 4-year RGUHS degree that leads to careers in hospitals across India and abroad. Talk to our counsellor on WhatsApp today.
+- **Headline:** Don't Drop a Year. Choose B.Sc Nursing.
 - **Description:** For 12th PCB students
 
-### 04 · One all-in fee
-- **Primary text:** One all-in fee covers tuition, hostel, food and exams. No capitation, no hidden charges, and easy instalments. Message us on WhatsApp for the full 2027 fee sheet.
-- **Headline:** One fee. Everything included.
-- **Description:** No capitation. Pay in instalments.
+### campus · Study B.Sc Nursing & GNM
+- **Primary text:** Study B.Sc Nursing or GNM at RNS College of Nursing, Murudeshwar, training nurses since 2005. INC approved, RGUHS affiliated, with a girls' hostel on campus and a 24×7 parent hotline.
+- **Headline:** Nursing Education Since 2005
+- **Description:** INC approved · RGUHS affiliated
 
-### 05 · Safe campus (parents)
-- **Primary text:** Parents, see where your daughter will live and study. A girls' hostel with resident wardens, CCTV across campus, a fixed curfew and a 24×7 parent hotline. Book a live video tour of the campus.
-- **Headline:** Book a live video campus tour
+### fee · One fee
+- **Primary text:** One fee covers tuition, hostel, food and exams. Zero capitation, no hidden charges, and easy instalments. WhatsApp "FEE" to get the full 2027 fee sheet for B.Sc Nursing and GNM.
+- **Headline:** One Fee. Zero Capitation.
+- **Description:** WhatsApp "FEE" for the fee sheet
+
+### par · Parents
+- **Primary text:** Dear parents, your daughter is safe with us. Girls' hostel with wardens, CCTV across campus, a fixed curfew, a 24×7 parent hotline, regional food every week, and staff who speak Hindi and Bengali. Book a live video tour of the campus.
+- **Headline:** Book a Live Video Campus Tour
 - **Description:** Girls' hostel · 24×7 parent hotline
 
-### 06 · Alumna in Ireland
-- **Primary text:** Devika Mohan studied B.Sc Nursing with us (2015–19). Today she's an advanced practice nurse in Ireland. Start your nursing journey at RNS College of Nursing. Admissions 2027 are open.
+### car · Careers
+- **Primary text:** From Murudeshwar to Ireland. Our alumni work as nurses in India and abroad: Devika Mohan is an advanced practice nurse in Ireland, and Deeksha Gouda is a staff nurse at Kasturba Hospital, Manipal. Start your nursing career with us.
 - **Headline:** From Murudeshwar to Ireland
-- **Description:** B.Sc Nursing · Admissions 2027
+- **Description:** B.Sc Nursing & GNM · 2027–28
 
-### 07 · Alumna at Kasturba Hospital
-- **Primary text:** Deeksha Gouda (2022 batch) is now a staff nurse at Kasturba Hospital, Manipal. Learn from faculty who know what hospitals need. Admissions 2027 are open for B.Sc Nursing and GNM.
-- **Headline:** Trained here. Hired at Kasturba.
-- **Description:** B.Sc Nursing & GNM · 2027
-
-### 08 · Home away from home
-- **Primary text:** Studying far from home? At RNS you get a buddy from your own state, a regional food day every week, staff who speak Hindi and Bengali, and leave for major festivals. Talk to a current student on WhatsApp.
-- **Headline:** Far from home. Never on your own.
-- **Description:** Students from every state
-
-### 09 · Group journey
-- **Primary text:** In the admission month, new students travel together from Kolkata, Guwahati and Ranchi with a staff escort, all the way to our campus in Murudeshwar. Message us to book your place.
-- **Headline:** We'll travel with you to campus
-- **Description:** Staff escort · Konkan Railway
-
-### 10 · GNM seat
-- **Primary text:** Looking for a GNM seat in 2027? Our 3-year INC-recognised GNM diploma is open to 12th pass-outs, with one all-in fee in instalments and a path to Post Basic B.Sc Nursing. Check your eligibility on WhatsApp.
-- **Headline:** GNM admissions 2027 are open
-- **Description:** 3-year diploma · INC recognised
+### reel · 23 s Reel
+- **Primary text:** Dream of becoming a nurse? See RNS College of Nursing, Murudeshwar: INC approved, hands-on clinical training, a safe girls' hostel and one all-in fee. Admissions are open for 2027–28. Call or WhatsApp +91 99640 06920.
+- **Headline:** Admissions Open: B.Sc Nursing & GNM
+- **Audio:** the files carry a silent track. Add a track from Meta's licensed music library in Ads Manager when you upload.
 
 ---
 
 ## Check before these go live
 
-Each item below is a claim on a creative. Confirm it's true for 2027, or tell us to pull the line.
-
-- [ ] **Recognition:** INC, KSNC and RGUHS letters for the 2027 intake (60 B.Sc + 60 GNM) are in hand and ready to send on WhatsApp (02).
-- [ ] **GNM board:** GNM is examined by KSDNEB (01) and is INC-recognised (10).
-- [ ] **Hostel safety:** resident wardens, CCTV, curfew and a 24×7 parent hotline all exist (05).
-- [ ] **Student support:** buddy system, weekly regional food day, Hindi/Bengali-speaking staff and festival leave (08).
-- [ ] **Group journey** from Kolkata, Guwahati and Ranchi with a staff escort is confirmed (09).
-- [ ] **Fee sheet:** the all-in fee and instalment plan are final before 04 runs. Once they are, the figure can go on the creative.
-- [ ] **Alumni consent:** Devika Mohan and Deeksha Gouda have agreed in writing to their photo, name and quote appearing in paid ads (06, 07). Their quotes are lightly edited from the website testimonials.
-- [ ] **Post Basic B.Sc path** (10): stated as a general route, not as a seat at RNS.
+- [ ] **Phone line:** +91 99640 06920 is the right number for calls and WhatsApp, and someone answers it.
+- [ ] **Hostel and safety:** wardens, CCTV, curfew, a 24×7 parent hotline, regional food and Hindi/Bengali-speaking staff all exist (`par`, `campus`, `reel`).
+- [ ] **Fee sheet:** the all-inclusive fee and instalment plan are ready to send when someone WhatsApps "FEE" (`fee`).
+- [ ] **GNM eligibility:** "12th pass" matches the KSDNEB rule for out-of-state students (`gnm`, `adm`).
+- [ ] **Consent:** the students in the cutouts (lab photos) and the alumni shown (Saranya K., Devika Mohan, Deeksha Gouda) have agreed to appear in paid ads.
+- [ ] **Approval wording:** INC "approved", KSNC "recognised", RGUHS "affiliated" match the current letters.
