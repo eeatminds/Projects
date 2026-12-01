@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="512" height="512" role="img" aria-label="Rankyaan"><title>Rankyaan</title>
+  <rect width="160" height="160" rx="38" fill="#03201D"/><g transform="translate(20 20)"><defs><linearGradient id="Cicg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#C5F24A"/><stop offset="1" stop-color="#10B981"/></linearGradient><linearGradient id="Cico" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#10B981"/><stop offset="1" stop-color="#C5F24A"/></linearGradient><linearGradient id="Cicf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C5F24A"/><stop offset="1" stop-color="#C5F24A00"/></linearGradient>
+    <clipPath id="Cicback"><rect x="0" y="0" width="120" height="64"/></clipPath>
+    <clipPath id="Cicfront"><rect x="0" y="64" width="120" height="56"/></clipPath></defs>
+  <path d="M10 78 C 10 60, 110 34, 110 52 C 110 70, 10 96, 10 78 Z" fill="none" stroke="url(#Cico)" stroke-width="5" clip-path="url(#Cicback)" opacity=".55"/>
+  <path d="M58 96 Q61 108 64 116 Q67 108 70 96 Z" fill="url(#Cicf)"/>
+  <path d="M64 4 C74 13 76 25 76 36 L76 94 Q76 98 72 98 L56 98 Q52 98 52 94 L52 36 C52 25 54 13 64 4 Z" fill="#FFFFFF"/>
+  <path d="M52 30 L36 42" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="64" cy="36" r="4.5" fill="#03201D"/>
+  <path d="M10 78 C 10 60, 110 34, 110 52 C 110 70, 10 96, 10 78 Z" fill="none" stroke="#03201D" stroke-width="11" clip-path="url(#Cicfront)"/>
+  <path d="M10 78 C 10 60, 110 34, 110 52 C 110 70, 10 96, 10 78 Z" fill="none" stroke="url(#Cico)" stroke-width="5" clip-path="url(#Cicfront)"/>
+  <circle cx="108" cy="49" r="4" fill="#C5F24A"/></g></svg>

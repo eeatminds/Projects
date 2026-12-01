@@ -1,0 +1,31 @@
+/* Rankyaan design tokens. Same block as the top of website/rankyaan-master.html.
+   Usage rules and contrast table: website/COLOR-GUIDE.md */
+:root{
+  /* Brand */
+  --ry-night:#070C1C;       /* scrolled header, footer, dark sections */
+  --ry-navy:#0B1F4B;        /* headings on light, logo "Rank", navy sections */
+  --ry-navy-700:#13306E;    /* navy hover, chart bars */
+  --ry-orange:#FF5A1F;      /* Launch Orange: primary CTA, accents, "yaan" */
+  --ry-orange-hi:#FF7A3D;   /* primary CTA hover */
+  --ry-burn:#C2410C;        /* small orange text on white, white-text buttons */
+  --ry-amber:#FFB020;       /* highlights on dark, star ratings */
+  --ry-blue:#1E4FD8;        /* text links on light */
+  /* Neutrals */
+  --ry-ink:#0B1F4B;         /* = navy, for headings */
+  --ry-text:#475569;        /* body text on white or cloud */
+  --ry-muted:#64748B;       /* captions, on WHITE only */
+  --ry-line:#E2E8F0;        /* borders, dividers */
+  --ry-cloud:#F5F7FB;       /* alternate light sections */
+  --ry-white:#FFFFFF;
+  --ry-mist:#A7B1C8;        /* body text on night or navy */
+  /* Effects */
+  --ry-grad-launch:linear-gradient(135deg,#FF7A3D 0%,#FF5A1F 45%,#E8400C 100%);
+  --ry-grad-night:radial-gradient(1200px 600px at 85% -10%,rgba(255,90,31,.28),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(30,79,216,.30),transparent 60%),#070C1C;
+  --ry-shadow:0 1px 2px rgba(11,31,75,.06),0 8px 24px rgba(11,31,75,.06);
+  --ry-shadow-lg:0 24px 60px rgba(7,12,28,.18);
+  /* Type and shape */
+  --ry-font-display:"Sora",system-ui,sans-serif;
+  --ry-font-body:"Inter",system-ui,sans-serif;
+  --ry-radius:16px; --ry-radius-lg:24px; --ry-radius-pill:999px;
+  --ry-container:1200px; --ry-header-h:76px;
+}
