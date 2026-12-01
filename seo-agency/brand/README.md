@@ -1,36 +1,47 @@
 # Rankyaan brand kit
 
-![Brand sheet](rankyaan-brand-sheet.png)
+![Website header](../website/preview-header-transparent.png)
 
 ## The mark
 Two rising bars form a ranking chart, the launchpad. The third and tallest bar is
 a rocket ("yaan", as in Chandrayaan) with a "1" cut into it. Read together:
-**rankings + launch + #1**, which is the tagline *Your launchpad to #1*.
+**growth + launch + #1**, which is the tagline *Your launchpad to #1*.
+
+**v2 refinements:**
+- The bars and the wordmark share one baseline.
+- The rocket rises above the cap height.
+- The flame has a hot core, and the rocket a soft highlight.
+- The tagline is larger.
+- New dark versions for the transparent and black website header.
 
 ## Files (`logo/`)
 | File | Use |
 |---|---|
-| `rankyaan-logo.svg` / `.png` | Main logo, no tagline. Website header, Google Business Profile cover |
-| `rankyaan-logo-tagline.svg` / `.png` | With tagline. Proposals, homepage hero, email signature |
-| `rankyaan-logo-dark.svg`, `rankyaan-logo-tagline-dark.svg` | On navy or dark photos. Footer, slides |
-| `rankyaan-logo-stacked.svg` / `.png` | Square spaces: social posts, banners, merch |
-| `rankyaan-mark.svg` / `.png` | Mark only, at large sizes |
-| `rankyaan-icon.svg` / `.png` | Favicon, Google Business Profile logo, social avatars |
-| `rankyaan-icon-white.svg` / `.png` | Alternative avatar on orange |
+| `rankyaan-logo-dark.svg` | **Website header and footer** (white "Rank", orange "yaan"). Works transparent over the hero and on Night or black |
+| `rankyaan-logo.svg` | On white or light sections, documents |
+| `rankyaan-logo-tagline.svg`, `rankyaan-logo-tagline-dark.svg` | Proposals, email signature, slides |
+| `rankyaan-logo-mono-navy.svg`, `rankyaan-logo-mono-white.svg` | One-colour printing, embossing, on orange |
+| `rankyaan-mark.svg`, `rankyaan-mark-dark.svg` | Mark only, at large sizes |
+| `rankyaan-icon.svg`, `rankyaan-icon-navy.svg` | Social avatars, Google Business Profile logo |
+| `favicon.svg` | Browser tab |
 
-SVGs are self-contained: lettering is converted to outlines, so no fonts are needed.
-Use SVG on the website and PNG elsewhere.
+Every SVG has a PNG beside it with a transparent background. The SVGs are self-contained, with the lettering converted to outlines.
 
 ## Rules
 - Keep clear space around the logo equal to the width of one bar.
-- Minimum width: 120 px for the full logo, 16 px for the icon.
+- Minimum size: 32 px tall for the full logo, 16 px for the favicon.
 - Don't recolour, stretch, rotate or add effects.
+- Over photos, add a dark overlay first.
 - Don't use ISRO's name, logo or imagery alongside the brand.
 
-## Colours and type
-See `brand-tokens.css`. Headings in **Sora** (Google Fonts), body text in **Inter**.
+## Colours, type and website
+- **Master page:** `../website/rankyaan-master.html`, with the header, every section and the footer.
+- **Colour guide:** `../website/COLOR-GUIDE.md`, with the palette, section rhythm, buttons, contrast table and a brief you can paste.
+- **Tokens:** `brand-tokens.css`, the same `:root` block as the master page.
+- **Fonts:** Sora for headings, Inter for body text (both on Google Fonts).
 
-`source/build.js` regenerates every file.
+`rankyaan-brand-sheet.png` shows the v1 logo and is kept for reference.
+`source/v2.js` regenerates every logo file, and `source/mkmaster.js` regenerates the master page.
 
 ## Alternative concepts (`concepts/`)
 Four further directions, each with its own palette, shown in a website hero mock-up
