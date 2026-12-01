@@ -1,0 +1,14 @@
+/* Rankyaan brand tokens. Contrast ratios are measured against white unless noted. */
+:root {
+  --ry-navy:   #0B1F4B; /* Deep Orbit: headings, header, footer. 16.0:1 */
+  --ry-orange: #FF5A1F; /* Launch Orange: brand accent, icons, large text only (3.1:1) */
+  --ry-burn:   #C2410C; /* Burn Orange: buttons with white text. 5.2:1 */
+  --ry-amber:  #FFB020; /* Ignition: badges and highlights on navy. 8.8:1 on navy */
+  --ry-blue:   #1E4FD8; /* Signal Blue: links, charts. 6.6:1 */
+  --ry-slate:  #475569; /* Slate: body text. 7.6:1 */
+  --ry-cloud:  #F5F7FB; /* Cloud: section backgrounds */
+  --ry-white:  #FFFFFF;
+
+  --ry-font-heading: "Sora", system-ui, sans-serif;   /* 800 for headings, 600 for labels */
+  --ry-font-body: "Inter", system-ui, sans-serif;
+}
