@@ -3,7 +3,8 @@
 Poster-style admission ads and a Reel for the Pan-India Admissions Plan (2027 intake). Everything is built from the college's own photos (`../assets/img/`, from rnsnursingcollege.com) and real students cut out of those photos (`../assets/cutouts/`). No AI-generated people.
 
 - `out/en/`: static ads, English. `<concept>_fd` 1080×1350, `_sq` 1080×1080, `_st` 1080×1920
-- `out/en/video/`: `reel_9x16.mp4` and `reel_4x5.mp4` (23 s, H.264, silent AAC track) plus frame contact sheets
+- `out/en/video/`: `reel_9x16.mp4` and `reel_4x5.mp4` (23.4 s, H.264 + AAC music) plus frame contact sheets
+- `music.py` → `music.wav`: original 92.3 BPM instrumental synthesised in Python (numpy/scipy). One bar = 2.6 s = one Reel scene. `reel.mjs` muxes it in
 - `out/overview_*.jpg`: review sheets
 - `copy-en.md`: ad text per creative, target states, timing, and a pre-launch checklist
 - `creatives.html`: static templates. Preview one with `creatives.html?id=bsc&size=fd`

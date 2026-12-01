@@ -1,4 +1,4 @@
-// Renders reel.html frame by frame and encodes MP4s with FFmpeg (silent AAC track included for upload compatibility).
+// Renders reel.html frame by frame and encodes MP4s with FFmpeg, muxing music.wav (or a silent track if it is absent).
 // Usage: node reel.mjs [v|f ...]   Output: out/en/video/reel_9x16.mp4 (1080x1920), reel_4x5.mp4 (1080x1350)
 // Also writes a contact sheet of 1 frame per second for review: out/en/video/reel_<fmt>_frames.jpg
 import { createRequire } from 'module';
@@ -31,10 +31,12 @@ for (const key of want) {
   const dur = await page.evaluate(() => window.__DUR);
   const frames = Math.round(dur * FPS);
   const mp4 = path.join(outDir, `${name}.mp4`);
+  const music = path.join(here, 'music.wav');   // made by music.py; silent track if it is missing
+  const audioIn = fs.existsSync(music) ? ['-i', music] : ['-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=48000'];
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-',
-    '-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=48000',
+    ...audioIn,
     '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
-    '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', mp4], { stdio: ['pipe', 'inherit', 'inherit'] });
+    '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', mp4], { stdio: ['pipe', 'inherit', 'inherit'] });
   const sheetDir = fs.mkdtempSync(path.join(outDir, '.frames-'));
   for (let i = 0; i < frames; i++) {
     await page.evaluate(t => window.seek(t), i / FPS);

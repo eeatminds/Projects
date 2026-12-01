@@ -93,7 +93,8 @@ const seal = (top, bottom, mid, status) => { const i = ++sn; return `<svg class=
   <rect x="44" y="114" width="112" height="24" rx="5" fill="#E3262B"/>
   <text x="100" y="131.5" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="13.5" fill="#fff" letter-spacing="1.5">${status}</text></svg>`; };
 
-/* a/b = scene start/end (s). kb = Ken Burns [scale0, scale1, x0%, x1%, y0%, y1%]. Items: fx up|pop|left|right|rise, at = seconds after scene start. */
+/* Timeline is on a 92.3 BPM grid: one bar = 2.6 s, so every cut lands on a downbeat of music.wav.
+   a/b = scene start/end (s). kb = Ken Burns [scale0, scale1, x0%, x1%, y0%, y1%]. Items: fx up|pop|left|right|rise, at = seconds after scene start. */
 const S = [
   { a: 0, b: 2.6, bg: 'banner4.webp', pos: 'center 30%', kb: [1.18, 1.05, 2, -2, 0, 0], brand: false, html: `
     <div class="mid"><span class="k k1" data-fx="up" data-at=".05">DREAM OF</span><span class="k k1" data-fx="up" data-at=".22">BECOMING A</span>
@@ -102,32 +103,32 @@ const S = [
     <div class="mid"><div class="logo" data-fx="pop" data-at=".05"><img src="${IMG}Nursing-logo.png"></div>
     <span class="k k3" data-fx="up" data-at=".3">RNS COLLEGE</span><span class="k k3 y" data-fx="up" data-at=".42">OF NURSING</span>
     <span class="pill" data-fx="up" data-at=".7">Murudeshwar · Since 2005</span></div>` },
-  { a: 5.2, b: 8.0, bg: 'laboratory/lab6.jpg', pos: 'center 35%', kb: [1.1, 1.2, -2, 2, 0, 0], shade: 'dark', html: `
+  { a: 5.2, b: 7.8, bg: 'laboratory/lab6.jpg', pos: 'center 35%', kb: [1.1, 1.2, -2, 2, 0, 0], shade: 'dark', html: `
     <div class="mid"><span class="k k4" data-fx="up" data-at=".05">CHOOSE YOUR COURSE</span>
     <div class="cardrow"><div class="ccard cc1" data-fx="left" data-at=".25"><b>B.Sc NURSING</b><span>4-year degree · RGUHS</span></div>
     <div class="ccard cc2" data-fx="right" data-at=".45"><b>G.N.M</b><span>3-year diploma · 12th pass</span></div></div></div>` },
-  { a: 8.0, b: 10.6, bg: 'laboratory/lab3.jpg', pos: 'center 30%', kb: [1.2, 1.08, 0, 0, -2, 1], shade: 'dark', html: `
+  { a: 7.8, b: 10.4, bg: 'laboratory/lab3.jpg', pos: 'center 30%', kb: [1.2, 1.08, 0, 0, -2, 1], shade: 'dark', html: `
     <div class="mid"><span class="k k1" data-fx="up" data-at=".05">FULLY</span><span class="k k2 y" data-fx="pop" data-at=".2">APPROVED</span>
     <div class="seals"><span data-fx="pop" data-at=".5">${seal('INDIAN NURSING', 'COUNCIL', 'INC', 'APPROVED')}</span>
     <span data-fx="pop" data-at=".65">${seal('KARNATAKA STATE', 'NURSING COUNCIL', 'KSNC', 'RECOGNISED')}</span>
     ${V ? '' : ''}<span data-fx="pop" data-at=".8">${seal('RAJIV GANDHI UNIV.', 'OF HEALTH SCIENCES', 'RGUHS', 'AFFILIATED')}</span></div></div>` },
-  { a: 10.6, b: 11.9, bg: 'laboratory/lab2.jpg', pos: 'center 40%', kb: [1.06, 1.14, 0, -2, 0, 0], html: `
+  { a: 10.4, b: 11.7, bg: 'laboratory/lab2.jpg', pos: 'center 40%', kb: [1.06, 1.14, 0, -2, 0, 0], html: `
     <div class="mid"><span class="k k1" data-fx="up" data-at=".05">HANDS-ON</span></div>` },
-  { a: 11.9, b: 13.2, bg: 'laboratory/lab8.jpg', pos: 'center 30%', kb: [1.14, 1.06, 2, 0, 0, 0], html: `
+  { a: 11.7, b: 13.0, bg: 'laboratory/lab8.jpg', pos: 'center 30%', kb: [1.14, 1.06, 2, 0, 0, 0], html: `
     <div class="mid"><span class="k k1">HANDS-ON</span><span class="k k1 y" data-fx="up" data-at=".05">CLINICAL</span><span class="k k1 y" data-fx="up" data-at=".15">TRAINING</span></div>` },
-  { a: 13.2, b: 15.8, bg: 'library/library6.jpg', pos: 'center 40%', kb: [1.08, 1.18, 0, 0, 0, 0], shade: 'dark', html: `
+  { a: 13.0, b: 15.6, bg: 'library/library6.jpg', pos: 'center 40%', kb: [1.08, 1.18, 0, 0, 0, 0], shade: 'dark', html: `
     <div class="mid"><span class="k k3" data-fx="up" data-at=".05">STUDY. STAY. <span class="y">SAFE.</span></span>
     <div class="ticks"><div class="tick" data-fx="left" data-at=".3"><i></i>Girls’ hostel with wardens</div>
     <div class="tick" data-fx="left" data-at=".45"><i></i>Hostel + food + tuition</div>
     <div class="tick" data-fx="left" data-at=".6"><i></i>One all-in fee · No capitation</div></div></div>` },
-  { a: 15.8, b: 18.6, color: '#011A41', html: `
+  { a: 15.6, b: 18.2, color: '#011A41', html: `
     <div style="position:absolute;inset:0;background:radial-gradient(80% 60% at 70% 40%,#0E4BA8,#011A41 70%)"></div>
     <img class="cut" data-fx="rise" data-at=".0" src="${CUT}alumna-scrubs.png" style="height:${V ? 860 : 700}px;right:${V ? -110 : -90}px;bottom:${V ? 470 : 0}px">
     <div class="mid" style="align-items:flex-start;text-align:left"><span class="k k3" data-fx="up" data-at=".1">CAREERS IN</span>
     <span class="k k3 y" data-fx="up" data-at=".22">INDIA &amp;</span><span class="k k3 y" data-fx="up" data-at=".34">ABROAD</span>
     <div class="chip" data-fx="left" data-at=".6"><div class="av" style="background-image:url('${IMG}testimonial/Devika-Mohan.jpg')"></div><div><b>Devika Mohan</b><span>Alumna · Nurse in Ireland</span></div></div>
     <div class="chip" data-fx="left" data-at=".75"><div class="av" style="background-image:url('${IMG}testimonial/Deeksha-Gouda.jpg')"></div><div><b>Deeksha Gouda</b><span>Alumna · Kasturba Hospital</span></div></div></div>` },
-  { a: 18.6, b: 23.0, html: `
+  { a: 18.2, b: 23.4, html: `
     <div class="endbg"></div>
     <img class="cut" data-fx="rise" data-at=".1" src="${CUT}students-row.png" style="width:${V ? 1040 : 820}px;left:50%;margin-left:-${V ? 520 : 410}px;bottom:${V ? 300 : -30}px">
     <div class="mid" style="justify-content:flex-start;${V ? 'top:300px' : 'top:60px'}">
@@ -151,7 +152,7 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, p) => a + (b - a) * p;
 const out3 = p => 1 - Math.pow(1 - p, 3);
 const back = p => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
-const CUTS = S.slice(1).map(s => s.a).filter(a => a !== 11.9);   // hard-cut inside the training beat, wipe elsewhere
+const CUTS = S.slice(1).map(s => s.a).filter(a => a !== 11.7);   // hard-cut inside the training beat, wipe elsewhere
 const DUR = S[S.length - 1].b;
 
 window.seek = t => {
@@ -160,7 +161,8 @@ window.seek = t => {
     s.el.style.visibility = on ? 'visible' : 'hidden';
     if (!on) continue;
     const p = clamp((t - s.a) / (s.b - s.a));
-    if (s.bgEl) { const k = s.kb; s.bgEl.style.transform = `scale(${lerp(k[0], k[1], p)}) translate(${lerp(k[2], k[3], p)}%, ${lerp(k[4], k[5], p)}%)`; }
+    const ph = (t % 1.3) / 1.3, punch = 1 + 0.035 * Math.exp(-ph * 9);
+    if (s.bgEl) { const k = s.kb; s.bgEl.style.transform = `scale(${lerp(k[0], k[1], p) * punch}) translate(${lerp(k[2], k[3], p)}%, ${lerp(k[4], k[5], p)}%)`; }
     for (const it of s.items) {
       const q = clamp((t - s.a - +it.dataset.at) / 0.45), fx = it.dataset.fx;
       it.style.opacity = clamp(q * 4);
@@ -172,7 +174,7 @@ window.seek = t => {
       else if (fx === 'pulse') { const u = t - s.a - +it.dataset.at; it.style.transform = `scale(${q < 1 ? 0.4 + 0.6 * back(q) : 1 + 0.06 * Math.sin(u * Math.PI * 2 * 1.4)})`; }
     }
   }
-  brand.style.opacity = (t > 5.2 && t < 18.6) ? 1 : 0;
+  brand.style.opacity = (t > 5.2 && t < 18.2) ? 1 : 0;
   // diagonal double wipe across each scene boundary (0.42s, covers the frame at the cut)
   // band is 2200px wide; at the cut its centre sits on the frame centre, so the whole frame is covered
   const sm = p => p * p * (3 - 2 * p), X = p => lerp(-2200 - 450, 1080 + 450, sm(p));

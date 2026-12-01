@@ -64,7 +64,7 @@ The phone number on every creative is **+91 99640 06920**, taken from rnsnursing
 ### reel · 23 s Reel
 - **Primary text:** Dream of becoming a nurse? See RNS College of Nursing, Murudeshwar: INC approved, hands-on clinical training, a safe girls' hostel and one all-in fee. Admissions are open for 2027–28. Call or WhatsApp +91 99640 06920.
 - **Headline:** Admissions Open: B.Sc Nursing & GNM
-- **Audio:** the files carry a silent track. Add a track from Meta's licensed music library in Ads Manager when you upload.
+- **Audio:** original 92 BPM dhol-pop instrumental (`music.wav`, made by `music.py`), timed so every cut lands on a downbeat and the drop hits on the end card. It was composed for this ad, so there is nothing to license. Upload the MP4 as is; do not add Meta library music on top.
 
 ---
 
