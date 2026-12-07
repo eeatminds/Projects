@@ -1,0 +1,49 @@
+market,keyword,monthly_searches,keyword_difficulty,target_url,action
+IN,international driving license india,6600,24,/international-driving-license-india/,NEW hub
+IN,international driving permit india,1900,27,/international-driving-license-india/,NEW hub
+IN,how to get international driving license in india,1000,15,/international-driving-license-india/,NEW hub
+IN,international driving license online,1000,,/international-driving-license-india/,"NEW hub (section ""Can you get it online"")"
+IN,international driving license apply online,880,,/international-driving-license-india/,NEW hub (Parivahan steps)
+IN,parivahan international driving license,260,21,/international-driving-license-india/,NEW hub (Parivahan steps)
+IN,international driving license price,1300,17,/blog/international-driving-license-price-registration/,Rewrite
+IN,international driving license fees,210,25,/blog/international-driving-license-price-registration/,Rewrite
+IN,international driving license validity,390,30,/blog/how-long-does-an-idp-last/,Rewrite
+IN,international driving license renewal,170,,/blog/idp-renewal-in-india/,Rewrite + expand
+IN,indian driving license valid in which countries,260,,/blog/indian-driving-licence-valid-countries/,NEW post
+IN,international driving license delhi,590,28,/blog/how-to-get-international-driving-permit-in-delhi/,Retitle
+IN,international driving license mumbai,590,33,/blog/international-driving-license-mumbai/,NEW post
+IN,international driving license bangalore,590,35,/blog/international-driving-license-bangalore/,NEW post
+IN,international driving license kerala,590,24,/blog/international-driving-license-kerala/,Retitle + links
+IN,international driving license hyderabad,390,23,/blog/international-driving-permit-hyderabad/,Retitle + links
+IN,international driving license chennai,260,24,/blog/international-driving-license-chennai/,NEW post
+IN,international driving license pune,140,16,/blog/international-driving-license-pune/,NEW post
+IN,international driving license dubai,480,23,/blog/international-driving-license-dubai-for-indians/,Expand
+IN,idp online,880,32,/blog/is-online-international-driving-permit-legitimate/,Rewrite honestly
+IN,international driving license,8100,34,/ (homepage) + /why-do-i-need-an-idp/,Long-term head term
+IN,international driving permit,8100,43,/why-do-i-need-an-idp/,Long-term head term
+IN,international driving licence,320,,/international-driving-license-india/,Spelling variant
+IN+UK,can i drive in uk with indian license,280,22,/blog/can-i-drive-in-uk-with-indian-license/,NEW post
+UK,international driving permit uk,4400,16,/international-driving-permit-uk/,NEW hub
+UK,idp uk,1300,52,/international-driving-permit-uk/,NEW hub
+UK,international drivers licence uk,320,36,/international-driving-permit-uk/,NEW hub
+UK,international driving permit cost,260,47,/international-driving-permit-uk/,NEW hub (cost section)
+UK,international driving permit paypoint,880,27,/blog/international-driving-permit-paypoint/,NEW post
+UK,international driving permit post office,480,31,/blog/international-driving-permit-paypoint/,NEW post
+UK,international driving permit near me,590,42,/blog/international-driving-permit-paypoint/,NEW post (store finder)
+UK,international driving permit 1949,1000,56,/blog/international-driving-permit-1949-vs-1968/,NEW post
+UK,do i need an international driving permit,720,31,/travel-guides/international-driving-permit-complete-guide-for-driving-abroad/,Retitle
+UK,international driving permit online,390,52,/blog/is-online-international-driving-permit-legitimate/,Rewrite honestly
+UK,international driving permit japan,880,12,/japan-permit/,Tier 1 rewrite (honest: official IDP only)
+UK,can i drive in japan with a uk licence,,,/blog/can-i-drive-in-japan-with-a-uk-license/,Retitle
+UK,international driving permit thailand,720,34,/thailand-permit/,Tier 1 rewrite
+UK,international driving permit usa,480,64,/united-states-permit/,Tier 1 rewrite + merge
+UK,international driving permit australia,140,16,/australia-permit/,Tier 1 rewrite
+UK,international driving permit dubai,110,11,/united-arab-emirates-permit/,Tier 1 rewrite + merge
+UK,international driving permit,22200,57,/why-do-i-need-an-idp/ + /international-driving-permit-uk/,Long-term head term
+UK,international driving license,9900,27,/international-driving-permit-uk/,Head term; currently lands on /united-kingdom-permit/ (wrong intent)
+UK,international driving licence,2900,53,/international-driving-permit-uk/,Head term
+UK,driving in uk with foreign licence,,,/united-kingdom-permit/,Repositioned for visitors
+Global,international driving permit saint vincent,,,/saint-vincent-and-the-grenadines-permit/,Quick win: ~292 impressions at position 9.6
+Global,idp meaning / what is an idp,,,/why-do-i-need-an-idp/,Already #1: protect
+Brand,e-idpa / idpa,,,/,Brand
+Brand,is e-idpa legit,,,/is-idpa-legit/,NEW page

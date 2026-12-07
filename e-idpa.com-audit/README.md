@@ -1,0 +1,55 @@
+# e-idpa.com SEO audit and implementation pack
+
+This is an SEO audit of https://e-idpa.com/. It is written so a web developer with no SEO background can implement it by copying and pasting.
+
+The main markets are **India** and the **United Kingdom**; other English-speaking countries come second.
+
+## Start here
+
+1. **`FULL-AUDIT-REPORT.md`**: what is wrong, why it matters, and the strategy (health score 37/100). Read sections 1–3.
+2. **`ACTION-PLAN.md`**: the task list, in order: Phase 1 Critical, then Phase 2 High, then Phase 3 Growth.
+3. **`implementation/`**: exact instructions for each task:
+
+| File | What it covers |
+|---|---|
+| `01-trust-and-claims-copy.md` | **Start with this one.** Removes misleading claims and adds honest copy. |
+| `02-indexing-crawl-sitemaps-languages.md` | TranslatePress, Yoast settings, noindex, sitemaps, canonicals |
+| `03-redirects.md` + `htaccess-redirects.txt` | 46 redirects |
+| `04-core-pages-copy.md` | Homepage, pricing, FAQ, about and other core pages |
+| `05-india-hub-page.md` | The new India page and India posts |
+| `06-uk-hub-page.md` | The new UK page and the UK visitor page |
+| `07-country-page-template.md` | The 241 country pages |
+| `08-blog-posts-and-content-plan.md` | Blog rewrites, merges and new content |
+| `09-schema.md` | Structured data |
+| `10-performance-images-security.md` | Speed, images, security headers |
+| `11-internal-linking.md` | Menus, footer, A–Z country list, breadcrumbs |
+| `12-ai-search-geo.md` + `llms.txt` | AI search (ChatGPT, Perplexity, AI Overviews) |
+| `13-offpage-links-reputation.md` | Links and reviews |
+| `14-qa-and-measurement.md` | Checks, a test script, tracking |
+| `robots.txt` | Replacement file |
+| `functions-php-snippets.php` | All PHP code in one place |
+
+4. **`data/`**: bulk-edit spreadsheets:
+
+| File | What it covers |
+|---|---|
+| `country-pages-rewrite.csv` | 241 country pages: new title, meta, H1, tier, slug fixes, bugs |
+| `blog-posts-rewrite.csv` | 44 posts: action, new title, meta, H1 |
+| `redirects.csv` | Redirects, in a format the Redirection plugin can import |
+| `keyword-to-url-map.csv` | Which page targets which keyword |
+| `keyword-research.tsv` | Search volume and difficulty for India and the UK |
+
+## Site facts used throughout
+
+- **Platform:** WordPress + WooCommerce + Elementor Pro, on a Storefront child theme ("IDPA").
+- **Plugins:**
+  - Yoast SEO
+  - TranslatePress (16 languages)
+  - SiteGround Speed Optimizer
+  - woocommerce-multicurrency
+  - GTM
+  - Site Kit
+  - Meta Pixel
+  - Chaty
+  - Trustpilot
+- **Hosting:** SiteGround.

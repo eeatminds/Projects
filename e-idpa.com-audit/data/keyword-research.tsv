@@ -1,0 +1,47 @@
+market	keyword	volume	kd	intent_note
+IN	international driving license	8100	34	head
+IN	international driving permit	8100	43	head
+IN	international driving license india	6600	24	head
+IN	international driving permit india	1900	27	head
+IN	international driving license price	1300	17	transactional
+IN	international driving license online	1000	-	transactional
+IN	how to get international driving license in india	1000	15	informational
+IN	international driving license apply online	880	-	transactional
+IN	idp online	880	32	transactional
+IN	international driving license bangalore	590	35	local
+IN	international driving license mumbai	590	33	local
+IN	international driving license delhi	590	28	local
+IN	international driving license kerala	590	24	local
+IN	international driving license dubai	480	23	info
+IN	international driving license hyderabad	390	23	local
+IN	international driving license validity	390	30	info
+IN	international driving licence	320	-	head-variant
+IN	parivahan international driving license	260	21	navigational
+IN	indian driving license valid in which countries	260	-	info
+IN	international driving license chennai	260	24	local
+IN	international driving license fees	210	25	transactional
+IN	international driving license renewal	170	-	info
+IN	international driving license pune	140	16	local
+IN	can i drive in uk with indian license	140	-	bridge IN-UK
+UK	international driving permit	22200	57	head
+UK	international driving license	9900	27	head
+UK	international driving permit uk	4400	16	head
+UK	international driving licence	2900	53	head
+UK	idp uk	1300	52	head
+UK	international driving permit 1949	1000	56	info
+UK	international driving permit paypoint	880	27	navigational(competitor)
+UK	international driving permit japan	880	12	destination
+UK	do i need an international driving permit	720	31	info
+UK	international driving permit thailand	720	34	destination
+UK	international driving permit near me	590	42	local/transactional
+UK	international driving permit post office	480	31	navigational(competitor)
+UK	international driving permit usa	480	64	destination
+UK	international driving permit online	390	52	transactional
+UK	international drivers licence uk	320	36	head-variant
+UK	international driving permit cost	260	47	transactional
+UK	international driving permit australia	140	16	destination
+UK	can i drive in uk with indian license	140	22	bridge IN-UK
+UK	international driving permit dubai	110	11	destination
+US	international driving permit	60500	77	head
+US	international driving permit online	720	60	transactional
+AE	international driving permit	590	36	head
