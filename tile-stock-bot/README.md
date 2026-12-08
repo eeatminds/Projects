@@ -94,6 +94,23 @@ Open the admin page at <http://localhost:3000> and log in.
 
 To keep it running all the time and restart it after a reboot, use Docker (`docker compose up -d`) or pm2 (`npm i -g pm2 && pm2 start npm --name stock-bot -- start && pm2 save && pm2 startup`).
 
+### Hosting it online (24x7, no PC needed)
+
+The bot needs a **VPS**, a small server that runs all the time. Normal web hosting is not enough: Hostinger's Single, Premium, Business and Unlimited web hosting plans stop Node.js apps when nobody visits, and they don't allow always-running programs. A WordPress site can't run it either.
+
+1. Buy a **Hostinger VPS KVM 1** (1 CPU, 4 GB RAM is plenty). Choose the **India** location and the plain **Ubuntu 24.04** operating system.
+2. In hPanel open the VPS → **Browser terminal**, paste this and press Enter:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/eeatminds/Projects/main/tile-stock-bot/deploy/install-vps.sh | bash
+```
+
+It installs everything, starts the bot as a service (it comes back by itself after a restart) and prints the admin page address and a new password. Running the same command again later **updates** the bot and keeps the data, the password and the WhatsApp link.
+
+For an **https** admin page, first add a DNS **A record** such as `stock.yourdomain.com` → the VPS IP, then run the command with `DOMAIN=stock.yourdomain.com` in front of `bash`.
+
+Only one copy of the bot may be linked to the shop number. Stop the PC copy and remove it under WhatsApp → Linked devices, otherwise every question gets two replies.
+
 ### 3. Link the shop's WhatsApp
 
 On the admin page, open **WhatsApp**. On the shop phone, open **WhatsApp Business → ⋮ → Linked devices → Link a device** and scan the QR code.
