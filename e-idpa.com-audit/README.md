@@ -4,7 +4,17 @@ This is an SEO audit of https://e-idpa.com/. It is written so a web developer wi
 
 The main markets are **India** and the **United Kingdom**. The plan then grows worldwide in two more waves: UAE, Malaysia, Pakistan, Singapore, the Philippines, Canada and Australia, then the USA, New Zealand, Ireland, South Africa, Saudi Arabia and Nigeria.
 
-## Start here
+## Send these three files
+
+| # | File | Send to | What it is |
+|---|---|---|---|
+| 1 | **`1-OWNER-DECISIONS-AND-DETAILS`** (.md or .docx) | The owner, **first** | Decisions with a recommendation for each, wording to approve, business details to fill in, access to give, people and budget |
+| 2 | **`2-DEVELOPER-GUIDE`** (.md or .docx) | The web developer, with the owner's answers and the `data/` folder | Everything to change on the site, step by step, for someone with no SEO knowledge: SEO basics, rules, the work in order, all page content, and the files to upload |
+| 3 | **`3-SEO-SPECIALIST-TASKS`** (.md or .docx) | The person doing SEO and marketing | The work that needs a person: fact checks before pages go live, indexing, Search Console, rank tracking by country, AI answers, reviews, links and PR |
+
+The developer guide contains every chapter of `implementation/`, so the developer does not need that folder. Also send them `data/` and the four upload files (`robots.txt`, `llms.txt`, `htaccess-redirects.txt`, `functions-php-snippets.php`).
+
+## The full pack (reference)
 
 1. **`FULL-AUDIT-REPORT.md`**: what is wrong, why it matters, and the strategy (health score 37/100). Read sections 1–3.
 2. **`ACTION-PLAN.md`**: the task list, in order: Phase 1 Critical, then Phase 2 High, then Phase 3 Growth, then Phase 4 Worldwide.

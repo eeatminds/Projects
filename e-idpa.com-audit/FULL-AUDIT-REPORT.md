@@ -19,6 +19,14 @@
 
 ## How to use this report
 
+**To act on it, send the three files, in this order:**
+
+1. `1-OWNER-DECISIONS-AND-DETAILS.md` to the owner: decisions, wording to approve, business details to fill in.
+2. `2-DEVELOPER-GUIDE.md` to the developer, with the owner's answers: every site change and all page content, step by step.
+3. `3-SEO-SPECIALIST-TASKS.md` to the person doing SEO: fact checks, indexing, tracking, reputation and links.
+
+This report explains the findings and the strategy behind them:
+
 1. Read sections 1–3 of this file (about 10 minutes) to understand **why** each change is needed.
 2. Work through **`ACTION-PLAN.md`** from top to bottom. Every task has an ID, says who does it, and links to a file in `implementation/` with exact, copy-paste instructions: titles, meta descriptions, page copy, code, settings and redirects.
 3. Use the files in `data/` for bulk changes:
@@ -529,6 +537,8 @@ Each finding below shows its severity, the evidence, and the file that contains 
 
 ## 6. Things that need the owner's decision **[OWNER]**
 
+All of these are in `1-OWNER-DECISIONS-AND-DETAILS.md`, with a recommendation and a box to tick for each.
+
 1. Approve the honest product wording and the removal of the UN, official, #1 and lowest-price claims (01).
 2. Language strategy: Option A (remove and redirect) or Option B (keep noindexed) (02-A).
 3. Publish the company registration number, legal name and the real team (01-7, 04-7).
@@ -538,7 +548,7 @@ Each finding below shows its severity, the evidence, and the file that contains 
 7. Approve the worldwide waves and the order of markets (15, section 2).
 8. Name a person who checks each hub's facts on the official issuer's site before it is published, and who appears as "Reviewed by" (15, section 7).
 9. Approve the budget for the IDP checker, a small custom plugin (15, section 9.6).
-10. Confirm who issues IDPs in Saudi Arabia and Nigeria before those hubs are written (15, section 8).
+10. Approve the Saudi Arabia and Nigeria hubs; the SEO specialist confirms who issues IDPs there before they are written (15, section 8; file 3, Part 3.3).
 
 ---
 
@@ -546,6 +556,9 @@ Each finding below shows its severity, the evidence, and the file that contains 
 
 | File | What it contains |
 |---|---|
+| `1-OWNER-DECISIONS-AND-DETAILS.md` (+ .docx) | **For the owner.** Decisions with recommendations, wording to approve, business details, access and people |
+| `2-DEVELOPER-GUIDE.md` (+ .docx) | **For the developer.** SEO basics, rules, the work in order (same IDs as the action plan), all chapters and the files to upload |
+| `3-SEO-SPECIALIST-TASKS.md` (+ .docx) | **For the SEO specialist.** Fact checks and sign-off, indexing, Search Console routine, rank tracking by country, AI answers, reputation, links |
 | `ACTION-PLAN.md` | Prioritised task list with IDs, owners, effort and "done when" checks |
 | `implementation/01-trust-and-claims-copy.md` | Find and replace table, template copy, honest product paragraph, comparison table, FAQ fixes, E-E-A-T |
 | `implementation/02-indexing-crawl-sitemaps-languages.md` | TranslatePress decision, Yoast settings, noindex list, sitemap, canonicals, duplicate H1s, request indexing |

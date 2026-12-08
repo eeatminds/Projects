@@ -1,12 +1,12 @@
 <?php
 /**
- * e-idpa.com SEO snippets: every PHP snippet from the implementation/*.md files in one place.
+ * e-idpa.com SEO snippets: every PHP snippet from the developer guide (Chapters 2, 9, 10 and 11) in one place.
  * HOW TO USE: add each block to the CHILD theme functions.php (Appearance → Theme File Editor → IDPA child theme)
  * or, safer, add each block as its own snippet in the free "Code Snippets" plugin so you can switch it off.
  * Fill in every {PLACEHOLDER} first. Test on a staging copy (SiteGround → Staging) before going live.
  */
 
-/* ===== From 02-indexing-crawl-sitemaps-languages.md, snippet 1: ONLY IF you chose Option B (keep languages, noindex them). Skip if Option A. ===== */
+/* ===== From Chapter 2, snippet 1: ONLY IF you chose Option B (keep languages, noindex them). Skip if Option A. ===== */
 /**
  * IDPA: noindex every non-English TranslatePress version until it is fully translated,
  * and keep those URLs out of the Yoast sitemap and hreflang.
@@ -20,14 +20,14 @@ add_filter( 'wpseo_robots', function ( $robots ) {
     return $robots;
 }, 99 );
 
-/* ===== From 02-indexing-crawl-sitemaps-languages.md, snippet 2: Removes the duplicate theme H1 on pages. ===== */
+/* ===== From Chapter 2, snippet 2: Removes the duplicate theme H1 on pages. ===== */
 // Remove the Storefront page-title H1 so Elementor's H1 is the only one
 add_action( 'wp', function () {
     remove_action( 'storefront_page', 'storefront_page_header', 10 );
     remove_action( 'storefront_homepage', 'storefront_homepage_header', 10 );
 } );
 
-/* ===== From 09-schema.md, snippet 1: Organisation schema. Fill the {PLACEHOLDERS} first. ===== */
+/* ===== From Chapter 9, snippet 1: Organisation schema. Fill the {PLACEHOLDERS} from the owner file first. ===== */
 /**
  * IDPA: enrich Yoast's Organization schema.
  */
@@ -68,10 +68,10 @@ add_filter( 'wpseo_schema_organization', function ( $data ) {
     return $data;
 } );
 
-/* ===== From 09-schema.md, snippet 2: OPTIONAL: removes the WebSite SearchAction. ===== */
+/* ===== From Chapter 9, snippet 2: OPTIONAL: removes the WebSite SearchAction. ===== */
 add_filter( 'disable_wpseo_json_ld_search', '__return_true' );
 
-/* ===== From 09-schema.md, snippet 3: reviewedBy in schema (needs the ACF user field reviewed_by_user_id). ===== */
+/* ===== From Chapter 9, snippet 3: reviewedBy in schema (needs the ACF user field reviewed_by_user_id). ===== */
 /**
  * Add "reviewedBy" to WebPage schema when a post has the custom field reviewed_by_user_id.
  * Create the custom field with ACF (type: User) named reviewed_by_user_id.
@@ -90,7 +90,7 @@ add_filter( 'wpseo_schema_webpage', function ( $data ) {
     return $data;
 } );
 
-/* ===== From 10-performance-images-security.md, snippet 1: Hero image: no lazy-load + preload. Replace {BANNER-1}. ===== */
+/* ===== From Chapter 10, snippet 1: Hero image: no lazy-load + preload. Replace {BANNER-1}. ===== */
 // Never lazy-load images with the class "idpa-hero" (SiteGround Speed Optimizer)
 add_filter( 'sgo_lazy_load_exclude_classes', function ( $classes ) {
     $classes[] = 'idpa-hero';
@@ -103,7 +103,7 @@ add_action( 'wp_head', function () {
     }
 }, 1 );
 
-/* ===== From 10-performance-images-security.md, snippet 2: Dequeue WooCommerce/flipbook assets. TEST all forms after enabling. ===== */
+/* ===== From Chapter 10, snippet 2: Dequeue WooCommerce/flipbook assets. TEST all forms after enabling. ===== */
 /**
  * IDPA: dequeue WooCommerce, flipbook and form-library assets outside shop/checkout/order pages.
  * Test every form (application, checker, tracking) after adding this.
@@ -127,10 +127,10 @@ add_action( 'wp_enqueue_scripts', function () {
     }
 }, 100 );
 
-/* ===== From 10-performance-images-security.md, snippet 3: Remove Storefront Google font. ===== */
+/* ===== From Chapter 10, snippet 3: Remove Storefront Google font. ===== */
 add_action( 'wp_enqueue_scripts', function(){ wp_dequeue_style('storefront-fonts'); }, 100 );
 
-/* ===== From 11-internal-linking.md, snippet 1: [idpa_country_list] shortcode for /countries/. ===== */
+/* ===== From Chapter 11, snippet 1: [idpa_country_list] shortcode for /countries/. ===== */
 /**
  * [idpa_country_list] – plain HTML A–Z list of all published, indexable country pages (/…-permit/).
  */
@@ -161,7 +161,7 @@ add_shortcode( 'idpa_country_list', function () {
     return $out . '</nav>';
 } );
 
-/* ===== From 11-internal-linking.md, snippet 2: Adds "Countries" to breadcrumbs on country pages, and "Get an IDP" on source hubs (file 15). ===== */
+/* ===== From Chapter 11, snippet 2: Adds "Countries" to breadcrumbs on country pages, and "Get an IDP" on source hubs (Chapter 15). ===== */
 // Yoast breadcrumbs (and BreadcrumbList schema):
 //  - country pages (/…-permit/):              Home › Countries › Japan
 //  - source hubs (/international-driving-…/): Home › Get an IDP › Canada   (only once /how-to-get-an-idp/ is published)

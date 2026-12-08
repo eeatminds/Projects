@@ -100,7 +100,7 @@ RewriteRule ^pitcairn-permit/?$ https://e-idpa.com/countries/ [R=301,L,NC]
 RewriteRule ^south-georgia-and-the-south-sandwich-islands-permit/?$ https://e-idpa.com/countries/ [R=301,L,NC]
 # Country page removed (no road network / no demand)
 RewriteRule ^united-states-minor-outlying-islands-permit/?$ https://e-idpa.com/countries/ [R=301,L,NC]
-# ---- Moves into the new hubs and tools (file 15, section 4.1) ----
+# ---- Moves into the new hubs and tools (Chapter 15, section 4.1) ----
 # Each line stays switched off until its new page is live. Enable one line at a time.
 # Moved into the Canada hub. Do this only on the day the Canada hub goes live  >>> ENABLE LATER: remove the "#" at the start of the next line when the condition is met
 # RewriteRule ^blog/how-to-get-an-idp-in-canada/?$ https://e-idpa.com/international-driving-permit-canada/ [R=301,L,NC]

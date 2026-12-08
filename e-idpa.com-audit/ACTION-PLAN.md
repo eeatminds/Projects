@@ -1,5 +1,17 @@
 # e-idpa.com: SEO Action Plan (work from top to bottom)
 
+## The three files to send
+
+This plan is split into three files, one for each person. Send them in this order:
+
+| File | Who | What is in it |
+|---|---|---|
+| `1-OWNER-DECISIONS-AND-DETAILS.md` | The owner | Every decision in this plan (C1, the languages, refunds, prices, waves) and the business details to fill in. **Send this first.** |
+| `2-DEVELOPER-GUIDE.md` | The web developer | Every developer step below, with the same IDs, in Part 5, plus all instructions and page content |
+| `3-SEO-SPECIALIST-TASKS.md` | The person doing SEO | Fact checks before each page goes live, indexing requests (H12), tracking (L4, W9), reputation and links (L3) |
+
+The table below is the combined view for whoever manages the project.
+
 ## How to read this plan
 
 **Columns**
@@ -23,7 +35,7 @@
 
 | ID | Task | Who | Effort | File | Done when |
 |---|---|---|---|---|---|
-| C1 | **Approve the honest wording** for the product ("IDPA International Driving Document, a translation, not a government IDP") and the removal of the UN, official, #1 and lowest-price claims | Owner | S | `implementation/01` §1–5 | Written approval |
+| C1 | **Approve the honest wording** for the product ("IDPA International Driving Document, a translation, not a government IDP") and the removal of the UN, official, #1 and lowest-price claims | Owner | S | `implementation/01` §1–5; owner file A1 and Part B | Written approval |
 | C2 | **Replace the 9 sitewide template blocks** (T1–T9) in the Elementor country template, hero, feature list and testimonial slider. Add the short disclaimer under every "Start application" button. | Dev | M | `01` §2 | The check script in `14` reports "BANNED PHRASES: none" on 10 random country pages |
 | C3 | **Delete the fake testimonials** ("IDA since 2019", "used the IDP in Australia…") and replace the slider with the Trustpilot TrustBox widget | Dev | S | `01` §2 T6–T7 | No testimonial text in the HTML that is not from Trustpilot |
 | C4 | **Search and rewrite the remaining claims in body copy** (SQL search provided). Fix the Algeria/Libya, Surin/Suriname and Bahrain-H1 bugs, the About "0+" counters and the "$69/$49" price tabs | Content + Dev | L | `01` §3 | The SQL search in `01` §3a returns 0 rows |
@@ -53,7 +65,7 @@
 | H9 | **Internal linking:** /countries/ A–Z shortcode, new header menu, new footer, contextual links, breadcrumbs (Yoast + filter) | Dev | M | `11` | `view-source:/countries/` contains links to every Tier 1 and Tier 2 page |
 | H10 | **Schema:** Organisation filter, delete the custom Service and Breadcrumb scripts, Product graph on /pricing/, real authors and reviewer | Dev | M | `09` | Rich Results Test is valid; no `Service`; one BreadcrumbList |
 | H11 | **Speed (Phase 1 of speed):** LCP image not lazy and preloaded, WebP on, Elementor performance features on, GTM marketing tags on "Window Loaded", Site Kit GA4 duplication off, cache-breaking cookies fixed, single pricing block, viewport fix | Dev | L | `10` §1–6 | Homepage mobile PSI ≥ 60, LCP < 4 s (stretch: ≥ 70 and < 2.5 s) |
-| H12 | **Request indexing** for the priority list | Dev | S | `02` §F | All 10 URLs requested |
+| H12 | **Request indexing** for the priority list (the developer sends the list of live pages) | SEO | S | file 3, Part 4 | All 10 URLs requested |
 
 ---
 
@@ -73,8 +85,8 @@
 | M10 | **E-E-A-T:** company details, team, editorial policy (`/editorial-policy/`), author pages, change the author slug, "Reviewed by" | Owner + Content + Dev | M | `01` §7, `15` §9.4 | Live |
 | L1 | **Currency:** INR and GBP display with a cache-compatible currency mode | Dev | M | `04` §2, `10` §3 | Indian visitors see ₹, UK visitors see £, and the homepage is still served from cache |
 | L2 | **More India posts:** Thailand, Europe and USA with an Indian license; expand the Dubai-for-Indians post. (Australia is covered on `/australia-permit/` instead of its own post.) | Content | L | `08` §D, `15` §9.1–9.2 | Live |
-| L3 | **Off-page:** Trustpilot invitations, PR pitch, YouTube explainers, student/travel partners, Reddit/Quora answers | Owner + Marketing | Ongoing | `13` | Monthly report of new referring domains |
-| L4 | **Measurement:** rank tracking (keyword list), monthly GSC routine, monthly AI-citation check | Owner / SEO | Ongoing | `14`, `12` §6 | Dashboard in place |
+| L3 | **Off-page:** Trustpilot invitations, PR pitch, YouTube explainers, student/travel partners, Reddit/Quora answers | Owner + SEO | Ongoing | file 3, Parts 8–9 | Monthly report of new referring domains |
+| L4 | **Measurement:** rank tracking (keyword list), monthly GSC routine, monthly AI-citation check | SEO | Ongoing | file 3, Parts 5–7 | Dashboard in place |
 | L5 | **Re-introduce languages** (optional) only when they are fully human-translated, metadata included, and only for markets with demand | Owner + Dev | L | `02` §A | Checked hreflang with x-default |
 
 ---
@@ -92,8 +104,8 @@ Start this phase when Phase 2 is done and the India and UK hubs are indexed. Do 
 | W5 | **Publish the two information posts:** what an IDP looks like, and IDPs for motorcycles and scooters | Content | M | `15` §9.7 | Live + linked from the pillar |
 | W6 | **Finish the remaining Tier 1 destination pages** (33 pages), with the India, UK and US driver notes, and run the Tier 2 pages through the quality gate | Content | L | `07`, `15` §4.4 and §7.3 | Every Tier 1 page has its notes filled; Tier 2 pages are indexed only once their facts are filled |
 | W7 | **Publish the Wave 3 hubs:** USA, New Zealand, Ireland, South Africa. Switch on the USA and South Africa move redirects on launch day | Content + Dev | L | `15` §8.8–8.11 | Same as W3 |
-| W8 | **Saudi Arabia and Nigeria hubs,** only after the owner confirms the issuer | Owner + Content | M | `15` §8.12–8.13 | Issuer confirmed in writing; hubs live |
-| W9 | **Rank tracking by country:** track each hub's keywords in its own country | Owner / SEO | S | `15` §11, `data/keyword-research.tsv` | Tracking set up for every live hub |
+| W8 | **Saudi Arabia and Nigeria hubs,** only after the SEO specialist confirms the issuer on an official source | SEO + Content | M | `15` §8.12–8.13 | Issuer confirmed in writing; hubs live |
+| W9 | **Rank tracking by country:** track each hub's keywords in its own country | SEO | S | file 3, Part 6.4; `data/keyword-research.tsv` | Tracking set up for every live hub |
 
 ---
 
