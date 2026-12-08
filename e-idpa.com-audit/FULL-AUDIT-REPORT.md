@@ -7,11 +7,11 @@
 - Every English page: 330 URLs crawled.
 - The 15 machine-translated language versions.
 - Google Search Console data and URL Inspection.
-- Keyword and SERP research for India and the UK.
+- Keyword and SERP research for India and the UK, plus 12 more countries where people search for an IDP, and the searches Indian and UK drivers make about specific destinations.
 - Lighthouse lab tests.
 - Schema, robots.txt, sitemaps and llms.txt.
 
-**Markets:** India and the United Kingdom first, then other English-speaking markets (UAE, Singapore, USA, Australia).
+**Markets:** India and the United Kingdom first. Then worldwide in two waves: UAE, Malaysia, Pakistan, Singapore, the Philippines, Canada and Australia, then the USA, New Zealand, Ireland, South Africa, Saudi Arabia and Nigeria (section 2.5 and `implementation/15`).
 
 **For:** the web developer, who will implement it, and the owner, who must approve the business decisions marked **[OWNER]**.
 
@@ -27,9 +27,10 @@
 |---|---|
 | `data/country-pages-rewrite.csv` | All 241 country pages: tier, new URL, new SEO title, meta description, H1 and page-specific bugs |
 | `data/blog-posts-rewrite.csv` | All 44 posts: keep, merge or redirect, plus new title, meta and H1 |
-| `data/redirects.csv` and `implementation/htaccess-redirects.txt` | 46 redirects, ready to import or paste |
+| `data/redirects.csv` and `implementation/htaccess-redirects.txt` | 53 redirects, ready to import or paste (9 are switched on later) |
+| `data/site-page-plan.csv` | **Every page in one sheet** (365 rows): wave, action (add, keep, revamp, merge, move, noindex, remove), final URL, keyword, title, meta, H1 |
 | `data/keyword-to-url-map.csv` | Which page targets which keyword, by market |
-| `data/keyword-research.tsv` | Search volume and difficulty for India and the UK |
+| `data/keyword-research.tsv` | Search volume and difficulty for India, the UK and 12 more countries |
 
 ---
 
@@ -90,6 +91,7 @@
 - `/international-driving-license-india/` and the India city guides ranking on page 1 in India for "international driving license india/online/fees/{city}".
 - `/international-driving-permit-uk/` ranking in the UK for "international driving permit uk", "idp uk", "paypoint" and "post office".
 - The destination pages (Japan, Thailand, Dubai, USA, Saint Vincent) winning clicks from both markets.
+- A "how to get an IDP where I live" hub for each of 13 more countries, each ranking in its own country (UAE, Malaysia, Pakistan, Singapore, the Philippines, Canada and Australia first).
 - A brand that Google, AI assistants and customers describe the same way: honest, specific and trusted.
 
 ---
@@ -121,6 +123,7 @@
 | **India** | Indian licence holders travelling to Dubai, Thailand, Europe, the UK, the US, Japan, Nepal or Bhutan; students going abroad | "international driving license india", "…online", "…apply online", "…fees/price", "…{city}", "…dubai", "parivahan international driving license", "indian driving license valid in which countries" | Step-by-step RTO/Parivahan process, fees, documents, city-specific RTO help, country rules, an honest online option |
 | **UK** | UK licence holders going to Japan, the USA, Thailand, Australia, Turkey or Dubai | "international driving permit uk", "idp uk", "international driving permit paypoint / post office / near me / cost", "international driving permit 1949", "international driving permit japan/thailand/usa" | Where to buy (PayPoint), which type, cost, validity, destination rules |
 | **UK (inbound)** | Visitors and new residents, including Indians, driving in the UK | "can i drive in uk with indian license", "driving in uk with foreign licence" | How long a foreign licence is valid, rental rules, exchanging a licence |
+| **Worldwide (people getting an IDP at home)** | Licence holders in the UAE, Malaysia, Pakistan, Singapore, the Philippines, Canada, Australia, the USA, NZ, Ireland, South Africa, Saudi Arabia and Nigeria | "international driving license dubai / malaysia / pakistan", "international driving permit singapore / canada / australia", "how to get an international driving permit" | Who issues the IDP in their country, the cost, documents, validity, and an honest note on online documents |
 | **Global** | Travellers from any English-speaking country | "do i need an international driving permit", "{country} driving rules", "international driving permit online", "is online idp legit" | Clear country rules; honest answers about online documents |
 | **Brand** | Prospects checking the company | "e-idpa", "idpa", "is e-idpa legit" | Proof of who runs IDPA, reviews, refund terms |
 
@@ -186,6 +189,49 @@ Head terms: "international driving permit" 22,200 · "international driving lice
 | **UK** | gov.uk, paypoint.com, postoffice.co.uk, theaa.com, rac.co.uk, avis.co.uk, europcar, and private sites (internationaldrivingpermit.org, idaoffice.org, idlp.org, fastidp.com) | For "can i drive in uk with indian licence": gov.uk, reddit, admiral, cranfield, confused.com. |
 
 **What this tells us:** Google rewards official, factual, process-led pages for these queries. Pages that read like ads do not hold rankings.
+
+### 2.5 Worldwide: the next markets (full plan: `implementation/15-site-architecture-and-page-plan.md`)
+
+**How the site will rank worldwide.** People ask one of three questions, and each gets its own kind of page so that pages never compete:
+
+| The searcher asks | Page that answers it | URL pattern |
+|---|---|---|
+| "How do I get an IDP where I live?" | **Source hub**, one per country of licence (new) | `/international-driving-permit-{country}/` or `/international-driving-license-{country}/` |
+| "Do I need an IDP to drive in X?" | **Destination page** (the existing country pages) | `/{country}-permit/` |
+| "Can I drive in X with my Indian or UK licence?" | A section on the destination page, or a **corridor post** when demand is big enough | `/blog/driving-in-{country}-with-{indian/uk}-license(-licence)/` |
+
+**Where to grow after India and the UK** (monthly searches in each country):
+
+| Wave | Market | Main search | Searches | Difficulty |
+|---|---|---|---|---|
+| 2 | Malaysia | international driving license malaysia | 8,100 | 30 |
+| 2 | UAE | international driving license dubai | 5,400 | 19 |
+| 2 | Pakistan | international driving license pakistan | 4,400 | 34 |
+| 2 | Philippines | international driving permit philippines | 1,900 | 30 |
+| 2 | Canada | international driving permit canada | 1,300 (head term 8,100) | 30 |
+| 2 | Singapore | international driving permit singapore | 1,000 (head term 6,600) | 28 |
+| 2 | Australia | international driving permit australia | 1,000 (head term 9,900) | 39 |
+| 3 | USA | how to get an international driving permit | 6,600 (head term 60,500) | 49 |
+| 3 | New Zealand | international driving permit nz | 480 | 22 |
+| 3 | South Africa | international driving permit south africa | 480 | 24 |
+| 3 | Ireland | international driving permit ireland | 390 | 35 |
+| 3 | Saudi Arabia, Nigeria | international driving license | 880, 260 | — |
+
+**Biggest destination searches from Indian and UK drivers:**
+
+| From | Search | Searches |
+|---|---|---|
+| India | international driving license for usa | 390 |
+| India | international driving license for uk | 320 |
+| India | indian driving license valid in usa | 210 |
+| India | can i drive in thailand with indian license | 210 |
+| India | can i drive in dubai with indian license | 170 |
+| UK | can i drive in usa with uk licence | 320 (difficulty 25) |
+| UK | international driving permit 1968 | 260 |
+| UK | how long does an international driving permit last | 210 |
+| UK | do i need an IDP for Italy / Spain / France | 140 / 110 / 90 |
+
+**The honest angle is the advantage in every new market.** Each hub names the only official issuer, links to it, and puts the official steps first. Every fact in file 15 carries a source link, mostly to the official issuer, and each hub brief lists what to confirm on the official site before publishing. The Saudi Arabia and Nigeria hubs wait until the issuer is confirmed.
 
 ---
 
@@ -317,7 +363,7 @@ Each finding below shows its severity, the evidence, and the file that contains 
 - Its Sitemap line points to `/sitemap.xml`, which 301s to the index.
 - **Fix:** replacement file in `implementation/robots.txt`.
 
-**Redirects:** 46 rules in `data/redirects.csv`.
+**Redirects:** 53 rules in `data/redirects.csv` (9 are switched on later, when their new page is live).
 
 **Not verified:** HTTP → HTTPS. The test proxy could not check plain HTTP. A verification command is in `03`.
 
@@ -401,9 +447,9 @@ Each finding below shows its severity, the evidence, and the file that contains 
 
 **Fix**
 
-- 2 new hubs.
-- 13 new posts.
-- 7 merges.
+- 2 new hubs for the priority markets, then 13 more country hubs, a pillar and an IDP checker (file 15).
+- 34 new pages in total, in three waves (file 15, section 6).
+- 5 merges, plus 7 moves into the new hubs when each one goes live.
 - A data-driven country template (ACF fields) with 3 tiers:
   - 56 rewritten
   - 162 templated
@@ -477,6 +523,7 @@ Each finding below shows its severity, the evidence, and the file that contains 
 | **Phase 1: Fix trust and the index** | Stop the bleeding | C1–C8: claims and template copy, testimonials, languages, Yoast settings and noindex, robots.txt, sitemap, shop/blog canonicals, old-URL redirects, duplicate H1s |
 | **Phase 2: Build the pages that should rank** | Win India and the UK | H1–H12: India hub, UK hub and visitor page, Japan page, Tier 1 country rewrites, country titles and metas, /countries/ A–Z, menus and footer, blog titles and merges, schema, speed |
 | **Phase 3: Grow** | Scale and authority | M1–M10 and L1–L5: city posts, new posts, Tier 2 templates, images, security headers, llms.txt, Bing and IndexNow, PR and links, Trustpilot, measurement |
+| **Phase 4: Worldwide** | Rank in each country where people get an IDP | W1–W8: the pillar, the IDP checker, the Wave 2 hubs (UAE, Malaysia, Pakistan, Singapore, Philippines, Canada, Australia), then the Wave 3 hubs (USA, NZ, Ireland, South Africa, Saudi Arabia, Nigeria) |
 
 ---
 
@@ -488,6 +535,10 @@ Each finding below shows its severity, the evidence, and the file that contains 
 4. Refund guarantee wording and the real refund window (01-3b, 09-3).
 5. Currency display: add INR and GBP (04-2, 10-3).
 6. Whether to remove "Lowest price guarantee" everywhere (strongly recommended, because it is false against official prices).
+7. Approve the worldwide waves and the order of markets (15, section 2).
+8. Name a person who checks each hub's facts on the official issuer's site before it is published, and who appears as "Reviewed by" (15, section 7).
+9. Approve the budget for the IDP checker, a small custom plugin (15, section 9.6).
+10. Confirm who issues IDPs in Saudi Arabia and Nigeria before those hubs are written (15, section 8).
 
 ---
 
@@ -510,6 +561,7 @@ Each finding below shows its severity, the evidence, and the file that contains 
 | `implementation/12-ai-search-geo.md` + `llms.txt` | AI search readiness |
 | `implementation/13-offpage-links-reputation.md` | Links, PR, reviews, what not to do |
 | `implementation/14-qa-and-measurement.md` | Page checks, a check script, the GSC routine, the rank-tracking list |
+| `implementation/15-site-architecture-and-page-plan.md` + `data/site-page-plan.csv` | **Master page list:** pages to remove, keep, improve and add, in three waves; worldwide keyword data; briefs for 13 country hubs, the pillar, the IDP checker and the new posts |
 | `implementation/robots.txt` | Replacement robots.txt |
 | `implementation/functions-php-snippets.php` | Every PHP snippet in one file (lint-checked) |
-| `data/keyword-to-url-map.csv`, `data/keyword-research.tsv` | Keyword targeting |
+| `data/keyword-to-url-map.csv`, `data/keyword-research.tsv` | Keyword targeting for India, the UK and the worldwide markets |

@@ -1,6 +1,6 @@
 # IDPA – International Driving Permit Association
 
-> IDPA (e-idpa.com) is a private company with a London address that publishes source-checked guides to International Driving Permit (IDP) rules for travellers, especially drivers from the UK and India, and sells the IDPA International Driving Document: a 12-language translation of a national driving licence. IDPA is not a government agency. Its document is not a government-issued International Driving Permit and does not replace one where the law requires it. Official IDPs are issued by PayPoint stores in the UK (£5.50) and by Regional Transport Offices (RTOs) in India (about ₹1,000).
+> IDPA (e-idpa.com) is a private company with a London address that publishes source-checked guides to International Driving Permit (IDP) rules for travellers, especially drivers from the UK and India, and sells the IDPA International Driving Document: a 12-language translation of a national driving licence. IDPA is not a government agency. Its document is not a government-issued International Driving Permit and does not replace one where the law requires it. Official IDPs are sold at PayPoint stores in the UK (£5.50) and issued by Regional Transport Offices (RTOs) in India (about ₹1,000).
 
 ## Getting an official International Driving Permit
 - [International Driving License India](https://e-idpa.com/international-driving-license-india/): how Indian licence holders apply on Parivahan Sarathi and at the RTO (Form 4A, documents, fee, validity)

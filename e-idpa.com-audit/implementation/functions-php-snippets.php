@@ -161,11 +161,22 @@ add_shortcode( 'idpa_country_list', function () {
     return $out . '</nav>';
 } );
 
-/* ===== From 11-internal-linking.md, snippet 2: Adds "Countries" to breadcrumbs on country pages. ===== */
-// Insert "Countries" into Yoast breadcrumbs (and BreadcrumbList schema) on /…-permit/ pages
+/* ===== From 11-internal-linking.md, snippet 2: Adds "Countries" to breadcrumbs on country pages, and "Get an IDP" on source hubs (file 15). ===== */
+// Yoast breadcrumbs (and BreadcrumbList schema):
+//  - country pages (/…-permit/):              Home › Countries › Japan
+//  - source hubs (/international-driving-…/): Home › Get an IDP › Canada   (only once /how-to-get-an-idp/ is published)
 add_filter( 'wpseo_breadcrumb_links', function ( $links ) {
-    if ( is_page() && preg_match( '/-permit$/', get_post_field( 'post_name', get_queried_object_id() ) ) ) {
+    if ( ! is_page() ) {
+        return $links;
+    }
+    $slug = get_post_field( 'post_name', get_queried_object_id() );
+    if ( preg_match( '/-permit$/', $slug ) ) {
         array_splice( $links, 1, 0, array( array( 'url' => home_url( '/countries/' ), 'text' => 'Countries' ) ) );
+    } elseif ( preg_match( '/^international-driving-(permit|license)-[a-z-]+$/', $slug ) ) {
+        $pillar = get_page_by_path( 'how-to-get-an-idp' );
+        if ( $pillar && 'publish' === get_post_status( $pillar ) ) {
+            array_splice( $links, 1, 0, array( array( 'url' => get_permalink( $pillar ), 'text' => 'Get an IDP' ) ) );
+        }
     }
     return $links;
 } );

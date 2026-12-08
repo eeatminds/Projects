@@ -81,6 +81,8 @@
 
 ## D. New content to create (in this order)
 
+> **Master list:** `15-site-architecture-and-page-plan.md` (section 6) and `data/site-page-plan.csv` now hold the full list of pages to add, in three waves, including the new source hubs for other countries. This table keeps the India and UK posts from the first plan, with their slugs updated to the "license" spelling.
+
 | # | URL | Market | Keyword (monthly searches) | Brief |
 |---|---|---|---|---|
 | 1 | /international-driving-license-india/ | India | international driving license india (6,600) + 9 related | `05-india-hub-page.md` (full copy) |
@@ -89,15 +91,19 @@
 | 4 | /blog/can-i-drive-in-uk-with-indian-license/ | India + UK | can i drive in uk with indian license (140 + 140) | `05-india-hub-page.md` |
 | 5 | /blog/international-driving-license-mumbai/ | India | 590 | `05` city template |
 | 6 | /blog/international-driving-license-bangalore/ | India | 590 | `05` city template |
-| 7 | /blog/indian-driving-licence-valid-countries/ | India | indian driving license valid in which countries (260) | `05` |
+| 7 | /blog/indian-driving-license-valid-countries/ | India | indian driving license valid in which countries (260) | `05` |
 | 8 | /blog/international-driving-license-chennai/ | India | 260 | `05` city template |
 | 9 | /blog/international-driving-license-pune/ | India | 140 | `05` city template |
 | 10 | /blog/international-driving-permit-paypoint/ | UK | international driving permit paypoint (880) + post office (480) + near me (590) | See brief E1 below |
 | 11 | /blog/international-driving-permit-1949-vs-1968/ | UK | international driving permit 1949 (1,000) | See brief E2 below |
-| 12 | /blog/driving-in-thailand-with-indian-licence/ | India | Thailand trips from India | Indian-specific rules, IDP from the RTO, scooter rules, Phuket/Bangkok rentals |
-| 13 | /blog/driving-in-europe-with-indian-licence/ | India | Schengen road trips | Country-by-country table: which European countries need an IDP for Indian licences |
-| 14 | /blog/driving-in-australia-with-indian-licence/ | India | Indian visitors and students | State-by-state rules |
-| 15 | /blog/driving-in-usa-with-indian-licence/ | India | Indian visitors and students | State rules, rental, insurance, when to get a US licence |
+| 12 | /blog/driving-in-thailand-with-indian-license/ | India | can i drive in thailand with indian license (210) | Indian-specific rules, IDP from the RTO, scooter rules, Phuket/Bangkok rentals |
+| 13 | /blog/driving-in-europe-with-indian-license/ | India | international driving license for europe (90) + Schengen road trips | Country-by-country table: which European countries need an IDP for Indian licences |
+| 14 | /blog/driving-in-usa-with-indian-license/ | India | international driving license for usa (390) + indian driving license valid in usa (210) + can i drive in usa with indian license (170) | State rules, rental, insurance, when to get a US licence |
+| 15 | /blog/driving-in-usa-with-uk-licence/ | UK | can i drive in usa with uk licence (320) | `15` section 9.1 |
+| 16 | /blog/do-i-need-an-idp-in-europe-uk-licence/ | UK | do i need an IDP for italy / spain / france (140 / 110 / 90) | `15` section 9.3 |
+| 17 | /blog/how-long-does-an-idp-last/ | UK + worldwide | how long does an international driving permit last (210) + renew (50) | `15` section 9.7 |
+
+**Dropped:** `/blog/driving-in-australia-with-indian-licence/` (40 searches a month). Its facts go into the India box on `/australia-permit/` and into the "valid countries" post (row 7).
 
 ### E1. Brief: "International Driving Permit at PayPoint: How It Works"
 

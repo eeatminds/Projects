@@ -4,7 +4,7 @@
 
 ## The full list
 
-The complete list is in `../data/redirects.csv`. It contains 46 rules:
+The complete list is in `../data/redirects.csv`. It contains 53 rules:
 
 | Rules | What they redirect |
 |---|---|
@@ -15,6 +15,7 @@ The complete list is in `../data/redirects.csv`. It contains 46 rules:
 | 6 | Duplicates and junk pages |
 | 13 | Country slug fixes |
 | 8 | Removed uninhabited territories |
+| 7 | Moves into the new country hubs, the pillar and the IDP checker (file 15). Switched on later, one at a time |
 
 The same rules are ready to paste in `htaccess-redirects.txt`.
 
@@ -23,7 +24,7 @@ The same rules are ready to paste in `htaccess-redirects.txt`.
 | Method | How |
 |---|---|
 | **A. .htaccess (fastest, no plugin)** | SiteGround Site Tools → Site → File Manager → `public_html/.htaccess`. Paste the contents of `htaccess-redirects.txt` **above** the line `# BEGIN WordPress`. Add the language rule from `02-…md` section A as well, if you chose Option A. |
-| **B. Redirection plugin (easier to manage)** | Install "Redirection" (by John Godley) → Tools → Redirection → Import/Export → import `data/redirects.csv`. |
+| **B. Redirection plugin (easier to manage)** | Install "Redirection" (by John Godley) → Tools → Redirection → Import/Export → import `data/redirects.csv`. **Before importing, delete the 9 rows whose reason contains "Do this"** (they are listed in step 4 below) and add each one by hand when its condition is met. |
 
 Do not use both methods, or you will create double redirects.
 
@@ -36,9 +37,20 @@ Do not use both methods, or you will create double redirects.
    - Then add the 301.
    - Then update the internal links: Tools → Better Search Replace → search `/viet-nam-permit/` → replace `/vietnam-permit/` → tables `wp_posts` and `wp_postmeta` → run a **dry run** first.
    - Then Elementor → Tools → **Regenerate CSS & Data**.
-4. **Two rules start commented out** (a `#` at the start of the line). Enable them later:
+4. **Nine rules start commented out** (a `#` at the start of the line). Enable each one only when its condition is met:
    - `/sitemap/` → `/countries/`: only once /countries/ has the crawlable A–Z country list (see `11-internal-linking.md`).
    - `/author/barry-growthtrip-com/` → `/about-us/`: only after the author slug has been changed.
+   - Seven moves into the new hubs and tools from `15-site-architecture-and-page-plan.md` (section 4.1). Switch on each one on the day its new page goes live, after copying the useful text across:
+
+     | Old URL | New URL | Wave |
+     |---|---|---|
+     | `/blog/how-to-get-an-idp-in-canada/` | `/international-driving-permit-canada/` | 2 |
+     | `/blog/international-driving-license-singapore/` | `/international-driving-permit-singapore/` | 2 |
+     | `/blog/how-to-get-an-idp-in-the-philippines/` | `/international-driving-permit-philippines/` | 2 |
+     | `/travel-guides/how-to-apply-for-an-international-driving-permit-complete-guide/` | `/how-to-get-an-idp/` | 2 |
+     | `/travel-guides/international-driving-permit-complete-guide-for-driving-abroad/` | `/idp-checker/` | 2 |
+     | `/blog/how-to-get-idp-in-usa/` | `/international-driving-permit-usa/` | 3 |
+     | `/blog/idp-in-south-africa/` | `/international-driving-permit-south-africa/` | 3 |
 
 ## Rules for any future change
 

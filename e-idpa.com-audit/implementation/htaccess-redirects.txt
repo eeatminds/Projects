@@ -100,5 +100,21 @@ RewriteRule ^pitcairn-permit/?$ https://e-idpa.com/countries/ [R=301,L,NC]
 RewriteRule ^south-georgia-and-the-south-sandwich-islands-permit/?$ https://e-idpa.com/countries/ [R=301,L,NC]
 # Country page removed (no road network / no demand)
 RewriteRule ^united-states-minor-outlying-islands-permit/?$ https://e-idpa.com/countries/ [R=301,L,NC]
+# ---- Moves into the new hubs and tools (file 15, section 4.1) ----
+# Each line stays switched off until its new page is live. Enable one line at a time.
+# Moved into the Canada hub. Do this only on the day the Canada hub goes live  >>> ENABLE LATER: remove the "#" at the start of the next line when the condition is met
+# RewriteRule ^blog/how-to-get-an-idp-in-canada/?$ https://e-idpa.com/international-driving-permit-canada/ [R=301,L,NC]
+# Moved into the Singapore hub. Do this only on the day the Singapore hub goes live  >>> ENABLE LATER: remove the "#" at the start of the next line when the condition is met
+# RewriteRule ^blog/international-driving-license-singapore/?$ https://e-idpa.com/international-driving-permit-singapore/ [R=301,L,NC]
+# Moved into the Philippines hub. Do this only on the day the Philippines hub goes live  >>> ENABLE LATER: remove the "#" at the start of the next line when the condition is met
+# RewriteRule ^blog/how-to-get-an-idp-in-the-philippines/?$ https://e-idpa.com/international-driving-permit-philippines/ [R=301,L,NC]
+# Moved into the pillar /how-to-get-an-idp/. Do this only on the day the pillar /how-to-get-an-idp/ goes live  >>> ENABLE LATER: remove the "#" at the start of the next line when the condition is met
+# RewriteRule ^travel-guides/how-to-apply-for-an-international-driving-permit-complete-guide/?$ https://e-idpa.com/how-to-get-an-idp/ [R=301,L,NC]
+# Moved into the IDP checker. Do this only on the day the IDP checker goes live  >>> ENABLE LATER: remove the "#" at the start of the next line when the condition is met
+# RewriteRule ^travel-guides/international-driving-permit-complete-guide-for-driving-abroad/?$ https://e-idpa.com/idp-checker/ [R=301,L,NC]
+# Moved into the USA hub. Do this only on the day the USA hub goes live  >>> ENABLE LATER: remove the "#" at the start of the next line when the condition is met
+# RewriteRule ^blog/how-to-get-idp-in-usa/?$ https://e-idpa.com/international-driving-permit-usa/ [R=301,L,NC]
+# Moved into the South Africa hub. Do this only on the day the South Africa hub goes live  >>> ENABLE LATER: remove the "#" at the start of the next line when the condition is met
+# RewriteRule ^blog/idp-in-south-africa/?$ https://e-idpa.com/international-driving-permit-south-africa/ [R=301,L,NC]
 </IfModule>
 # ---- end e-idpa.com SEO redirects ----

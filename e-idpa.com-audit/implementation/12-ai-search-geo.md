@@ -20,7 +20,12 @@ AI systems repeat what they read. On the current site they would read "UN-approv
 2. Upload the hand-written file `implementation/llms.txt` to `public_html/llms.txt` using SiteGround File Manager.
 3. Check that `https://e-idpa.com/llms.txt` shows it, with no `//` in any URL.
 
-Update the file whenever a hub page is added.
+Update the file whenever a hub page is added:
+
+- Add each new source hub from file 15 (UAE, Malaysia, Pakistan, Singapore, Philippines, Canada, Australia, then the Wave 3 hubs) to "Getting an official International Driving Permit", but only once it is live.
+- When `/how-to-get-an-idp/` goes live, replace the "How to get an International Driving Permit" link with it.
+- When `/idp-checker/` goes live, replace the "Do I need an International Driving Permit?" link with it.
+- Never list a page that is not live, redirects or is set to noindex.
 
 ## 2. Make AI crawlers welcome
 

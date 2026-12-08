@@ -2,6 +2,8 @@
 
 **Priority: HIGH. This is the page that should rank in India.**
 
+> **Spelling:** slugs, SEO titles and H1s for Indian readers use **"license"**, because that is what India searches (6,600 a month against 320 for "licence"). In body copy, keep the official name "Driving Licence" where you quote Parivahan or the RTO. The full list of India pages and their place in the site is in `15-site-architecture-and-page-plan.md`.
+
 | Field | Value |
 |---|---|
 | URL | `https://e-idpa.com/international-driving-license-india/` (new WordPress page; publish it, then switch on the 301 from `/apply-international-driving-license-online/`) |
@@ -142,6 +144,8 @@ H3: How long is an Indian international driving license valid?
 One year from the date of issue, and never beyond the expiry of your Indian licence.
 H3: Can I get an IDP without a passport?
 Generally no. RTOs require a valid passport, and usually a visa and ticket, as proof of travel.
+H3: How do I check the status of my international driving license application?
+On Parivahan Sarathi, choose your state, then use "Application Status" with your application number and date of birth. If the status has not moved for a long time, contact the RTO where you applied.
 H3: Can NRIs apply from abroad?
 The rules depend on the state that issued your licence. Contact that RTO or the Indian embassy or consulate in your country.
 H3: Is an online international driving license valid in India or abroad?
@@ -191,18 +195,18 @@ Check the RTO names in the Mumbai meta description against the Maharashtra trans
 | Field | Value |
 |---|---|
 | URL | `/blog/can-i-drive-in-uk-with-indian-license/` |
-| SEO title | `Can I Drive in the UK With an Indian Licence? Rules` |
-| Meta description | `Yes. Visitors can drive in Great Britain on a valid Indian licence for up to 12 months. See rental rules, insurance, when to exchange and what students need.` |
-| H1 | `Can I Drive in the UK With an Indian Driving Licence?` |
+| SEO title | `Can I Drive in the UK With an Indian License? Rules` |
+| Meta description | `Yes. Visitors can drive in Great Britain on a valid Indian license for up to 12 months. See rental rules, insurance, when to exchange and what students need.` |
+| H1 | `Can I Drive in the UK With an Indian Driving License?` |
 | Keyword | can i drive in uk with indian license (140 India + 140 UK per month) |
 | Length | 1,400–1,800 words |
 
 **Outline**
 
 1. Answer box.
-2. H2 `How Long You Can Drive on an Indian Licence`: up to 12 months from your last entry, if you are a visitor.
+2. H2 `How Long You Can Drive on an Indian License`: up to 12 months from your last entry, if you are a visitor.
 3. H2 `If You Move to the UK`: India is not a "designated country", so after 12 months you need a provisional licence and must pass the UK theory and practical tests.
-4. H2 `Renting a Car in the UK With an Indian Licence`: rental age, licence held for 1–2 years, credit card, IDP sometimes requested.
+4. H2 `Renting a Car in the UK With an Indian License`: rental age, licence held for 1–2 years, credit card, IDP sometimes requested.
 5. H2 `Insurance`.
 6. H2 `Students and Work Visa Holders`.
 7. H2 `UK Road Rules Indians Should Know`: drive on the left (same as India), speed limits, roundabouts, ULEZ and Congestion Charge in London.
@@ -213,19 +217,19 @@ Check the RTO names in the Mumbai meta description against the Maharashtra trans
 
 ---
 
-## New "Indian licence valid countries" post
+## New "Indian license valid countries" post
 
 | Field | Value |
 |---|---|
-| URL | `/blog/indian-driving-licence-valid-countries/` |
-| SEO title | `Indian Driving Licence Valid in Which Countries? Full List` |
-| Meta description | `The countries where visitors can drive on an Indian licence, how long it is valid in each, and where you must carry an International Driving Permit.` |
-| H1 | `Indian Driving Licence: Valid in Which Countries?` |
+| URL | `/blog/indian-driving-license-valid-countries/` |
+| SEO title | `Indian Driving License Valid in Which Countries? Full List` |
+| Meta description | `The countries where visitors can drive on an Indian license, how long it is valid in each, and where you must carry an International Driving Permit.` |
+| H1 | `Indian Driving License: Valid in Which Countries?` |
 | Keyword | indian driving license valid in which countries (260 India per month) |
 
 **Content:** a table of 25–30 popular destinations with these columns:
 
-- Indian licence accepted alone? (Yes / With IDP / With translation / No)
+- Indian license accepted alone? (Yes / With IDP / With translation / No)
 - Maximum period
 - Notes
 - Official source link

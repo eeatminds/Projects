@@ -15,6 +15,7 @@
 
 - Make a full backup: SiteGround Site Tools → Security → Backups → Create.
 - Do the risky changes on a **staging copy** first: SiteGround Site Tools → WordPress → Staging. Those are the PHP snippets, removing languages and the redirects.
+- **The master list of pages** is `implementation/15-site-architecture-and-page-plan.md` and `data/site-page-plan.csv` (one row per URL). Phases 1–3 below are Wave 1 (UK and India). Phase 4 is the worldwide expansion (Waves 2 and 3). Filter the CSV by wave to see every page in a phase.
 
 ---
 
@@ -28,10 +29,10 @@
 | C4 | **Search and rewrite the remaining claims in body copy** (SQL search provided). Fix the Algeria/Libya, Surin/Suriname and Bahrain-H1 bugs, the About "0+" counters and the "$69/$49" price tabs | Content + Dev | L | `01` §3 | The SQL search in `01` §3a returns 0 rows |
 | C5 | **Fix the FAQ answers** (South Korea/Taiwan/Hong Kong error; "Which countries do not accept"; "Is this government-issued"; "Can I rent a car") on /idp-faqs/ and the homepage | Content | S | `01` §6 | The new answers are live |
 | C6 | **Language decision and implementation:** Option A (remove the 15 languages and add the regex 301) or Option B (noindex snippet and settings) | Owner + Dev | M | `02` §A | `curl -sI https://e-idpa.com/fr/pricing/` returns 301 (A), or the page shows `noindex` (B) |
-| C7 | **Yoast settings and noindex list:** products, tags, product categories, 3D flipbook archive, date and format archives off; category prefix removed; crawl optimisation on; the utility pages and Tier 3b countries noindexed | Dev | M | `02` §B–C | `sitemap_index.xml` contains only real pages and posts (§D list) |
+| C7 | **Yoast settings and noindex list:** products, tags, product categories, 3D flipbook archive, date and format archives off; category prefix removed; crawl optimisation on; the utility pages and Tier 3b countries noindexed | Dev | M | `02` §B–C, `15` §4.3 | `sitemap_index.xml` contains only real pages and posts (§D list) |
 | C8 | **Replace robots.txt** and resubmit the sitemap in GSC and Bing | Dev | S | `implementation/robots.txt`, `02` §D | GSC → Sitemaps shows "Success" |
 | C9 | **Fix the canonicals:** /shop/ (WooCommerce shop page = none), /blog/ and /travel-guides/ archives (category prefix), and remove `/eswatini-permit-2/` | Dev | S | `02` §E | `/blog/` canonical = `https://e-idpa.com/blog/` |
-| C10 | **Install the redirects,** except the merges and new-hub redirects, which wait for Phase 2 content (H1, H2, H7) | Dev | S | `03` + `htaccess-redirects.txt` | The check loop in `03` shows 301s to the correct targets |
+| C10 | **Install the redirects,** except the merges and new-hub redirects, which wait for Phase 2 content (H1, H2, H7), and the 9 rules that start switched off (`03` step 4) | Dev | S | `03` + `htaccess-redirects.txt` | The check loop in `03` shows 301s to the correct targets |
 | C11 | **One H1 per page:** remove the Storefront title H1 (snippet) and change the extra Elementor H1s to H2 | Dev | M | `02` §E | The check script shows `h1_count=1` on all core pages |
 | C12 | **Confirm HTTP → HTTPS 301 and HTTPS Enforce** | Dev | S | `03` (last section) | `curl -sI http://e-idpa.com/` → 301 to https |
 
@@ -61,20 +62,38 @@
 | ID | Task | Who | Effort | File | Done when |
 |---|---|---|---|---|---|
 | M1 | **Publish the Indian city posts:** Mumbai, Bangalore, Chennai, Pune. Each must have genuinely local RTO details. | Content | L | `05` | 4 live + linked from the hub |
-| M2 | **Publish** "Can I drive in the UK with an Indian licence?" and "Indian driving licence valid countries" | Content | M | `05` | Live + linked |
-| M3 | **Publish the UK posts:** PayPoint guide and 1949 vs 1968 | Content | M | `08` §D | Live + linked from the UK hub |
+| M2 | **Publish** "Can I drive in the UK with an Indian license?" and "Indian driving license valid in which countries" (slugs use "license") | Content | M | `05`, `15` §6 | Live + linked |
+| M3 | **Publish the UK posts:** PayPoint guide, 1949 vs 1968, "Driving in the USA with a UK licence" and "Do I need an IDP in Europe with a UK licence?" | Content | M | `08` §D, `15` §9.1 and §9.3 | Live + linked from the UK hub |
 | M4 | **Publish /is-idpa-legit/** | Content | S | `04` §10 | Live + in the footer |
 | M5 | **Tier 1 country rewrites,** 56 pages in CSV order (Japan and others first) | Content | L | `07` §B | Each has 1,200+ unique words and sources |
 | M6 | **Tier 2 country pages:** add 120–200 unique words each | Content | L | `07` §C | Done for all 162 |
 | M7 | **Images:** alt text (homepage first), WebP generation, dimensions, file-name rules | Dev + Content | M | `10` §2 | 0 empty alts on non-decorative images |
 | M8 | **Security headers + SG Security settings** | Dev | S | `10` §8 | securityheaders.com grade A or B |
 | M9 | **llms.txt replacement,** AI crawler access check, Bing Webmaster Tools, IndexNow | Dev | S | `12`, `02` §F | `/llms.txt` is the new file; Bing sitemap submitted |
-| M10 | **E-E-A-T:** company details, team, editorial policy, author pages, change the author slug, "Reviewed by" | Owner + Content + Dev | M | `01` §7 | Live |
+| M10 | **E-E-A-T:** company details, team, editorial policy (`/editorial-policy/`), author pages, change the author slug, "Reviewed by" | Owner + Content + Dev | M | `01` §7, `15` §9.4 | Live |
 | L1 | **Currency:** INR and GBP display with a cache-compatible currency mode | Dev | M | `04` §2, `10` §3 | Indian visitors see ₹, UK visitors see £, and the homepage is still served from cache |
-| L2 | **More India posts:** Thailand, Europe, Australia, USA with an Indian licence | Content | L | `08` §D | Live |
+| L2 | **More India posts:** Thailand, Europe and USA with an Indian license; expand the Dubai-for-Indians post. (Australia is covered on `/australia-permit/` instead of its own post.) | Content | L | `08` §D, `15` §9.1–9.2 | Live |
 | L3 | **Off-page:** Trustpilot invitations, PR pitch, YouTube explainers, student/travel partners, Reddit/Quora answers | Owner + Marketing | Ongoing | `13` | Monthly report of new referring domains |
 | L4 | **Measurement:** rank tracking (keyword list), monthly GSC routine, monthly AI-citation check | Owner / SEO | Ongoing | `14`, `12` §6 | Dashboard in place |
 | L5 | **Re-introduce languages** (optional) only when they are fully human-translated, metadata included, and only for markets with demand | Owner + Dev | L | `02` §A | Checked hreflang with x-default |
+
+---
+
+## PHASE 4: WORLDWIDE (Waves 2 and 3)
+
+Start this phase when Phase 2 is done and the India and UK hubs are indexed. Do not publish a hub until its facts have been checked on the official issuer's site.
+
+| ID | Task | Who | Effort | File | Done when |
+|---|---|---|---|---|---|
+| W1 | **Build the source hub template:** ACF field group "Licence country facts" and the 12-part page layout; add the `us_drivers_note` field to country pages | Dev | M | `15` §7 | One hub page shows every field, and the checks in `14` pass |
+| W2 | **Publish the pillar** `/how-to-get-an-idp/` from the old "how to apply" travel guide, then switch on that guide's 301 | Content + Dev | M | `15` §9.5 | Live, indexed, in the header menu |
+| W3 | **Publish the Wave 2 hubs:** UAE, Malaysia, Pakistan, Singapore, Philippines, Canada, Australia. On each hub's launch day, switch on its move redirect (Canada, Singapore, Philippines) and add it to the menu and footer | Content + Dev | L | `15` §8.1–8.7 | Each hub is indexed and gets impressions from its own country (GSC → Performance → Countries) |
+| W4 | **Build the IDP checker** `/idp-checker/` (`[idpa_checker]` shortcode). Move the "do I need an IDP" travel guide into it and switch on that 301 | Dev + Content | L | `15` §9.6 | The form works without JavaScript; result URLs are noindex with a canonical to `/idp-checker/` |
+| W5 | **Publish the two information posts:** what an IDP looks like, and IDPs for motorcycles and scooters | Content | M | `15` §9.7 | Live + linked from the pillar |
+| W6 | **Finish the remaining Tier 1 destination pages** (33 pages), with the India, UK and US driver notes, and run the Tier 2 pages through the quality gate | Content | L | `07`, `15` §4.4 and §7.3 | Every Tier 1 page has its notes filled; Tier 2 pages are indexed only once their facts are filled |
+| W7 | **Publish the Wave 3 hubs:** USA, New Zealand, Ireland, South Africa. Switch on the USA and South Africa move redirects on launch day | Content + Dev | L | `15` §8.8–8.11 | Same as W3 |
+| W8 | **Saudi Arabia and Nigeria hubs,** only after the owner confirms the issuer | Owner + Content | M | `15` §8.12–8.13 | Issuer confirmed in writing; hubs live |
+| W9 | **Rank tracking by country:** track each hub's keywords in its own country | Owner / SEO | S | `15` §11, `data/keyword-research.tsv` | Tracking set up for every live hub |
 
 ---
 
@@ -85,4 +104,6 @@
 - Never put a year in a URL slug.
 - Never lazy-load the first (hero) image on a page.
 - Never add a new page without at least 3 internal links pointing to it.
+- Never end a new non-country page slug with `-permit`: the A–Z list, the breadcrumbs and the country template all match on that ending.
+- Never publish a country hub without a source link for every fact.
 - Never buy links or reviews.

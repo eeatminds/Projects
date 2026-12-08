@@ -28,7 +28,7 @@ The old UK travel guide and the 3 UK tag archives 301-redirect to the new hub (s
 | Field | Value |
 |---|---|
 | SEO title | `International Driving Permit UK: Where to Get One (£5.50)` |
-| Meta description | `UK licence holders buy the official IDP at PayPoint for £5.50. See which IDP you need (1926, 1949 or 1968), what to bring, how long it lasts and where it's needed.` |
+| Meta description | `UK licence holders buy their IDP at PayPoint for £5.50. See which type you need (1926, 1949 or 1968), what to bring, how long it lasts and where it's needed.` |
 | H1 | `International Driving Permit UK: How to Get One and Which Type You Need` |
 | Length | 2,000–2,400 words |
 | Schema | Article + BreadcrumbList + FAQPage |
@@ -55,6 +55,7 @@ H2: Do You Need an International Driving Permit?
 You do not need an IDP to drive in EU countries, Switzerland, Iceland, Liechtenstein or Norway if you have a UK photocard licence. You may need one if you have a paper licence, or a licence issued in Gibraltar, Guernsey, Jersey or the Isle of Man.
 Outside Europe, many countries require an IDP, and some require a specific type. Use the UK government's IDP checker for your exact trip, or see our country pages.
 [Link] Do I need an International Driving Permit? Check by country → /travel-guides/international-driving-permit-complete-guide-for-driving-abroad/
+[Dev note, do not publish this line] When `/idp-checker/` goes live (file 15, Wave 2), change the link above to `/idp-checker/`.
 
 H2: Which IDP Do You Need: 1926, 1949 or 1968?
 | Type | Valid for | Used by (examples) |

@@ -16,15 +16,23 @@
 
 ## Target structure (hub and spoke)
 
+The full page list is in `15-site-architecture-and-page-plan.md`. The site answers three questions, each with its own kind of page:
+
 ```text
 Home
-├── International Driving License India (hub)  ── city posts (Delhi, Mumbai, Bangalore, Hyderabad, Chennai, Kerala, Pune)
-│                                               ── fees, renewal, Dubai for Indians, Nepal, UK-with-Indian-licence, valid-countries
-├── International Driving Permit UK (hub)       ── PayPoint, 1949 vs 1968, Japan-with-UK-licence, Turkey-with-UK-licence
-├── What is an IDP (/why-do-i-need-an-idp/)     ── IDP vs licence, how long an IDP lasts, online IDP legit?, lost IDP
-├── Countries A–Z (/countries/)                 ── every Tier 1 + Tier 2 country page
+├── Get an IDP where I live (source hubs)
+│   ├── International Driving License India (Wave 1) ── city posts (Delhi, Mumbai, Bangalore, Hyderabad, Chennai, Kerala, Pune)
+│   │                                               ── fees, renewal, valid-countries, UK / USA / Thailand / Europe / Dubai with an Indian license
+│   ├── International Driving Permit UK (Wave 1)    ── PayPoint, 1949 vs 1968, USA / Europe / Japan / Turkey with a UK licence
+│   ├── UAE · Malaysia · Pakistan · Singapore · Philippines · Canada · Australia hubs (Wave 2)
+│   ├── USA · New Zealand · Ireland · South Africa · Saudi Arabia · Nigeria hubs (Wave 3)
+│   └── Pillar: How to get an IDP, by country (/how-to-get-an-idp/, Wave 2) ── links every hub
+├── Driving in a country (destination pages)
+│   ├── Countries A–Z (/countries/) ── every Tier 1 + Tier 2 country page (/…-permit/)
+│   └── IDP checker (/idp-checker/, Wave 2) ── licence country + destination
+├── What is an IDP (/why-do-i-need-an-idp/) ── IDP vs licence, how long an IDP lasts, online IDP legit?, what an IDP looks like
 ├── Guides (/guides/) → /blog/ + /travel-guides/
-└── Pricing / About / Is IDPA legit / FAQ / Contact
+└── Pricing / About / Is IDPA legit / Editorial policy / FAQ / Contact
 ```
 
 ## 1. Make /countries/ a crawlable A–Z directory
@@ -74,13 +82,17 @@ add_shortcode( 'idpa_country_list', function () {
 
 ## 2. Header menu (Appearance → Menus, or Elementor Header)
 
-| Menu item | Links to |
+| Menu item | Dropdown |
 |---|---|
-| IDP Guides ▾ | International Driving License India · International Driving Permit UK · What is an IDP? · Do I need an IDP? · All guides |
-| Countries ▾ | Japan · Thailand · USA · UAE · Australia · Turkey · Spain · Italy · All countries A–Z |
-| Prices | /pricing/ |
-| About ▾ | About IDPA · Is IDPA legit? · FAQ · Contact |
-| [Button] Order | /pricing/ |
+| Get an IDP ▾ | India · UK · UAE · Malaysia · Pakistan · Singapore · Philippines · Canada · Australia · All countries (`/how-to-get-an-idp/`) |
+| Driving abroad ▾ | IDP checker · Japan · Thailand · USA · UAE · Spain · Italy · Turkey · Countries A–Z |
+| Guides | `/guides/` |
+| Pricing | `/pricing/` |
+| Is IDPA legit? | `/is-idpa-legit/` |
+
+- **Add a dropdown item only when its page is live.** In Wave 1, "Get an IDP" shows only India and UK, and "Driving abroad" has no checker yet.
+- The order button stays on the right of the header and links to `/pricing/`.
+- About, FAQ and Contact move to the footer.
 
 **Check:** menus must be real `<a href>` links in the HTML, not JavaScript click handlers. To verify, open `view-source:` on any page and search for `/international-driving-license-india/`.
 
@@ -96,11 +108,14 @@ add_shortcode( 'idpa_country_list', function () {
 - International Driving Permit UK
 - Driving in the UK on a foreign licence
 - Driving in India on a foreign licence
+- Add each new source hub here on the day it goes live (Wave 2: UAE, Malaysia, Pakistan, Singapore, Philippines, Canada, Australia; Wave 3: USA, New Zealand, Ireland, South Africa, Saudi Arabia, Nigeria), and end the column with "All countries → /how-to-get-an-idp/" once the pillar is live.
 
 **Company:**
 
 - About
 - Is IDPA legit?
+- Editorial policy (once `/editorial-policy/` is live)
+- FAQ
 - Dual verification
 - Become an agent
 - Contact
@@ -145,6 +160,7 @@ These links go inside the body text, with descriptive anchor text.
 | Page type | Breadcrumb |
 |---|---|
 | Country pages | Home › Countries › Japan |
+| Source hubs (file 15), once `/how-to-get-an-idp/` is published | Home › Get an IDP › Canada |
 | Blog posts | Home › Blog › {post title} |
 | Guides | Home › Guides › {title} |
 
@@ -152,10 +168,21 @@ These links go inside the body text, with descriptive anchor text.
 
 ```php
 <?php
-// Insert "Countries" into Yoast breadcrumbs (and BreadcrumbList schema) on /…-permit/ pages
+// Yoast breadcrumbs (and BreadcrumbList schema):
+//  - country pages (/…-permit/):              Home › Countries › Japan
+//  - source hubs (/international-driving-…/): Home › Get an IDP › Canada   (only once /how-to-get-an-idp/ is published)
 add_filter( 'wpseo_breadcrumb_links', function ( $links ) {
-    if ( is_page() && preg_match( '/-permit$/', get_post_field( 'post_name', get_queried_object_id() ) ) ) {
+    if ( ! is_page() ) {
+        return $links;
+    }
+    $slug = get_post_field( 'post_name', get_queried_object_id() );
+    if ( preg_match( '/-permit$/', $slug ) ) {
         array_splice( $links, 1, 0, array( array( 'url' => home_url( '/countries/' ), 'text' => 'Countries' ) ) );
+    } elseif ( preg_match( '/^international-driving-(permit|license)-[a-z-]+$/', $slug ) ) {
+        $pillar = get_page_by_path( 'how-to-get-an-idp' );
+        if ( $pillar && 'publish' === get_post_status( $pillar ) ) {
+            array_splice( $links, 1, 0, array( array( 'url' => get_permalink( $pillar ), 'text' => 'Get an IDP' ) ) );
+        }
     }
     return $links;
 } );

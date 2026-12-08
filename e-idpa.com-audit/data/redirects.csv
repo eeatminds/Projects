@@ -45,3 +45,10 @@ source,target,regex,code,reason
 /pitcairn-permit/,/countries/,0,301,Country page removed (no road network / no demand)
 /south-georgia-and-the-south-sandwich-islands-permit/,/countries/,0,301,Country page removed (no road network / no demand)
 /united-states-minor-outlying-islands-permit/,/countries/,0,301,Country page removed (no road network / no demand)
+/blog/how-to-get-an-idp-in-canada/,/international-driving-permit-canada/,0,301,Moved into the Canada hub (file 15). Do this only on the day the Canada hub goes live
+/blog/international-driving-license-singapore/,/international-driving-permit-singapore/,0,301,Moved into the Singapore hub (file 15). Do this only on the day the Singapore hub goes live
+/blog/how-to-get-an-idp-in-the-philippines/,/international-driving-permit-philippines/,0,301,Moved into the Philippines hub (file 15). Do this only on the day the Philippines hub goes live
+/travel-guides/how-to-apply-for-an-international-driving-permit-complete-guide/,/how-to-get-an-idp/,0,301,Moved into the pillar /how-to-get-an-idp/ (file 15). Do this only on the day the pillar /how-to-get-an-idp/ goes live
+/travel-guides/international-driving-permit-complete-guide-for-driving-abroad/,/idp-checker/,0,301,Moved into the IDP checker (file 15). Do this only on the day the IDP checker goes live
+/blog/how-to-get-idp-in-usa/,/international-driving-permit-usa/,0,301,Moved into the USA hub (file 15). Do this only on the day the USA hub goes live
+/blog/idp-in-south-africa/,/international-driving-permit-south-africa/,0,301,Moved into the South Africa hub (file 15). Do this only on the day the South Africa hub goes live
