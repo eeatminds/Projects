@@ -23,13 +23,14 @@ export const TYPE_WORDS = {
 
 export const FINISH_WORDS = {
   SHINE: 'Shine', GLOSSY: 'Glossy', GLOSS: 'Glossy', MATT: 'Matt', MATTE: 'Matt', MAT: 'Matt',
-  NANO: 'Nano', HG: 'HG', RUSTIC: 'Rustic', RUSTRIC: 'Rustic', CARVING: 'Carving', SATIN: 'Satin',
+  NANO: 'Nano', HG: 'HG', RUSTIC: 'Rustic', RUSTRIC: 'Rustic', CARVING: 'Carving', CR: 'Carving', SATIN: 'Satin',
   SUGAR: 'Sugar', LAPPATO: 'Lappato', LAPATO: 'Lappato', METALLIC: 'Metallic', POLISHED: 'Polished',
 };
 
 const PLANT_RE = /^[EHX]?(SS|KS|GS|HO|KM|SF)$/; // factory/plant codes like ESS, HSS, XKS, EGS
 const DESIGN_RE = /^O?\d{2,6}[A-Z]{0,3}$/;
-const NOISE = new Set(['AS', 'ON', 'GRADE', 'AND', 'OLD', 'STOCK', 'BOX', 'MM', 'TILE', 'TILES', 'NEW', 'THE']);
+const NOISE = new Set(['AS', 'ON', 'GRADE', 'AND', 'OLD', 'STOCK', 'BOX', 'MM', 'TILE', 'TILES', 'NEW', 'THE', 'MIX',
+  'FINISH', 'UTILITY', 'COLOUR', 'COLOR', 'SIZE']);
 
 const titleCase = (s) => s.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase());
 

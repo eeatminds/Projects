@@ -118,3 +118,32 @@ test('bad files give a clear error', () => {
   assert.throws(() => importStock(Buffer.from('hello'), 'stock.pdf'), StockFileError);
   assert.throws(() => importStock(xlsx({ S: [['Name', 'City'], ['A', 'B']] }), 'x.xlsx'), /design code column/);
 });
+
+test('Sira layout: "DesignName" holds codes, two-cell section rows, CR = carving, date from file name', () => {
+  const buf = xlsx({
+    Sheet1: [
+      ['DesignName', 'Size', 'Batch/Shade', 'BOXES'],
+      ['7505 CR-GVT', '600X1200', 'SN05/26', 20],
+      ['600X1200', 'GVT'],
+      ['4056-GVT', '600X1200', 'SN11/26', 35],
+      ['600X1200', 'PGVT'],
+      ['4056-PGVT', '600X1200', 'SN11/26', 72],
+      ['4200-PGVT', '600X1200', 'SN71/26', -6],
+      [null, null, 'Size Sub Total :', 121],
+      [],
+      ['800X1600', 'CARVING'],
+      ['7184-CR', '800X1600', 'SN03/26', 19],
+      [null, null, 'Grand Total ::', 140],
+    ],
+  });
+  const r = importStock(buf, 'SIRA_STOCK_AS_ON_12.12.2026.xlsx');
+  assert.equal(r.columns.code, 'DesignName');
+  assert.equal(r.stockDate, '2026-12-12');
+  assert.equal(r.rows.length, 5, 'section and total rows are not items');
+  assert.ok(!r.rows.some((x) => /^\d+X\d+$/i.test(x.code)));
+  const carved = r.rows.find((x) => x.key === '7505');
+  assert.deepEqual([carved.category, carved.polish, carved.size], ['GVT', 'Carving', '600x1200']);
+  assert.equal(r.rows.find((x) => x.key === '7184').polish, 'Carving');
+  assert.deepEqual(r.rows.filter((x) => x.key === '4056').map((x) => x.category).sort(), ['GVT', 'PGVT']);
+  assert.equal(r.totalQty, 146, 'negative stock is not counted');
+});

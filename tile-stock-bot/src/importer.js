@@ -148,6 +148,15 @@ function findDate(rows) {
   return null;
 }
 
+/** "SIRA_STOCK_AS_ON_12.12.2026.xlsx" -> "2026-12-12" (only when the name says "as on"). */
+function dateFromFilename(filename) {
+  const m = String(filename || '').match(/AS[\s_-]*ON[\s_-]*(\d{1,2})[._-](\d{1,2})[._-](\d{4})/i);
+  if (!m) return null;
+  const [d, mo, y] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  if (d < 1 || d > 31 || mo < 1 || mo > 12) return null;
+  return `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+}
+
 /** Returns [{ name, rows: any[][] }] for every visible sheet. */
 export function readSheets(buffer, filename) {
   const ext = extOf(filename);
@@ -207,6 +216,12 @@ function findHeader(rows) {
       }
     });
     const found = new Set([...Object.keys(assigned), ...Object.keys(candidates)]);
+    // No code column, but a "Design Name" one: in godown sheets that column holds the codes ("4056-PGVT").
+    if (!found.has('code') && 'name' in assigned) {
+      assigned.code = assigned.name;
+      delete assigned.name;
+      found.add('code');
+    }
     if (found.has('code') && found.size >= 2) return { hdrIdx: i, assigned, candidates, headers };
   }
   return null;
@@ -280,12 +295,12 @@ export function parseSheet(name, rows, defaultUnit = 'boxes') {
     if (norm(codeText) === codeHeader) continue; // header repeated on every printed page
 
     const qtyRaw = layout === 'long' ? raw(row, idx.qty) : null;
-    const otherText = ['shade', 'size', 'location', 'name'].map((f) => get(row, f)).join('');
-    const firstText = Array.from(row, cellStr).find((c) => c) || '';
 
-    // Section rows: "PREMIUM", "STANDARD", "PGVT", "GVT 800X1600" with nothing else on the row.
-    if ((!codeText || isSectionText(codeText)) && cellStr(qtyRaw) === '' && !otherText && isSectionText(firstText)) {
-      section = contextFrom(firstText);
+    // Section rows: "PREMIUM", "PGVT", "GVT 800X1600", or "600X1200 | GVT" / "800X1600 | CARVING" across
+    // two cells: no quantity, no batch, and every filled cell is a size / type / finish / grade word.
+    const filled = Array.from(row, cellStr).filter(Boolean);
+    if (cellStr(qtyRaw) === '' && !get(row, 'shade') && filled.length && filled.every((c) => isSectionText(c))) {
+      section = contextFrom(filled.join(' '));
       continue;
     }
 
@@ -377,7 +392,7 @@ export function importStock(buffer, filename, defaultUnit = 'boxes') {
     );
   }
   result.unit = [...units.entries()].sort((a, b) => b[1] - a[1])[0][0];
-  result.stockDate = [...dates.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+  result.stockDate = [...dates.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || dateFromFilename(filename);
   result.itemCount = new Set(result.rows.map((r) => r.key)).size;
   result.locationCount = new Set(result.rows.map((r) => r.location).filter(Boolean)).size;
   result.totalQty = result.rows.reduce((s, r) => s + (r.qty > 0 ? r.qty : 0), 0);
