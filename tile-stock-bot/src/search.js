@@ -1,7 +1,7 @@
 // Understand a stock question ("1055 pgvt", "pls check 4029 GVT 60x60 hubli sir")
 // and find the matching stock rows across all godowns.
 
-import { codeKey } from './describe.js';
+import { GRADE_WORDS, codeKey, gradeName } from './describe.js';
 import { sizeKey, sizeKeyFromNums } from './sizes.js';
 import { ALIAS_GROUPS, FILLER, QUERY_HINTS, aliasGroupOf, canon } from './vocab.js';
 import { editDistance, norm } from './util.js';
@@ -103,7 +103,9 @@ export class StockIndex {
     this.rowCount = 0;
     const codeVotes = new Map();
 
-    for (const r of rows) {
+    for (const r0 of rows) {
+      // "PRE" / "PREM" / "Premium" from different godowns are one grade (also for stock saved before this)
+      const r = r0.grade ? { ...r0, grade: GRADE_WORDS[canon(norm(r0.grade))] || gradeName(r0.grade) } : r0;
       const key = r.key || codeKey(r.code);
       if (!key) continue;
       this.rowCount++;

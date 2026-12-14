@@ -16,7 +16,7 @@
 //     ("PVT-4T" / "L No | Mat_Cod | Mat_Batno | Stk_Box", Jigani style): see parseBlocks
 
 import * as XLSX from 'xlsx';
-import { GRADE_WORDS, codeKey, contextFrom, isSectionText, parseDescription, plantGrade } from './describe.js';
+import { GRADE_WORDS, codeKey, contextFrom, gradeName, isSectionText, parseDescription, plantGrade } from './describe.js';
 import { sizeLabel } from './sizes.js';
 import { norm } from './util.js';
 
@@ -235,9 +235,11 @@ function findHeader(rows) {
  */
 export function parseSheet(name, rows, defaultUnit = 'boxes') {
   const table = parseTable(name, rows, defaultUnit);
-  if (table?.rows.length) return table;
   const blocks = parseBlocks(name, rows, defaultUnit);
-  return blocks?.rows.length ? blocks : table;
+  // Many small tables (Jigani): the table-by-table reader, also when the first table alone looked like a whole list.
+  const boxes = (p) => (p?.rows || []).reduce((s, r) => s + (r.qty > 0 ? r.qty : 0), 0);
+  if (blocks?.rows.length && (!table?.rows.length || boxes(blocks) > boxes(table))) return blocks;
+  return table;
 }
 
 // ---------------------------------------------------------------------------
@@ -512,7 +514,7 @@ function parseTable(name, rows, defaultUnit = 'boxes') {
       name: get(row, 'name') || desc.name,
       category: get(row, 'category') || desc.type || section.type || sheetCtx.type || '',
       polish: get(row, 'polish') || desc.finish || section.finish || sheetCtx.finish || '',
-      grade: get(row, 'grade') || desc.grade || section.grade || sheetCtx.grade || plantGrade(codeText) || '',
+      grade: gradeName(get(row, 'grade')) || desc.grade || section.grade || sheetCtx.grade || plantGrade(codeText) || '',
       size: sizeLabel(sizeText) || section.size || sheetCtx.size || sizeText,
       shade: get(row, 'shade'),
       location: '',

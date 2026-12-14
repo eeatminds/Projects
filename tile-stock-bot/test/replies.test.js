@@ -78,10 +78,26 @@ test('stays silent on normal chat', () => {
 });
 
 test('warns when a godown was not updated today', () => {
-  const e = env();
-  const later = new Date(Date.now() + 2 * 86400_000);
-  const a = ask(e, '1005', { now: later });
-  assert.match(a.reply, /⚠️ _Hubli, Mangalore not updated today/);
+  const now = new Date('2026-12-14T11:00:00Z');
+  const upload = '2026-12-12T05:00:00Z';
+  const rows = ['Hubli', 'Mangalore'].map((godown) => ({ key: '1005', code: '1005', raw: '1005', name: '', category: 'GVT', polish: '', grade: '', size: '600x600', shade: '', location: '', qty: 5, godown }));
+  const idx = new StockIndex(rows, { godowns: ['Hubli', 'Mangalore'].map((name) => ({ name, stockDate: '2026-12-12', uploadedAt: upload })) });
+  const reply = answerMessage(idx, '1005', { now }).reply;
+  assert.match(reply, /⚠️ _Hubli, Mangalore not updated today/);
+  assert.doesNotMatch(reply, /Old list/, '2 days is not old');
+});
+
+test('a list more than 3 days old (by its own date) is called out', () => {
+  const now = new Date('2026-12-14T11:00:00Z');
+  const g = (name, stockDate, uploadedAt = now.toISOString()) => ({ name, stockDate, uploadedAt });
+  const rows = ['Hubli', 'Jigani', 'Sira', 'Karaikal'].map((godown) => ({ key: '1055', code: '1055', raw: '1055', name: '', category: 'PGVT', polish: '', grade: '', size: '600x600', shade: '', location: '', qty: 5, godown }));
+  const idx = new StockIndex(rows, {
+    godowns: [g('Hubli', '2026-12-13'), g('Jigani', '2026-12-11'), g('Sira', '2026-12-10'), g('Karaikal', null, '2026-12-08T05:00:00Z')],
+  });
+  const reply = answerMessage(idx, '1055', { now }).reply;
+  assert.match(reply, /⚠️ \*Old list\* \(more than 3 days\): _Sira 4 days, Karaikal 6 days old – stock may have changed\._/);
+  assert.doesNotMatch(reply, /Karaikal not updated today/, 'one warning per godown');
+  assert.doesNotMatch(reply, /Jigani 3 days|Hubli 1 days/);
 });
 
 test('batch and rack display settings', () => {
@@ -138,4 +154,28 @@ test('wall-tile pieces (LT / HL / DK / FL) of one design are shown apart', () =>
   assert.match(answerMessage(idx, '1043 hl').reply, /1043HL/);
   assert.doesNotMatch(answerMessage(idx, '1043 hl').reply, /1043DK/);
   assert.match(answerMessage(idx, '603002').reply, /M603002LT · Premium · 300x600\*\n🏬 Jigani: \*4 boxes/, 'M603002LT is found by its number');
+});
+
+test('PRE / PREM / Premium from different godowns are one grade', () => {
+  const now = new Date().toISOString();
+  const r = (godown, grade, qty) => ({ key: '1055', code: '1055', raw: '1055', name: '', category: 'PGVT', polish: '', grade, size: '600x600', shade: '', location: '', qty, godown });
+  const idx = new StockIndex([r('Hubli', 'Premium', 314), r('Mysore', 'PRE', 68), r('Mysore', 'PREM', 0)], {
+    godowns: [{ name: 'Hubli', uploadedAt: now }, { name: 'Mysore', uploadedAt: now }],
+  });
+  const text = answerMessage(idx, '1055').reply;
+  assert.match(text, /\*PGVT · Premium · 600x600\*\n🏬 Hubli: \*314 boxes\*\n🏬 Mysore: \*68 boxes\*/);
+  assert.doesNotMatch(text, /PRE\b|PREM\b|No stock/);
+  assert.match(answerMessage(idx, '1055 prem mysore').reply, /68 boxes/);
+});
+
+test('an empty item that only says less than one in stock is not listed as "No stock"', () => {
+  const now = new Date().toISOString();
+  const r = (godown, category, polish, qty) => ({ key: '366', code: '366', raw: '366', name: '', category, polish, grade: 'Premium', size: '600x600', shade: '', location: '', qty, godown });
+  const idx = new StockIndex([r('Hubli', '', 'Shine', 381), r('Jigani', 'PGVT', '', 1), r('Mysore', '', '', 0), r('Mysore', 'GVT', 'Matt', 0)], {
+    godowns: ['Hubli', 'Jigani', 'Mysore'].map((name) => ({ name, uploadedAt: now })),
+  });
+  const text = answerMessage(idx, '366').reply;
+  assert.match(text, /🏬 Mysore: \*No stock\*/);
+  assert.doesNotMatch(text, /❌ \*No stock:\* Premium · 600x600/);
+  assert.match(text, /❌ \*No stock:\* GVT · Matt · Premium · 600x600/, 'a different item with nothing is still listed');
 });
