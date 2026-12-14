@@ -139,6 +139,11 @@
             <div><h1>Stock list</h1><p class="muted" id="stock-sub"></p></div>
           </div>
           <div class="card">
+            <div class="card-head"><div><h2>Manage godowns</h2><p class="muted small">Rename a godown, or remove one you no longer use (its stock is removed too).</p></div></div>
+            <form class="row" id="godown-add" style="margin-bottom:6px"><input type="text" name="name" placeholder="New godown name" style="max-width:260px" required><button class="btn" type="submit">Add godown</button></form>
+            <div class="list" id="godown-manage"></div>
+          </div>
+          <div class="card" style="margin-top:16px">
             <div class="card-head">
               <div class="row" style="flex:1; max-width:560px; flex-wrap:nowrap">
                 <input type="search" id="stock-q" placeholder="Search code or design name">
@@ -161,11 +166,6 @@
                 <tbody id="uploads-body"></tbody>
               </table>
             </div>
-          </div>
-          <div class="card" style="margin-top:16px">
-            <div class="card-head"><div><h2>Manage godowns</h2><p class="muted small">Rename a godown, or remove one you no longer use (its stock is removed too).</p></div></div>
-            <form class="row" id="godown-add" style="margin-bottom:6px"><input type="text" name="name" placeholder="New godown name" style="max-width:260px" required><button class="btn" type="submit">Add godown</button></form>
-            <div class="list" id="godown-manage"></div>
           </div>
         </section>
 
