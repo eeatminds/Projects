@@ -211,7 +211,7 @@ If you ever want the official route, Meta's "Coexistence" lets the same number u
 ## For developers
 
 ```bash
-npm test            # 47 tests: Excel reading, replies, bot rules, reminder, photos, web API
+npm test            # 48 tests: Excel reading, replies, bot rules, reminder, photos, web API
 npm run sample      # make example godown files in sample_data/
 ```
 

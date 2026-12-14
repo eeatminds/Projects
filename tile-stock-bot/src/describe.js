@@ -16,6 +16,12 @@ export const GRADE_WORDS = {
   COMMERCIAL: 'Commercial',
 };
 
+/** "PRE", "PREM", "prm" -> "Premium"; other text is kept as written. */
+export function gradeName(value) {
+  const text = String(value ?? '').trim();
+  return GRADE_WORDS[text.toUpperCase().replace(/[^A-Z]/g, '')] || text;
+}
+
 export const TYPE_WORDS = {
   GVT: 'GVT', PGVT: 'PGVT', RGVT: 'RGVT', DC: 'DC', DCVT: 'DC', DBL: 'DC', FB: 'FB', FULLBODY: 'FB', FULLBDY: 'FB', BDY: 'FB',
   SSW: 'SSW', CERAMIC: 'Ceramic', CERAMICS: 'Ceramic', PORCELAIN: 'Porcelain', CEGRES: 'Cegres',
