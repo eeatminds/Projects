@@ -23,6 +23,12 @@ if (!config.adminPassword || config.adminPassword === 'change-me-to-a-long-passw
 const store = new Store(config.dbPath);
 if (!store.hasSetting('businessName')) store.updateSettings({ businessName: config.businessName });
 const stock = new StockService({ store, config });
+try {
+  const cleaned = stock.cleanQueryLog();
+  if (cleaned) logger.info({ cleaned }, 'Removed quantities and small numbers that were logged as design codes');
+} catch (err) {
+  logger.warn({ err }, 'Could not clean the query log');
+}
 const photos = new PhotoService({ store, config, logger });
 
 let whatsapp = null;

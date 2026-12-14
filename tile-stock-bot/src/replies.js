@@ -4,7 +4,7 @@
 import { HELP_WORDS } from './vocab.js';
 import { fmtNum, norm, zonedParts } from './util.js';
 
-const MAX_LINES_PER_MESSAGE = 10;
+const MAX_LINES_PER_MESSAGE = 20;
 const MAX_VARIANTS = 5;
 const MAX_BATCHES = 6;
 const MAX_REPLY_CHARS = 3500;
@@ -97,8 +97,6 @@ function variantLines(v, unit, opts, allGodowns = []) {
       lines.push(`   • +${rest.length} more batches – ${fmtNum(rest.reduce((s, b) => s + b.qty, 0))}`);
     }
   }
-  const empty = noStockLine(allGodowns.filter((name) => !godowns.some((g) => g.name === name)));
-  if (empty) lines.push(empty);
   if (godowns.length > 1) lines.push(`Total: *${qtyText(v.total, unit)}*`);
   return lines;
 }
@@ -142,6 +140,12 @@ function foundBlock(index, item, parsed, opts) {
   });
   if (inStock.length > MAX_VARIANTS) {
     lines.push('', `…${inStock.length - MAX_VARIANTS} more types in stock. Send type/size too, e.g. *${index.display.get(item.code)} PGVT 600x1200*`);
+  }
+  // Godowns with none of this design: one line for the design, not one under every type.
+  if (inStock.length) {
+    const withStock = new Set(inStock.flatMap((v) => [...v.godowns.values()].filter((g) => g.total > 0).map((g) => g.name)));
+    const none = noStockLine(allGodowns.filter((name) => !withStock.has(name)));
+    if (none) lines.push('', none);
   }
   if (empty.length) {
     if (!inStock.length && empty.length === 1) lines.push(...variantLines(empty[0], unit, opts, allGodowns));
@@ -226,16 +230,47 @@ export function answerMessage(index, text, opts = {}) {
   if (!body) return { relevant: false, help: false, reply: '', outcomes: [] };
   if (HELP_WORDS.has(norm(body))) return { relevant: true, help: true, reply: helpText(businessName), outcomes: [] };
 
-  const lines = body.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).slice(0, MAX_LINES_PER_MESSAGE);
+  const allLines = body.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  const lines = allLines.slice(0, MAX_LINES_PER_MESSAGE).flatMap((l) => (index.isEmpty ? [l] : index.splitByCode(l)));
+  const skippedLines = allLines.length - Math.min(allLines.length, MAX_LINES_PER_MESSAGE);
+
+  let built = buildBlocks(index, lines, strict, view);
+  if (!built.relevant) return { relevant: false, help: false, reply: '', outcomes: [] };
+  if (index.isEmpty) {
+    return { relevant: true, help: false, reply: "⏳ Today's stock list is not uploaded yet. Please try again a little later.", outcomes: built.outcomes };
+  }
+  // Many codes: drop the batch lines first, so every code still fits in one message.
+  const size = (b) => b.blocks.reduce((n, x) => n + x.text.length + 2, 0);
+  if (size(built) > MAX_REPLY_CHARS && view.showBatch) built = buildBlocks(index, lines, strict, { ...view, showBatch: false, showRack: false });
+
+  const shown = [];
+  let used = 0;
+  for (const b of built.blocks) {
+    if (shown.length && used + b.text.length + 2 > MAX_REPLY_CHARS) break;
+    shown.push(b);
+    used += b.text.length + 2;
+  }
+  const notShown = built.blocks.slice(shown.length).map((b) => b.label).filter(Boolean);
+  let reply = shown.map((b) => b.text).join('\n\n');
+  if (notShown.length) reply += `\n\n✋ Too many codes for one reply. Please send these again: ${notShown.join(', ')}`;
+  if (skippedLines > 0) reply += `\n\n✋ Only the first ${MAX_LINES_PER_MESSAGE} lines were checked. Please send the other ${skippedLines} in another message.`;
+  const godownsUsed = new Set(shown.flatMap((b) => [...b.godowns]));
+  const footer = stockFooter(index, [...godownsUsed].filter(Boolean), { timeZone, now });
+  if (footer) reply += `\n\n${footer}`;
+  return { relevant: true, help: false, reply, outcomes: built.outcomes };
+}
+
+/** One reply block per asked code: {text, label, godowns}. */
+function buildBlocks(index, lines, strict, view) {
   const blocks = [];
   const outcomes = [];
-  const godownsUsed = new Set();
   let relevant = false;
-
   for (const line of lines) {
     const p = index.parse(line);
     const strongSignal = p.hint || p.filters.length > 0 || p.sizes.length > 0 || p.aliasWord || p.godowns.length > 0;
     const shortCodeOnly = p.tokenCount <= 2;
+    // a line that names a real code is a stock question, so an unknown code next to it is reported too
+    const sure = strongSignal || p.items.some((x) => x.type === 'found') || (!strict && shortCodeOnly);
 
     if (index.isEmpty) {
       const codeTok = p.leftovers.find((t) => /\d/.test(t) && norm(t).length >= 3);
@@ -250,34 +285,24 @@ export function answerMessage(index, text, opts = {}) {
       if (item.type === 'found') {
         relevant = true;
         const b = foundBlock(index, item, p, view);
-        blocks.push(b.text);
-        for (const g of b.godowns) godownsUsed.add(g);
-        outcomes.push({ code: index.display.get(item.code) || item.code, key: item.code, size: b.size, token: item.token || null, outcome: b.outcome });
+        const label = index.display.get(item.code) || item.code;
+        blocks.push({ text: b.text, label, godowns: b.godowns });
+        outcomes.push({ code: label, key: item.code, size: b.size, token: item.token || null, outcome: b.outcome });
       } else if (item.type === 'ambiguous') {
         if (strict && !strongSignal && !item.byName) continue;
         relevant = true;
         const head = item.byName ? `🔎 Found these designs for *${item.token.toLowerCase()}*:` : `🔎 *${item.token}* matches more than one design:`;
         const more = item.more ? `\n…and ${item.more} more` : '';
-        blocks.push(`${head}\n${optionsText(index, item.options)}${more}\nPlease send the full code.`);
+        blocks.push({ text: `${head}\n${optionsText(index, item.options)}${more}\nPlease send the full code.`, label: item.token, godowns: new Set() });
         outcomes.push({ code: null, token: item.token, outcome: 'ambiguous' });
       } else if (item.type === 'notfound') {
-        if (!(strongSignal || (!strict && shortCodeOnly))) continue;
+        if (!sure) continue;
         relevant = true;
         const sugg = item.options.length ? `\nDid you mean: ${item.options.map((c) => `*${index.display.get(c) || c}*`).join(', ')}?` : '';
-        blocks.push(`❌ *${item.token}* – *No stock*. This code is not in the stock list.${sugg}`);
+        blocks.push({ text: `❌ *${item.token}* – *No stock*. This code is not in the stock list.${sugg}`, label: item.token, godowns: new Set() });
         outcomes.push({ code: null, token: item.token, outcome: 'not_found' });
       }
     }
   }
-
-  if (!relevant) return { relevant: false, help: false, reply: '', outcomes: [] };
-  if (index.isEmpty) {
-    return { relevant: true, help: false, reply: "⏳ Today's stock list is not uploaded yet. Please try again a little later.", outcomes };
-  }
-
-  let reply = blocks.join('\n\n');
-  if (reply.length > MAX_REPLY_CHARS) reply = `${reply.slice(0, MAX_REPLY_CHARS)}\n…\n(Reply too long – please ask fewer codes at a time.)`;
-  const footer = stockFooter(index, [...godownsUsed].filter(Boolean), { timeZone, now });
-  if (footer) reply += `\n\n${footer}`;
-  return { relevant: true, help: false, reply, outcomes };
+  return { blocks, outcomes, relevant };
 }

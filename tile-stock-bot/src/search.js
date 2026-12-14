@@ -12,6 +12,62 @@ const ALL_ALIAS_FORMS = new Set(ALIAS_GROUPS.flat());
 
 const hasDigit = (s) => /\d/.test(s);
 const isPhoneLike = (n) => /^\d{10,}$/.test(n);
+// "7139 100 boxes", "qty 20": a number next to these words is a quantity, not a design code.
+const UNIT_WORDS = new Set(['BOX', 'BOXES', 'BX', 'BXS', 'BOXS', 'PCS', 'PC', 'PIECE', 'PIECES', 'NOS', 'SQFT', 'SFT', 'SQM',
+  'CARTON', 'CARTONS', 'CTN', 'CTNS', 'PALLET', 'PALLETS']);
+const QTY_BEFORE = new Set(['QTY', 'QUANTITY', 'QTYS']);
+const UNIT_GLUED = /^\d+(BOX|BOXES|BX|BXS|PCS|PC|NOS|SQFT|SFT|CTN|CTNS|CARTON|CARTONS)$/;
+const DATE_RE = /^\d{1,2}[.\-]\d{1,2}(?:[.\-]\d{2,4})?$/;
+/** A plain 1-2 digit number ("4", "02", "11") is a quantity, batch or date part, never a design code by itself. */
+const isTinyNumber = (n) => /^\d+$/.test(n) && n.replace(/^0+/, '').length <= 2;
+
+/**
+ * Positions of tokens that are dates or quantities: "14.12.2026", "50pcs", "7139 100 boxes", "7139 qty 20".
+ * A number next to "box" or "qty" only counts as a quantity when the line has another code too,
+ * because "1055 box" or "qty 1055" asks about design 1055.
+ */
+export function quantityTokens(tokens) {
+  const sure = new Set();
+  const maybe = new Set();
+  tokens.forEach((t, i) => {
+    const n = norm(t);
+    if (UNIT_GLUED.test(n) || DATE_RE.test(t)) sure.add(i);
+    else if (/^\d+$/.test(n) && (UNIT_WORDS.has(norm(tokens[i + 1] || '')) || QTY_BEFORE.has(norm(tokens[i - 1] || '')))) maybe.add(i);
+  });
+  const otherCode = tokens.some((t, i) => {
+    const n = norm(t);
+    return !sure.has(i) && !maybe.has(i) && /^\d{3}/.test(n) && !isTinyNumber(n) && !isPhoneLike(n);
+  });
+  if (otherCode) for (const i of maybe) sure.add(i);
+  return sure;
+}
+
+/**
+ * Numbers in a message that are not design codes: 1-2 digit numbers, quantities and dates.
+ * Used to clean query-log entries written before these rules existed. Returns code keys.
+ */
+export function nonCodeNumbers(text) {
+  const out = new Set();
+  for (const line of String(text || '').toUpperCase().split(/\r?\n/)) {
+    const tokens = line
+      .replace(SIZE_RE, ' ')
+      .split(/[^A-Z0-9\-._]+/)
+      .map((t) => t.replace(/^[-._]+|[-._]+$/g, ''))
+      .filter((t) => norm(t));
+    const qty = quantityTokens(tokens);
+    tokens.forEach((t, i) => {
+      const n = norm(t);
+      if (!/^\d/.test(n)) return;
+      if (qty.has(i) || isTinyNumber(n)) out.add(codeKey(n));
+    });
+    // a number also written as a real code elsewhere in the message stays a code
+    tokens.forEach((t, i) => {
+      const n = norm(t);
+      if (/^\d/.test(n) && !qty.has(i) && !isTinyNumber(n)) out.delete(codeKey(n));
+    });
+  }
+  return out;
+}
 
 /** Filter keys of one field value: the whole value plus each word ("Nano Shine" -> NANOSHINE, NANO, GLOSSY). */
 function keysOf(value) {
@@ -42,6 +98,8 @@ export class StockIndex {
     this.vocab = new Map(); // normalised word/phrase -> canonical filter key
     this.vocabLabel = new Map();
     this.godownWords = new Map(); // normalised godown name -> godown name
+    this.aliases = new Map(); // "ASIANLUD01", "LUD01" -> "ASNLUD01" (lettered codes written by their name)
+    this.fieldOf = new Map(); // filter key -> fields it was seen in ("PREMIUM" -> {grade})
     this.rowCount = 0;
     const codeVotes = new Map();
 
@@ -53,6 +111,7 @@ export class StockIndex {
         ...r,
         key,
         _keys: new Set(FILTER_FIELDS.flatMap((f) => keysOf(r[f]))),
+        _fields: new Set(FILTER_FIELDS.filter((f) => norm(r[f]))),
         _size: sizeKey(r.size),
         _design: norm(r.code),
         _godown: norm(r.godown),
@@ -75,6 +134,8 @@ export class StockIndex {
         for (const p of parts) {
           const k = canon(p);
           this.vocab.set(p, k);
+          if (!this.fieldOf.has(k)) this.fieldOf.set(k, new Set());
+          this.fieldOf.get(k).add(f);
           if (!this.vocabLabel.has(k)) this.vocabLabel.set(k, p === whole ? value : p);
           const group = aliasGroupOf(p);
           if (group) for (const form of group) this.vocab.set(form, k);
@@ -83,6 +144,15 @@ export class StockIndex {
       if (r.godown) this.godownWords.set(norm(r.godown), r.godown);
     }
     for (const g of this.meta.godowns || []) if (g.name) this.godownWords.set(norm(g.name), g.name);
+    // Lettered codes like ASNLUD01 (name "Asian Lud"): also find them as "asian lud 01", "lud 01", "lud-1".
+    for (const [key, name] of this.names) {
+      const m = key.match(/^[A-Z]+0*(\d{1,3}[A-Z]?)$/);
+      if (!m || !name || hasDigit(name)) continue;
+      const last = String((this.byCode.get(key) || [])[0]?.name || '').split(/\s+/).pop();
+      for (const num of new Set([m[1], key.match(/\d+[A-Z]?$/)[0]])) {
+        for (const a of [name + num, norm(last) + num]) if (a.length >= 4 && !this.byCode.has(a) && !this.aliases.has(a)) this.aliases.set(a, key);
+      }
+    }
     for (const [key, votes] of codeVotes) {
       const best = [...votes.entries()].sort((a, b) => a[0].length - b[0].length || b[1] - a[1])[0][0];
       this.display.set(key, codeKey(best) === key && /^\d/.test(key) ? best.replace(/[A-Z]+$/i, '') || best : best);
@@ -113,9 +183,11 @@ export class StockIndex {
       .filter((t) => norm(t));
     const hint = rawTokens.some((t) => QUERY_HINTS.has(norm(t)));
     const aliasWord = rawTokens.some((t) => ALL_ALIAS_FORMS.has(norm(t)));
+    const qty = quantityTokens(rawTokens);
+    const quantities = rawTokens.filter((_, i) => qty.has(i));
     // "1005GVT" typed without a space -> "1005" + "GVT" (but keep real designs like "1055P", "213SF")
     const tokens = rawTokens
-      .filter((t) => !FILLER.has(norm(t)))
+      .filter((t, i) => !FILLER.has(norm(t)) && !qty.has(i))
       .flatMap((t) => {
         const n = norm(t);
         const m = n.match(/^(\d+)([A-Z]{2,})$/);
@@ -126,22 +198,26 @@ export class StockIndex {
     // 1. Design codes first ("1055", "1055P", "0708", also "PL WHITE" written with a space).
     const exact = [];
     const rest = [];
+    const spans = []; // each code as written, in order ("7139", "LUD01"), to split "7139 pgvt 8844 gvt"
     for (let i = 0; i < tokens.length; ) {
       let hit = 0;
       for (let len = Math.min(3, tokens.length - i); len >= 1 && !hit; len--) {
         const joined = tokens.slice(i, i + len).map(norm).join('');
         let key = null;
         let design = null;
-        if (len === 1) {
+        if (this.aliases.has(joined)) key = this.aliases.get(joined); // "asian lud 01"
+        else if (len === 1) {
+          if (isTinyNumber(joined)) break; // "4", "02", "11": a quantity or batch, not a design
           key = codeKey(joined);
           if (this.designs.has(joined)) design = joined;
-        } else if (this.byCode.has(joined)) key = joined; // "PL WHITE"
+        } else if (this.byCode.has(joined)) key = joined; // "PL WHITE", "OT 96"
         else if (this.designs.has(joined)) {
           key = this.designs.get(joined);
           design = joined;
         }
         if (key && this.byCode.has(key)) {
           if (!exact.some((x) => x.code === key && x.design === design)) exact.push({ code: key, design });
+          spans.push(joined);
           hit = len;
         }
       }
@@ -177,7 +253,7 @@ export class StockIndex {
 
     // 3. Leftovers: typos, partial codes, design names.
     const items = exact.map((x) => ({ type: 'found', code: x.code, design: x.design, by: 'exact' }));
-    const codeLike = leftovers.map(norm).filter((n) => hasDigit(n) && !isPhoneLike(n) && n.length >= (exact.length ? 4 : 3));
+    const codeLike = leftovers.map(norm).filter((n) => hasDigit(n) && !isPhoneLike(n) && !isTinyNumber(n) && n.length >= (exact.length ? 4 : 3));
     for (const t of codeLike) {
       const item = this.resolveLoose(t);
       if (item.type === 'found' && items.some((x) => x.code === item.code)) continue;
@@ -191,7 +267,40 @@ export class StockIndex {
       }
     }
 
-    return { items, filters, filterWords, sizes, godowns, hint, aliasWord, tokenCount: tokens.length, leftovers };
+    return { items, filters, filterWords, sizes, godowns, hint, aliasWord, tokenCount: tokens.length, leftovers, quantities, spans };
+  }
+
+  /**
+   * "7139 pgvt 8844 gvt 800x1600" -> ["7139 pgvt", "8844 gvt 800x1600"]: when words sit between codes,
+   * each code gets the words written after it. "7139 8844 pgvt" stays one line (pgvt is for both).
+   * Words before the first code ("pls check") go with every part.
+   */
+  splitByCode(line) {
+    const p = this.parse(line);
+    if (p.spans.length < 2) return [line];
+    const up = String(line).toUpperCase();
+    const cuts = [];
+    let from = 0;
+    for (const span of p.spans) {
+      const re = new RegExp(`(?<![A-Z0-9])${span.split('').join('[^A-Z0-9]*')}(?!\\d)`, 'g');
+      re.lastIndex = from;
+      const m = re.exec(up);
+      if (!m) return [line];
+      cuts.push(m.index);
+      from = m.index + m[0].length;
+    }
+    const head = line.slice(0, cuts[0]).trim();
+    const parts = cuts.map((c, i) => line.slice(c, cuts[i + 1] ?? line.length).trim());
+    const own = parts.slice(0, -1).some((part) => {
+      const q = this.parse(part);
+      return q.filters.length || q.sizes.length || q.godowns.length;
+    });
+    if (!own) return [line];
+    // a godown named once ("... hubli") is for every code
+    return parts.map((part) => {
+      const text = head ? `${head} ${part}` : part;
+      return p.godowns.length && !this.parse(text).godowns.length ? `${text} ${p.godowns.join(' ')}` : text;
+    });
   }
 
   /** A token that is not an exact code: unique partial match, list of options, or not found. */
@@ -224,16 +333,28 @@ export class StockIndex {
     return null;
   }
 
-  /** Rows of a code that match the requested design, type/finish/grade, size and godown. */
+  /**
+   * Rows of a code that match the requested design, type/finish/grade, size and godown.
+   * A godown whose list does not say the grade (or type, finish) is not left out for it:
+   * "7139 premium" still shows Sira's 7139 when Sira's sheet has no grade at all.
+   */
   filterRows(item, parsed) {
     const rows = this.byCode.get(item.code) || [];
     const gset = new Set(parsed.godowns.map(norm));
-    return rows.filter(
+    const base = rows.filter(
       (r) =>
         (!item.design || r._design === item.design) &&
-        (r._keys.size === 0 || parsed.filters.every((k) => r._keys.has(k))) &&
         (!parsed.sizes.length || !r._size || parsed.sizes.includes(r._size)) &&
         (!gset.size || gset.has(r._godown)),
     );
+    if (!parsed.filters.length) return base;
+    const unknown = (r, k) => ![...(this.fieldOf.get(k) || [])].some((f) => r._fields.has(f));
+    const out = [];
+    for (const g of new Set(base.map((r) => r._godown))) {
+      const inGodown = base.filter((r) => r._godown === g);
+      const sure = inGodown.filter((r) => parsed.filters.every((k) => r._keys.has(k)));
+      out.push(...(sure.length ? sure : inGodown.filter((r) => parsed.filters.every((k) => r._keys.has(k) || unknown(r, k)))));
+    }
+    return out;
   }
 }

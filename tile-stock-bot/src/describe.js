@@ -71,6 +71,27 @@ export function parseDescription(value) {
       break;
     }
   }
+  // A 1-2 digit number is never a design by itself: "[ASNLUD01-EGS] PREM-ASIAN LUD-01" is ASNLUD01,
+  // "OT 96" is OT96. Otherwise a question like "7139 - 4 boxes" would also answer design "04".
+  const prefixUsed = new Set();
+  if (design && codeKey(design).length <= 2) {
+    const short = codeKey(design);
+    const lettered = tokens.find((t) => /^[A-Z]{2,}\d{1,3}[A-Z]?$/.test(t) && codeKey(t.match(/\d.*$/)[0]) === short);
+    if (lettered) design = lettered;
+    else {
+      const at = tokens.indexOf(design);
+      const before = [];
+      for (let i = at - 1; i >= 0 && before.length < 2; i--) {
+        const t = tokens[i];
+        if (!/^[A-Z]{1,4}$/.test(t) || PLANT_RE.test(t) || GRADE_WORDS[t] || typeOf(t) || FINISH_WORDS[t]) break;
+        before.unshift(t);
+      }
+      if (before.length) {
+        before.forEach((t) => prefixUsed.add(t));
+        design = before.join('') + design;
+      }
+    }
+  }
   const base = design ? codeKey(design) : '';
   const name = [];
   const finishes = [];
@@ -83,7 +104,8 @@ export function parseDescription(value) {
       continue;
     }
     if (design && codeKey(t) === base && /\d/.test(t)) continue; // number repeated at the end ("... 4029", "888K")
-    if (PLANT_RE.test(t)) continue;
+    if (PLANT_RE.test(t) || prefixUsed.has(t)) continue;
+    if (design && /^[A-Z]/.test(design) && design.endsWith(t) && /^\d+[A-Z]?$/.test(t)) continue; // "LUD-02C" in ASNLUD02C
     if (GRADE_WORDS[t]) {
       grade ||= GRADE_WORDS[t];
       continue;

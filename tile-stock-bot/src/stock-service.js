@@ -2,7 +2,8 @@
 // Every godown has its own Excel: uploading Hubli's file replaces ONLY Hubli's stock.
 
 import { StockFileError, importStock } from './importer.js';
-import { StockIndex } from './search.js';
+import { StockIndex, nonCodeNumbers } from './search.js';
+import { codeKey, parseDescription } from './describe.js';
 import { fmtDateTime, fmtNum, norm, zonedParts } from './util.js';
 
 const titleCase = (s) => s.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase());
@@ -14,7 +15,35 @@ export class StockService {
     this.store = store;
     this.config = config;
     this.listeners = new Set();
+    this.fixTinyCodes();
     this.reload();
+  }
+
+  /** Re-read design codes saved as 1-2 digit numbers ("[ASNLUD01-EGS] ASIAN LUD-01" -> ASNLUD01) without a new upload. */
+  fixTinyCodes() {
+    const changed = [];
+    for (const r of this.store.tinyCodeRows()) {
+      const d = parseDescription(r.raw || r.code);
+      if (!d.design || !d.base || d.base === r.key) continue;
+      changed.push({ id: r.id, key: d.base, code: d.design, name: d.name || r.name });
+    }
+    if (changed.length) this.store.updateStockCodes(changed);
+    return changed.length;
+  }
+
+  /**
+   * Once: drop old report entries where a quantity, date or 1-2 digit number was taken as a design
+   * ("7139 100 boxes" logged 100, "4" logged design 04). Real codes in those messages stay.
+   */
+  cleanQueryLog() {
+    if ((this.store.getSettings().queryLogVersion || 0) >= 1) return 0;
+    const junk = this.store.loggedCodes().filter((r) => {
+      const key = codeKey(r.code);
+      return /^\d+$/.test(key) && nonCodeNumbers(r.text).has(key);
+    });
+    const n = this.store.dropLoggedItems(junk);
+    this.store.updateSettings({ queryLogVersion: 1 });
+    return n;
   }
 
   reload() {

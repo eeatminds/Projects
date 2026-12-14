@@ -20,6 +20,7 @@ export const DEFAULT_SETTINGS = {
   photosEnabled: true, // send the product photo with a stock reply when one exists
   photoFolder: '', // public Google Drive folder link with the product photos
   photosSync: null, // result of the last photo sync
+  queryLogVersion: 0, // old query-log entries re-checked with the current rules (see StockService.cleanQueryLog)
 };
 
 const SCHEMA = `
@@ -215,6 +216,18 @@ export class Store {
       .all();
   }
 
+  /** Stock rows saved with a 1-2 digit design code (read by an older version, e.g. "ASIAN LUD-01" as 01). */
+  tinyCodeRows() {
+    return this.db.prepare("SELECT id, key, code, raw, name FROM stock WHERE length(key) <= 2 AND key NOT GLOB '*[^0-9]*'").all();
+  }
+
+  updateStockCodes(rows) {
+    this.tx(() => {
+      const upd = this.db.prepare('UPDATE stock SET key = ?, code = ?, name = ? WHERE id = ?');
+      for (const r of rows) upd.run(r.key, r.code, r.name, r.id);
+    });
+  }
+
   // --- contacts ---------------------------------------------------------
   listContacts() {
     return this.db.prepare('SELECT * FROM contacts ORDER BY role = \'admin\' DESC, name COLLATE NOCASE').all().map(mapContact);
@@ -318,6 +331,33 @@ export class Store {
         .prepare("SELECT date(at, ? || ' minutes') AS day, COUNT(*) AS count FROM queries WHERE at >= ? GROUP BY day ORDER BY day")
         .all(String(offsetMinutes >= 0 ? `+${offsetMinutes}` : offsetMinutes), sinceIso),
     };
+  }
+
+  /** Logged design codes with the message they came from, to re-check old log entries. */
+  loggedCodes() {
+    return this.db
+      .prepare('SELECT i.rowid AS item, i.query_id AS queryId, i.code, q.text FROM query_items i JOIN queries q ON q.id = i.query_id WHERE i.code IS NOT NULL')
+      .all();
+  }
+
+  /** Remove logged items (by rowid) and work out each touched question's overall outcome again. */
+  dropLoggedItems(items) {
+    if (!items.length) return 0;
+    return this.tx(() => {
+      const del = this.db.prepare('DELETE FROM query_items WHERE rowid = ?');
+      const queryIds = new Set();
+      for (const it of items) {
+        del.run(it.item);
+        queryIds.add(it.queryId);
+      }
+      const left = this.db.prepare('SELECT outcome FROM query_items WHERE query_id = ?');
+      const set = this.db.prepare('UPDATE queries SET outcome = ? WHERE id = ?');
+      for (const id of queryIds) {
+        const outcomes = left.all(id).map((r) => r.outcome);
+        set.run(outcomes.sort((a, b) => OUTCOME_RANK.indexOf(a) - OUTCOME_RANK.indexOf(b))[0] || 'none', id);
+      }
+      return items.length;
+    });
   }
 
   recentQueries({ limit = 50, offset = 0, sinceIso = '' } = {}) {

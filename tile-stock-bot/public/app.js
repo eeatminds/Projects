@@ -181,7 +181,7 @@ function renderHome() {
     stat('Godowns updated today', s.godowns.length ? `${done} / ${s.godowns.length}` : '—',
       !s.godowns.length ? '' : done === s.godowns.length ? '<span class="pill good"><span class="dot"></span>All done</span>' : `<span class="pill warn"><span class="dot"></span>${s.godowns.length - done} pending</span>`),
     stat('Designs in stock lists', num(s.designs), `across ${s.godowns.length} godown${s.godowns.length === 1 ? '' : 's'}`),
-    stat('Questions today', num(s.today?.total), `from ${num(s.today?.people)} people`),
+    stat('Questions today', num(s.today?.total), `from ${peopleText(s.today?.people)}`),
     stat('Not found today', num(s.today?.notFound), 'codes not in any list'),
   ].join('');
 
@@ -494,11 +494,15 @@ $('#groups-refresh').addEventListener('click', async () => {
 });
 
 // ---------- people ----------
+function peopleText(n) {
+  return `${num(n)} ${Number(n) === 1 ? 'person' : 'people'}`;
+}
+
 async function loadPeople() {
   const [settings, contacts] = await Promise.all([api('api/settings'), api('api/contacts')]);
   state.settings = settings;
   renderAccess();
-  $('#contacts-count').textContent = `${contacts.length} people`;
+  $('#contacts-count').textContent = peopleText(contacts.length);
   $('#contacts-body').innerHTML = contacts.length
     ? contacts.map((c) => `
       <tr data-phone="${esc(c.phone)}">
@@ -603,9 +607,9 @@ async function loadReports() {
     stat('Not found', num(s.notFound), `${num(s.outOfStock)} had no stock`),
   ].join('');
   drawDaily(r.daily, days);
-  $('#top-codes').innerHTML = rankList(r.topCodes, (i) => `<span class="code">${esc(i.code)}</span> <span class="muted small">· ${i.people} people</span>`);
+  $('#top-codes').innerHTML = rankList(r.topCodes, (i) => `<span class="code">${esc(i.code)}</span> <span class="muted small">· ${peopleText(i.people)}</span>`);
   $('#oos-codes').innerHTML = rankList(r.outOfStock, (i) => `<span class="code">${esc(i.code)}</span> <span class="muted small">· last ${esc(fmt.dateTime(i.last))}</span>`);
-  $('#nf-codes').innerHTML = rankList(r.notFound, (i) => `<span class="code">${esc(i.code)}</span> <span class="muted small">· ${i.people} people</span>`);
+  $('#nf-codes').innerHTML = rankList(r.notFound, (i) => `<span class="code">${esc(i.code)}</span> <span class="muted small">· ${peopleText(i.people)}</span>`);
   $('#top-people').innerHTML = rankList(r.topPeople, (i) => `${esc(i.name || fmt.phone(i.phone))} <span class="muted small">· ${esc(fmt.phone(i.phone))}</span>`);
   $('#queries-body').innerHTML = queries.length
     ? queries.map((q) => {
