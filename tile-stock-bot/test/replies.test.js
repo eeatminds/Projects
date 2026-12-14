@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { answerMessage } from '../src/replies.js';
+import { StockIndex } from '../src/search.js';
 import { HUBLI, MANGALORE, makeEnv, xlsx } from './helpers.js';
 
 function env() {
@@ -121,4 +122,20 @@ test('godowns without the design are shown as "No stock"', () => {
   assert.match(ask(e, '1055 pgvt std').reply, /🏬 \*No stock:\* Bhatkal, Mangalore, Udupi/);
   // a godown named in the question limits the reply to it
   assert.match(ask(e, '3003 mangalore').reply, /\*No stock\* in mangalore|No stock in Mangalore/i);
+});
+
+test('wall-tile pieces (LT / HL / DK / FL) of one design are shown apart', () => {
+  const now = new Date().toISOString();
+  const r = (code, size, qty) => ({ key: '1043', code, raw: `${code}-EGS`, name: '', category: '', polish: '', grade: 'Premium', size, shade: '', location: '', qty, godown: 'Jigani' });
+  const idx = new StockIndex(
+    [r('1043HL', '300x600', 23), r('1043DK', '300x600', 83), r('1043LT', '300x450', 5), r('1043FL', '300x300', 233),
+      { ...r('M603002LT', '300x600', 4), key: '603002' }, { ...r('603002FL', '300x300', 25), key: '603002' }],
+    { godowns: [{ name: 'Jigani', uploadedAt: now }] },
+  );
+  const text = answerMessage(idx, '1043').reply;
+  assert.match(text, /\*1043DK · Premium · 300x600\*\n🏬 Jigani: \*83 boxes\*/);
+  assert.match(text, /\*1043HL · Premium · 300x600\*\n🏬 Jigani: \*23 boxes\*/, 'not added to the DK boxes of the same size');
+  assert.match(answerMessage(idx, '1043 hl').reply, /1043HL/);
+  assert.doesNotMatch(answerMessage(idx, '1043 hl').reply, /1043DK/);
+  assert.match(answerMessage(idx, '603002').reply, /M603002LT · Premium · 300x600\*\n🏬 Jigani: \*4 boxes/, 'M603002LT is found by its number');
 });

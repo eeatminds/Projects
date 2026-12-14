@@ -168,6 +168,8 @@ No fixed template is needed. The bot looks for a header row and recognises commo
 - **Type** (GVT / PGVT / DC) and **finish** (Shine / Matt / Nano) come from the code (`1055P-ESS-PGVT`) or the sheet name (`PREM DC 60X60`).
 - The **stock date** comes from the title row (`… AS ON 25.11.2026`).
 - Sheets made of many small tables (Jigani style: a title such as `PVT-4T` or `G-NANO 600*600`, then `L No | Mat_Cod | Mat_Batno | Stk_Box`) are read table by table. Sizes are found by their shape (`596*596`), and the grade comes from the table title, the sheet name, or the factory code (`ESS`/`EGS` = Premium, `HSS`/`HKS` = Standard, `XKS` = Economy).
+- In those tables `L No` is not used; `Mat_Batno` is the batch and the grade written over the boxes column (`PRM`, `PREM`, `STD`) wins over the factory code.
+- Wall-tile pieces of one design (`1043LT`, `1043HL`, `1043DK`, `1043FL`, also `M603002LT`) are answered under the design number, each piece on its own line. Titles written in the code column (`ELEVATION (5 T)`, `300*450 SIZE`, `STD-KKL`) are not designs.
 - TOTAL / TTL rows and sub-total lines are skipped.
 - Sheets without a design-code column (like `UITILITY`) are skipped and listed in the upload summary.
 
@@ -209,7 +211,7 @@ If you ever want the official route, Meta's "Coexistence" lets the same number u
 ## For developers
 
 ```bash
-npm test            # 46 tests: Excel reading, replies, bot rules, reminder, photos, web API
+npm test            # 47 tests: Excel reading, replies, bot rules, reminder, photos, web API
 npm run sample      # make example godown files in sample_data/
 ```
 

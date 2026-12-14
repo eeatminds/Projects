@@ -17,7 +17,7 @@ export const GRADE_WORDS = {
 };
 
 export const TYPE_WORDS = {
-  GVT: 'GVT', PGVT: 'PGVT', RGVT: 'RGVT', DC: 'DC', DCVT: 'DC', FB: 'FB', FULLBODY: 'FB',
+  GVT: 'GVT', PGVT: 'PGVT', RGVT: 'RGVT', DC: 'DC', DCVT: 'DC', DBL: 'DC', FB: 'FB', FULLBODY: 'FB', FULLBDY: 'FB', BDY: 'FB',
   SSW: 'SSW', CERAMIC: 'Ceramic', CERAMICS: 'Ceramic', PORCELAIN: 'Porcelain', CEGRES: 'Cegres',
 };
 
@@ -29,6 +29,14 @@ export const FINISH_WORDS = {
 
 const PLANT_RE = /^[EHX]?(SS|KS|GS|HO|KM|SF)$/; // factory/plant codes like ESS, HSS, XKS, EGS
 const DESIGN_RE = /^O?\d{2,6}[A-Z]{0,3}$/;
+// Wall-tile pieces of one design: 1043LT / 1043HL / 1043DK / 1043FL, also "M603002LT", "5073HL1".
+const WALL_PART_RE = /^M?0*(\d{3,6})(LT|HL|DK|FL|MLT)(\d|SFP?)?$/;
+
+/** "1043HL" -> "1043HL", "M603002LT" -> "M603002LT"; '' for a code that is not a wall-tile piece. */
+export function wallPart(code) {
+  const c = String(code ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  return WALL_PART_RE.test(c) ? c : '';
+}
 const NOISE = new Set(['AS', 'ON', 'GRADE', 'AND', 'OLD', 'STOCK', 'BOX', 'MM', 'TILE', 'TILES', 'NEW', 'THE', 'MIX',
   'FINISH', 'UTILITY', 'COLOUR', 'COLOR', 'SIZE']);
 
@@ -66,7 +74,7 @@ export function parseDescription(value) {
   const tokens = tokensOf(text).map((t) => t.replace(/[^A-Z0-9]/g, '')).filter(Boolean);
   let design = null;
   for (const t of tokens) {
-    if (DESIGN_RE.test(t) && /\d/.test(t)) {
+    if ((DESIGN_RE.test(t) && /\d/.test(t)) || WALL_PART_RE.test(t)) {
       design = t.replace(/^O(?=\d)/, '0');
       break;
     }
@@ -96,7 +104,7 @@ export function parseDescription(value) {
       }
     }
   }
-  const base = design ? codeKey(design) : '';
+  const base = design ? design.match(WALL_PART_RE)?.[1] || codeKey(design) : '';
   const name = [];
   const finishes = [];
   let type = '';

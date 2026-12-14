@@ -267,6 +267,8 @@ const BLOCK_LOOKUP = new Map();
 for (const [field, names] of Object.entries(BLOCK_FIELDS)) for (const n of names) BLOCK_LOOKUP.set(n, field);
 const GRADE_LABELS = new Set(['PRM', 'PREM', 'PREMIUM', 'STD', 'STANDARD', 'ECO', 'ECONOMY']);
 const SIZE_CELL = /^\d{2,4}(?:\.\d+)?\s*[*xX×]\s*\d{2,4}(?:\.\d+)?(?:\s*MM)?$/i;
+// A title written in the code column: "300*450 SIZE", "600*300MM -8T", "ELEVATION (5 T) -(0.68)".
+const TITLE_CODE = /^\d{2,4}\s*[*xX×]\s*\d{2,4}\s*(?:MM|SIZE)\b|\(\s*\d+(?:\.\d+)?\s*T?\s*\)/i;
 const DATE_CELL = /^\d{1,2}[./-]\d{1,2}[./-]\d{2,4}$/;
 
 /** A cell that can be a design code: "1055P-ESS", 12000, "MAGIC POLO-EGS", "SMPL" (not a size, date or batch-like "N-17"). */
@@ -390,18 +392,17 @@ export function parseBlocks(name, rows, defaultUnit = 'boxes') {
     });
     const gradeCell = cols.grade !== undefined ? cells[cols.grade] : '';
     const shade = cols.shade !== undefined && cols.shade !== cols.qty ? cells[cols.shade] : '';
-    const rack = cols.location !== undefined && cols.location !== cols.code ? cells[cols.location] : '';
     const item = {
       code: desc.design || desc.label,
       key: desc.base || codeKey(codeText),
       raw: codeText,
       name: desc.name || (extraName ? extraName.toLowerCase().replace(/\b[a-z]/g, (x) => x.toUpperCase()) : ''),
-      category: rowType || desc.type || section.type || sheetCtx.type || '',
+      category: rowType || desc.type || (extraName ? '' : section.type || sheetCtx.type) || '',
       polish: desc.finish || rowFinish || section.finish || sheetCtx.finish || '',
       grade: desc.grade || GRADE_WORDS[norm(gradeCell)] || section.grade || sheetCtx.grade || plantGrade(`${codeText} ${gradeCell}`) || '',
       size: size || section.size || sheetCtx.size || '',
       shade: SIZE_CELL.test(shade) || DATE_CELL.test(shade) ? '' : shade,
-      location: rack === '0' ? '' : rack,
+      location: '', // "L No" is not needed in replies
       qty: qty ?? 0,
       sqft: null,
     };
@@ -409,7 +410,7 @@ export function parseBlocks(name, rows, defaultUnit = 'boxes') {
   }
 
   const columns = { code: [...names.code].slice(0, 2).join(' / ') || 'found by content' };
-  for (const f of ['qty', 'shade', 'location']) if (names[f].size) columns[f] = [...names[f]].slice(0, 3).join(' / ');
+  for (const f of ['qty', 'shade']) if (names[f].size) columns[f] = [...names[f]].slice(0, 3).join(' / ');
   columns.size = 'found by content (596*596)';
   return { rows: out, columns, locationColumns: [], unit: defaultUnit, warnings, layout: 'tables', stockDate };
 }
@@ -494,7 +495,15 @@ function parseTable(name, rows, defaultUnit = 'boxes') {
       } else continue;
     }
 
+    // A table header or title inside the list: "L No | 300*450 SIZE | | BXS", "ELEVATION (5 T) -(0.68)".
+    if (layout === 'long' && (blockField(cellStr(qtyRaw)) === 'qty' || (cellStr(qtyRaw) === '' && TITLE_CODE.test(codeText)))) continue;
+
     const desc = parseDescription(codeCell ?? codeText);
+    // A lone grade / type title in the code column: "STD-KKL".
+    if (layout === 'long' && cellStr(qtyRaw) === '' && filled.length === 1 && !desc.design && (desc.grade || desc.type)) {
+      section = contextFrom(codeText);
+      continue;
+    }
     const sizeText = get(row, 'size');
     const item = {
       code: desc.design || desc.label,
@@ -503,7 +512,7 @@ function parseTable(name, rows, defaultUnit = 'boxes') {
       name: get(row, 'name') || desc.name,
       category: get(row, 'category') || desc.type || section.type || sheetCtx.type || '',
       polish: get(row, 'polish') || desc.finish || section.finish || sheetCtx.finish || '',
-      grade: get(row, 'grade') || desc.grade || section.grade || sheetCtx.grade || '',
+      grade: get(row, 'grade') || desc.grade || section.grade || sheetCtx.grade || plantGrade(codeText) || '',
       size: sizeLabel(sizeText) || section.size || sheetCtx.size || sizeText,
       shade: get(row, 'shade'),
       location: '',

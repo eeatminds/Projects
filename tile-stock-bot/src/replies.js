@@ -1,6 +1,7 @@
 // Turn a parsed stock question into the WhatsApp reply text.
 // WhatsApp formatting: *bold*, _italic_.
 
+import { wallPart } from './describe.js';
 import { HELP_WORDS } from './vocab.js';
 import { fmtNum, norm, zonedParts } from './util.js';
 
@@ -34,10 +35,13 @@ function uniqueLabels(values) {
 export function groupVariants(rows) {
   const variants = new Map();
   for (const r of rows) {
-    const key = [r.category, r.polish, r.grade, r._size || r.size].map(norm).join('|');
+    const part = wallPart(r.code); // 1043LT, 1043HL, 1043DK, 1043FL are different tiles
+    const key = [part, r.category, r.polish, r.grade, r._size || r.size].map(norm).join('|');
     if (!variants.has(key)) {
       variants.set(key, {
-        label: uniqueLabels([r.category, r.polish, r.grade, r.size]).join(' · '),
+        label: uniqueLabels([part, r.category, r.polish, r.grade, r.size]).join(' · '),
+        part,
+        ask: [part ? '' : r.category, r.size].filter(Boolean).join(' '), // type/size to ask for just this one
         size: r._size || null,
         total: 0,
         godowns: new Map(),
@@ -139,7 +143,9 @@ function foundBlock(index, item, parsed, opts) {
     lines.push(...variantLines(v, unit, opts, allGodowns));
   });
   if (inStock.length > MAX_VARIANTS) {
-    lines.push('', `…${inStock.length - MAX_VARIANTS} more types in stock. Send type/size too, e.g. *${index.display.get(item.code)} PGVT 600x1200*`);
+    const next = inStock[MAX_VARIANTS];
+    const example = `${next.part || index.display.get(item.code)} ${next.ask || 'PGVT 600x1200'}`;
+    lines.push('', `…${inStock.length - MAX_VARIANTS} more types in stock. Send type/size too, e.g. *${example}*`);
   }
   // Godowns with none of this design: one line for the design, not one under every type.
   if (inStock.length) {

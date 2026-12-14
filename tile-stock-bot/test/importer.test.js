@@ -188,6 +188,31 @@ test('Jigani layout: many small tables per sheet, each with its own title and he
       ['N-5', '3300-EGS', '600*600', 'GS02/S1', 1, E, 'SMP'],
       ['N-3', '3311-EGS Matt', '600*600', 'GS03/S1', 7, 'NO.DATE'],
       [26, 'ROCK MAGIC PEACH-01', '600*600', 'GS/14', 9],
+      ['G-DBL CHRG 600*600 SIZE-4T (1.44)', E, 'Size', 'Batches', 'Boxes', 'mf date'],
+      ['N-1', '5082-EGS', '600*600', 'GS/01', 5],
+    ],
+    GVT: [
+      [E, E, E, E, E, '07.12.2026'],
+      ['PARKING TILE -5T (0.80)', E, E, 'Size', 'batch', 'PREM', 'Mf date'],
+      ['L No', 'Mat_Cod', E, E, 'Mat_Batno', 'Stk_Box', 'Mf date'],
+      [24, 12000, 'PARKING TL', '400*400', 'KS05', 199, '07.10.26'],
+      ['GVT-4T', E, E, E, E, 'PRM', 'Mf date'],
+      [8, 'GSMP-ESS', 'GVT', '600*600', 'SSNB/21', 10],
+    ],
+    'WALL TILE': [
+      [E, E, E, E, '07.12.2026'],
+      ['EGS-WALL TILES', E, E, E, E, E, '300*600', '5 T', 0.9],
+      ['COLM#', 'CODE', 'SIZE', 'BOX', 'MF.DATE'],
+      [21, '1043HL-EGS', '300*600', 23, '4.10.19'],
+      [15, '1043DK-EGS', '300*600', 83, '18.05.23'],
+      [E, 'TOTAL', E, 106],
+      [E, 'ELEVATION (5 T) -(0.68)'],
+      ['L No', '300*450 SIZE', E, 'BXS', 'Mf date'],
+      [23, '177HDEV-EGS', '300*450', 6, 'no date'],
+      ['L No', '600*300MM -8T', E, 'BXS'],
+      [27, 'M603002LT-EKS', '600*300', 4],
+      [E, 'STD-KKL'],
+      [4, '1035FL-HKS', '300*300', 14, 'KS31/27.03.24'],
     ],
     ECO: [
       ['ECONOMY-4T', E, E, ' ', E, E, '07.12.2026'],
@@ -208,6 +233,11 @@ test('Jigani layout: many small tables per sheet, each with its own title and he
   ]);
   assert.deepEqual(pick('501'), [['', '', 'Standard', '400x400', 'KS61/9T', 18]]);
   assert.equal(r.rows.find((x) => x.key === '12000').name, 'Parking Tile');
+  assert.deepEqual(pick('12000'), [['', '', 'Premium', '400x400', 'KS01', 1], ['', '', 'Premium', '400x400', 'KS05', 199]],
+    '"PREM" over the boxes; a parking tile in the GVT sheet is not GVT');
+  assert.deepEqual(pick('GSMP'), [['GVT', '', 'Premium', '600x600', 'SSNB/21', 10]]);
+  assert.deepEqual(pick('5082'), [['DC', 'Shine', 'Premium', '600x600', 'GS/01', 5]], 'G-DBL CHRG = double charge');
+  assert.ok(r.rows.every((x) => x.location === ''), 'L No is not kept');
   assert.deepEqual(pick('4404'), [['GVT', '', 'Standard', '600x600', 'SN25/25', 9]], '"STD" over the boxes column');
   assert.deepEqual(pick('3200'), [['', 'Shine', 'Premium', '300x300', 'GS1/10T', 23]], 'no code header: code column found by content');
   assert.deepEqual(pick('3311'), [['', 'Matt', 'Premium', '600x600', 'GS03/S1', 7]]);
@@ -215,5 +245,13 @@ test('Jigani layout: many small tables per sheet, each with its own title and he
   assert.deepEqual(pick('ROCKMAGICPEACH01').length, 1, 'a named design keeps its number');
   assert.deepEqual(pick('4056'), [['', '', 'Economy', '600x600', 'ECO/NB/00', 1]], 'factory code XKS in the Grade column = Economy');
   assert.ok(!r.rows.some((x) => /^(TTL|TOTAL)$/.test(x.key)));
-  assert.equal(r.totalQty, 1 + 26 + 20 + 3 + 13 + 18 + 1 + 9 + 23 + 49 + 1 + 7 + 9 + 1);
+  // WALL TILE: titles and headers in the code column are not designs; grade from the factory code (EGS / HKS)
+  assert.deepEqual(r.rows.filter((x) => x.key === '1043').map((x) => [x.code, x.grade, x.size, x.qty]), [
+    ['1043HL', 'Premium', '300x600', 23],
+    ['1043DK', 'Premium', '300x600', 83],
+  ]);
+  assert.deepEqual(r.rows.filter((x) => x.key === '603002').map((x) => [x.code, x.grade, x.qty]), [['M603002LT', 'Premium', 4]]);
+  assert.deepEqual(r.rows.filter((x) => x.key === '1035').map((x) => [x.code, x.grade, x.qty]), [['1035FL', 'Standard', 14]]);
+  assert.deepEqual(r.rows.filter((x) => /ELEVATION|^300450|^600300|KKL/.test(x.key)).map((x) => [x.key, x.raw, x.qty]), [], 'no designs made from titles');
+  assert.equal(r.totalQty, 1 + 26 + 20 + 3 + 13 + 18 + 1 + 9 + 23 + 49 + 1 + 7 + 9 + 5 + 199 + 10 + 1 + 23 + 83 + 6 + 4 + 14);
 });
