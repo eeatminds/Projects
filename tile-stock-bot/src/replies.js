@@ -207,10 +207,16 @@ export function helpText(businessName, { isAdmin = false } = {}) {
 const shortDate = (iso, timeZone) =>
   new Intl.DateTimeFormat('en-IN', { timeZone, day: 'numeric', month: 'short' }).format(new Date(iso));
 
-/** "Stock as on 25 Nov: Hubli, Bhatkal" + warning for godowns not updated today. */
+export const OLD_LIST_DAYS = 3; // a list dated more than this many days ago is called out in replies
+
+/**
+ * "Stock as on 25 Nov: Hubli, Bhatkal" + a warning for lists more than 3 days old (by the date in the file,
+ * else the upload day) and for godowns not updated today.
+ */
 export function stockFooter(index, godownNames, { timeZone, now = new Date() }) {
   const today = zonedParts(now, timeZone).date;
   const byDate = new Map();
+  const old = [];
   const stale = [];
   for (const name of godownNames) {
     const g = index.godownMeta(name);
@@ -218,11 +224,15 @@ export function stockFooter(index, godownNames, { timeZone, now = new Date() }) 
     const label = g.stockDate ? shortDate(`${g.stockDate}T12:00:00Z`, 'UTC') : shortDate(g.uploadedAt, timeZone);
     if (!byDate.has(label)) byDate.set(label, []);
     byDate.get(label).push(name);
-    if (zonedParts(new Date(g.uploadedAt), timeZone).date !== today) stale.push(name);
+    const uploadDay = zonedParts(new Date(g.uploadedAt), timeZone).date;
+    const days = Math.round((Date.parse(today) - Date.parse(g.stockDate || uploadDay)) / 86400_000);
+    if (days > OLD_LIST_DAYS) old.push(`${name} ${days} days`);
+    else if (uploadDay !== today) stale.push(name);
   }
   if (!byDate.size) return '';
   const parts = [...byDate.entries()].map(([d, names]) => `${names.join(', ')} ${d}`);
   const lines = [`_Stock as on: ${parts.join(' · ')}_`];
+  if (old.length) lines.push(`⚠️ *Old list* (more than ${OLD_LIST_DAYS} days): _${old.join(', ')} old – stock may have changed._`);
   if (stale.length) lines.push(`⚠️ _${stale.join(', ')} not updated today – stock may have changed._`);
   return lines.join('\n');
 }

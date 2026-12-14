@@ -35,7 +35,7 @@ The bot is linked to your **existing WhatsApp Business number** as a "linked dev
 | | |
 |---|---|
 | **Godown-wise stock** | One Excel per godown. Uploading Hubli's file replaces only Hubli's stock. The other godowns are not touched. |
-| **Always the newest data** | Each godown shows when it was last updated. If a godown was not updated today, every reply says so. A file older than the current one, or older than yesterday, gets a warning on upload. |
+| **Always the newest data** | Each godown shows the date written in its list ("Stock as on"). If a list is more than 3 days old, every reply says *Old list* with how many days; if a godown was not updated today, every reply says so. A file older than the current one, or older than yesterday, gets a warning on upload. |
 | **Understands your Excel** | Reads the godown sheets as they are: `COLOUR CODE / BATCH / SIZE / BOX / LOCATION`, one sheet per grade and size (`PRM 60X60 GVT & PGVT`, `STD 60X120`, …), and an "AS ON" date. It also handles TOTAL rows, section rows and extra helper columns. |
 | **Understands questions** | `1055 pgvt`, `1055P`, `1005gvt`, `4029 GVT 60x60`, `5091 dc premium`, `1055 hubli`, `grand crema`, `asian lud 01`. Typos get "Did you mean …". `premium`, `prem`, `prm` and common misspellings all mean Premium (same for Standard / `std` and Economy / `eco`). |
 | **Many codes at once** | One per line, or on one line: `7139 8844 5290`, `7139 pgvt, 8844 gvt` (each code gets its own type). Long lists leave out the batch lines so every code fits in one reply. Up to 20 lines per message. |
@@ -211,7 +211,7 @@ If you ever want the official route, Meta's "Coexistence" lets the same number u
 ## For developers
 
 ```bash
-npm test            # 49 tests: Excel reading, replies, bot rules, reminder, photos, web API
+npm test            # 50 tests: Excel reading, replies, bot rules, reminder, photos, web API
 npm run sample      # make example godown files in sample_data/
 ```
 
