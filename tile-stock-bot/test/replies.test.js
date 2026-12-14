@@ -151,3 +151,15 @@ test('PRE / PREM / Premium from different godowns are one grade', () => {
   assert.doesNotMatch(text, /PRE\b|PREM\b|No stock/);
   assert.match(answerMessage(idx, '1055 prem mysore').reply, /68 boxes/);
 });
+
+test('an empty item that only says less than one in stock is not listed as "No stock"', () => {
+  const now = new Date().toISOString();
+  const r = (godown, category, polish, qty) => ({ key: '366', code: '366', raw: '366', name: '', category, polish, grade: 'Premium', size: '600x600', shade: '', location: '', qty, godown });
+  const idx = new StockIndex([r('Hubli', '', 'Shine', 381), r('Jigani', 'PGVT', '', 1), r('Mysore', '', '', 0), r('Mysore', 'GVT', 'Matt', 0)], {
+    godowns: ['Hubli', 'Jigani', 'Mysore'].map((name) => ({ name, uploadedAt: now })),
+  });
+  const text = answerMessage(idx, '366').reply;
+  assert.match(text, /🏬 Mysore: \*No stock\*/);
+  assert.doesNotMatch(text, /❌ \*No stock:\* Premium · 600x600/);
+  assert.match(text, /❌ \*No stock:\* GVT · Matt · Premium · 600x600/, 'a different item with nothing is still listed');
+});

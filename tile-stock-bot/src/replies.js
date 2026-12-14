@@ -36,9 +36,11 @@ export function groupVariants(rows) {
   const variants = new Map();
   for (const r of rows) {
     const part = wallPart(r.code); // 1043LT, 1043HL, 1043DK, 1043FL are different tiles
-    const key = [part, r.category, r.polish, r.grade, r._size || r.size].map(norm).join('|');
+    const fields = [part, r.category, r.polish, r.grade, r._size || r.size].map(norm);
+    const key = fields.join('|');
     if (!variants.has(key)) {
       variants.set(key, {
+        fields,
         label: uniqueLabels([part, r.category, r.polish, r.grade, r.size]).join(' · '),
         part,
         ask: [part ? '' : r.category, r.size].filter(Boolean).join(' '), // type/size to ask for just this one
@@ -137,7 +139,10 @@ function foundBlock(index, item, parsed, opts) {
   for (const r of rows) godownsUsed.add(r.godown);
   const variants = groupVariants(rows);
   const inStock = variants.filter((v) => v.total > 0);
-  const empty = variants.filter((v) => v.total <= 0);
+  // "Premium · 600x600" with nothing is not news next to "Shine · Premium · 600x600" with stock:
+  // that godown's list just says less. The "No stock: <godowns>" line already names it.
+  const covered = (v) => inStock.some((w) => v.fields.every((f, i) => !f || f === w.fields[i]));
+  const empty = variants.filter((v) => v.total <= 0 && !covered(v));
   inStock.slice(0, MAX_VARIANTS).forEach((v, i) => {
     if (i > 0) lines.push('');
     lines.push(...variantLines(v, unit, opts, allGodowns));
