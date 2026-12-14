@@ -295,9 +295,11 @@ $('#chat-form').addEventListener('submit', async (e) => {
   input.value = '';
   try {
     const r = await api('api/test', { method: 'POST', body: { text, group: $('#test-group').checked } });
-    chat.insertAdjacentHTML('beforeend', r.relevant
-      ? `<div class="bubble out">${waHtml(r.reply)}</div>`
-      : `<div class="bubble silent">Bot stays silent – this does not look like a stock question.</div>`);
+    chat.insertAdjacentHTML('beforeend', !r.relevant
+      ? '<div class="bubble silent">Bot stays silent – this does not look like a stock question.</div>'
+      : r.photo
+        ? `<div class="bubble out photo"><img src="${esc(r.photo.url)}" alt="Photo of ${esc(r.photo.code)}">${waHtml(r.reply)}</div>`
+        : `<div class="bubble out">${waHtml(r.reply)}</div>`);
   } catch (ex) {
     chat.insertAdjacentHTML('beforeend', `<div class="bubble silent">${esc(ex.message)}</div>`);
   }
@@ -691,7 +693,33 @@ async function loadSettings() {
     else input.value = v;
   }
   $('#settings-saved').textContent = '';
+  renderPhotoStatus(await api('api/photos').catch(() => null));
 }
+
+function renderPhotoStatus(p) {
+  const el = $('#photo-status');
+  if (!p) { el.textContent = ''; return; }
+  if (p.syncing) { el.innerHTML = '<span class="spinner"></span> Reading the Drive folder… (about a minute)'; return; }
+  const sync = p.sync;
+  if (!sync) { el.textContent = p.folder ? 'Not synced yet.' : ''; return; }
+  if (!sync.ok) { el.innerHTML = `<span style="color:var(--bad-text)">Last sync failed: ${esc(sync.error)}</span>`; return; }
+  el.textContent = `${num(p.photos)} photos for ${num(p.codes)} design codes · synced ${fmt.dateTime(sync.at)}`;
+}
+
+$('#photo-sync').addEventListener('click', async () => {
+  const f = $('#settings-form');
+  try {
+    await api('api/settings', { method: 'PUT', body: { photoFolder: f.photoFolder.value, photosEnabled: f.photosEnabled.checked } });
+    renderPhotoStatus(await api('api/photos/sync', { method: 'POST' }));
+    const timer = setInterval(async () => {
+      const p = await api('api/photos').catch(() => null);
+      renderPhotoStatus(p);
+      if (!p || !p.syncing) clearInterval(timer);
+    }, 3000);
+  } catch (ex) {
+    toast(ex.message);
+  }
+});
 
 $('#settings-form').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -706,6 +734,8 @@ $('#settings-form').addEventListener('submit', async (e) => {
     selfChatCommands: f.selfChatCommands.checked,
     showBatch: f.showBatch.checked,
     showRack: f.showRack.checked,
+    photosEnabled: f.photosEnabled.checked,
+    photoFolder: f.photoFolder.value,
   };
   try {
     await api('api/settings', { method: 'PUT', body });

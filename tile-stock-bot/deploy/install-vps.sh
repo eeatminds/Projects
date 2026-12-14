@@ -5,7 +5,7 @@
 #   curl -fsSL https://raw.githubusercontent.com/eeatminds/Projects/main/tile-stock-bot/deploy/install-vps.sh | bash
 #
 # Options, written before "bash":
-#   REF=<branch>              code branch to install (default: main)
+#   REF=<branch or version>   code to install: a branch (default: main) or a version code like 335ccce
 #   DOMAIN=stock.example.com  serve the admin page on https://stock.example.com
 #                             (first point the domain's A record to this server's IP)
 #
@@ -42,11 +42,13 @@ fi
 NODE_BIN="$(command -v node)"
 echo "Node.js $(node -v)"
 
-say "Downloading the bot (branch: $REF)"
+say "Downloading the bot (version: $REF)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-curl -fsSL "https://codeload.github.com/$REPO/zip/refs/heads/$REF" -o "$TMP/src.zip" \
-  || die "Could not download branch '$REF' from github.com/$REPO."
+# REF can be a branch name or a version (commit) code such as 335ccce, to go back to an older version.
+curl -fsSL "https://codeload.github.com/$REPO/zip/refs/heads/$REF" -o "$TMP/src.zip" 2>/dev/null \
+  || curl -fsSL "https://codeload.github.com/$REPO/zip/$REF" -o "$TMP/src.zip" \
+  || die "Could not download '$REF' from github.com/$REPO."
 unzip -q "$TMP/src.zip" -d "$TMP"
 SRC="$(find "$TMP" -mindepth 2 -maxdepth 2 -type d -name tile-stock-bot | head -1)"
 [ -n "$SRC" ] || die "The download has no tile-stock-bot folder."

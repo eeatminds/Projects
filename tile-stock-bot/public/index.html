@@ -304,6 +304,21 @@
             </div>
             <div class="setting">
               <div class="setting-text" style="flex:1">
+                <h3>Product photos</h3>
+                <p class="muted small">Send the tile photo together with the stock reply. Photos come from a Google Drive folder shared as “Anyone with the link can view”. The design code must be at the start of each photo’s file or folder name, e.g. <b>1055 AGRIYA WHITE.jpg</b>. Type (PGVT, GVT…) doesn’t matter.</p>
+              </div>
+              <label class="switch"><input type="checkbox" name="photosEnabled"><span class="track"></span></label>
+            </div>
+            <div class="setting" style="display:block">
+              <label class="field">Google Drive folder link<input type="text" name="photoFolder" placeholder="https://drive.google.com/drive/folders/…"></label>
+              <div class="row" style="margin-top:10px">
+                <button class="btn sm" type="button" id="photo-sync">Save link &amp; sync photos now</button>
+                <span class="small muted" id="photo-status"></span>
+              </div>
+              <p class="hint" style="margin-top:6px">The bot also re-reads the folder by itself every night at 3 AM, so new photos you add to Drive appear the next day.</p>
+            </div>
+            <div class="setting">
+              <div class="setting-text" style="flex:1">
                 <h3>Morning reminder</h3>
                 <p class="muted small">If any godown's stock is not uploaded by this time, Admin numbers get a WhatsApp reminder listing those godowns (or the shop phone's “Message yourself” chat if there is no Admin).</p>
               </div>

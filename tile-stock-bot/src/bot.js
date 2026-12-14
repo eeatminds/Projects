@@ -17,6 +17,9 @@ const MAX_AGE_MS = 15 * 60 * 1000; // ignore messages that arrived while the bot
 const RATE_WINDOW_MS = 60 * 1000;
 const RATE_MAX = 12; // replies per chat per minute
 const STATUS_WORDS = new Set(['STATUS', 'STOCKSTATUS', 'LASTUPDATE']);
+const CAPTION_MAX = 1000; // WhatsApp shows about 1024 characters under a photo
+const MAX_PHOTOS = 3; // several codes in one message: at most this many photos
+const PHOTO_OUTCOMES = new Set(['in_stock', 'out_of_stock', 'unavailable']);
 
 export class StockBot {
   /**
@@ -27,11 +30,12 @@ export class StockBot {
    * @param {{sendText(chatId: string, text: string, quote?: object): Promise<void>}} deps.transport
    * @param {object} [deps.logger]
    */
-  constructor({ store, stock, config, transport, logger = console }) {
+  constructor({ store, stock, config, transport, photos = null, logger = console }) {
     this.store = store;
     this.stock = stock;
     this.config = config;
     this.transport = transport;
+    this.photos = photos;
     this.logger = logger;
     this.rate = new Map();
   }
@@ -116,10 +120,63 @@ export class StockBot {
 
     if (!this.allowRate(msg.chatId, now)) return { action: 'ignored', reason: 'rate limit' };
 
-    const reply = answer.help ? helpText(settings.businessName, { isAdmin: isAdmin && !msg.isGroup }) : answer.reply;
+    if (answer.help) {
+      const help = helpText(settings.businessName, { isAdmin: isAdmin && !msg.isGroup });
+      await this.send(msg, help);
+      return { action: 'replied', reply: help };
+    }
+    const photos = await this.sendWithPhotos(msg, answer.reply, answer.outcomes, settings);
+    this.log(msg, answer.outcomes, true);
+    return { action: 'replied', reply: answer.reply, photos };
+  }
+
+  /**
+   * Stock reply plus the product photo when one exists.
+   * One code: a single message, the photo with the stock reply as its caption.
+   * Several codes (or a long reply): the text first, then up to MAX_PHOTOS photos.
+   * Any photo problem falls back to the plain text reply, so the answer is never lost.
+   * @returns {Promise<number>} photos sent
+   */
+  async sendWithPhotos(msg, reply, outcomes, settings) {
+    const picks = [];
+    if (settings.photosEnabled && this.photos && typeof this.transport.sendImage === 'function') {
+      const seen = new Set();
+      for (const o of outcomes) {
+        if (!o.key || seen.has(o.key) || !PHOTO_OUTCOMES.has(o.outcome)) continue;
+        seen.add(o.key);
+        try {
+          const row = this.photos.photoFor(o.key, o.size);
+          if (row) picks.push({ row, code: o.code });
+        } catch (err) {
+          this.logger.warn?.({ err: err.message }, 'photo lookup failed');
+        }
+        if (picks.length >= MAX_PHOTOS) break;
+      }
+    }
+    const quote = msg.isGroup ? msg.quote : undefined;
+    if (picks.length === 1 && reply.length <= CAPTION_MAX) {
+      try {
+        const img = await this.photos.imageFor(picks[0].row);
+        await this.transport.sendImage(msg.chatId, img.image, reply, quote, img.thumb);
+        return 1;
+      } catch (err) {
+        this.logger.warn?.({ err: err.message, code: picks[0].code }, 'photo not sent, sending text only');
+        await this.send(msg, reply);
+        return 0;
+      }
+    }
     await this.send(msg, reply);
-    if (!answer.help) this.log(msg, answer.outcomes, true);
-    return { action: 'replied', reply };
+    let sent = 0;
+    for (const p of picks) {
+      try {
+        const img = await this.photos.imageFor(p.row);
+        await this.transport.sendImage(msg.chatId, img.image, `*${p.code}*`, undefined, img.thumb);
+        sent++;
+      } catch (err) {
+        this.logger.warn?.({ err: err.message, code: p.code }, 'photo not sent');
+      }
+    }
+    return sent;
   }
 
   async reply(msg, text, action) {

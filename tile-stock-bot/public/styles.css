@@ -280,6 +280,8 @@ td.wrap { word-break: break-word; max-width: 260px; }
 .bubble { max-width: 88%; padding: 7px 10px 8px; border-radius: 10px; font-size: 14px; line-height: 1.45; box-shadow: 0 1px 0.5px rgba(0,0,0,.13); word-wrap: break-word; }
 .bubble.in { background: var(--bubble-in); align-self: flex-start; border-top-left-radius: 3px; }
 .bubble.out { background: var(--bubble-out); align-self: flex-end; border-top-right-radius: 3px; }
+.bubble.photo { padding: 4px 4px 8px; max-width: 300px; }
+.bubble.photo img { display: block; width: 100%; border-radius: 8px; margin-bottom: 6px; background: #ddd; min-height: 120px; }
 .bubble.silent { background: transparent; box-shadow: none; color: var(--text-3); font-style: italic; align-self: center; font-size: 13px; }
 .chat-form { display: flex; gap: 8px; margin-top: 10px; }
 .chat-form input { flex: 1; }

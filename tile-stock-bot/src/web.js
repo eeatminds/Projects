@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { ROOT } from './config.js';
 import { StockFileError } from './importer.js';
 import { codeKey as codeKeyOf } from './describe.js';
+import { parseFolderId } from './photos.js';
 import { answerMessage, groupVariants } from './replies.js';
 import { norm, normPhone, startOfLocalDay, tzOffsetMinutes, zonedParts } from './util.js';
 
@@ -26,7 +27,7 @@ function parseCookies(header = '') {
   return out;
 }
 
-export function createWebApp({ config, store, stock, whatsapp, logger = console }) {
+export function createWebApp({ config, store, stock, whatsapp, photos = null, logger = console }) {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
@@ -210,7 +211,12 @@ export function createWebApp({ config, store, stock, whatsapp, logger = console 
       showBatch: settings.showBatch,
       showRack: settings.showRack,
     });
-    res.json({ relevant: a.relevant, reply: a.relevant ? a.reply : null, outcomes: a.outcomes });
+    let photo = null;
+    if (a.relevant && settings.photosEnabled && photos) {
+      const o = a.outcomes.find((x) => x.key && ['in_stock', 'out_of_stock', 'unavailable'].includes(x.outcome) && photos.photoFor(x.key, x.size));
+      if (o) photo = { code: o.code, url: `api/photos/image/${encodeURIComponent(o.key)}?size=${encodeURIComponent(o.size || '')}` };
+    }
+    res.json({ relevant: a.relevant, reply: a.relevant ? a.reply : null, outcomes: a.outcomes, photo });
   });
 
   // --- settings ---------------------------------------------------------
@@ -231,6 +237,12 @@ export function createWebApp({ config, store, stock, whatsapp, logger = console 
     if (typeof b.selfChatCommands === 'boolean') patch.selfChatCommands = b.selfChatCommands;
     if (typeof b.showBatch === 'boolean') patch.showBatch = b.showBatch;
     if (typeof b.showRack === 'boolean') patch.showRack = b.showRack;
+    if (typeof b.photosEnabled === 'boolean') patch.photosEnabled = b.photosEnabled;
+    if (typeof b.photoFolder === 'string') {
+      const link = b.photoFolder.trim();
+      if (link && !parseFolderId(link)) return res.status(400).json({ error: 'That does not look like a Google Drive folder link' });
+      patch.photoFolder = link.slice(0, 500);
+    }
     res.json(store.updateSettings(patch));
   });
 
@@ -312,6 +324,27 @@ export function createWebApp({ config, store, stock, whatsapp, logger = console 
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
     res.setHeader('Content-Disposition', 'attachment; filename="stock-queries.csv"');
     res.send(`﻿${lines.join('\r\n')}`);
+  });
+
+  // --- product photos ---------------------------------------------------
+  app.get('/api/photos', (req, res) => res.json(photos ? photos.status() : { photos: 0, codes: 0 }));
+  app.post('/api/photos/sync', (req, res) => {
+    if (!photos) return res.status(409).json({ error: 'Photos are not available' });
+    if (!parseFolderId(store.getSettings().photoFolder)) return res.status(400).json({ error: 'Paste the Google Drive folder link first' });
+    photos.sync().catch((err) => logger.warn({ err: err.message }, 'photo sync failed'));
+    res.json({ ...photos.status(), syncing: true });
+  });
+  app.get('/api/photos/image/:code', async (req, res) => {
+    const row = photos?.photoFor(codeKeyOf(req.params.code), String(req.query.size || '') || null);
+    if (!row) return res.status(404).json({ error: 'No photo for this code' });
+    try {
+      const { image } = await photos.imageFor(row);
+      res.setHeader('Content-Type', 'image/jpeg');
+      res.setHeader('Cache-Control', 'private, max-age=3600');
+      res.send(image);
+    } catch (err) {
+      res.status(502).json({ error: err.message });
+    }
   });
 
   // --- whatsapp ---------------------------------------------------------

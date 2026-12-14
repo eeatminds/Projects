@@ -4,8 +4,10 @@ import pino from 'pino';
 import { StockBot } from './bot.js';
 import { loadConfig } from './config.js';
 import { Store } from './db.js';
+import { PhotoService } from './photos.js';
 import { Reminder } from './reminder.js';
 import { StockService } from './stock-service.js';
+import { zonedParts } from './util.js';
 import { createWebApp } from './web.js';
 import { WhatsAppClient } from './whatsapp.js';
 
@@ -21,6 +23,7 @@ if (!config.adminPassword || config.adminPassword === 'change-me-to-a-long-passw
 const store = new Store(config.dbPath);
 if (!store.hasSetting('businessName')) store.updateSettings({ businessName: config.businessName });
 const stock = new StockService({ store, config });
+const photos = new PhotoService({ store, config, logger });
 
 let whatsapp = null;
 if (config.whatsappEnabled) {
@@ -30,7 +33,7 @@ if (config.whatsappEnabled) {
     logger,
     onMessage: (msg) => bot.handle(msg),
   });
-  bot = new StockBot({ store, stock, config, transport: whatsapp, logger });
+  bot = new StockBot({ store, stock, config, transport: whatsapp, photos, logger });
   whatsapp.on('groups', (groups) => {
     try {
       store.syncGroups(groups.filter((g) => g.name));
@@ -50,7 +53,24 @@ reminder.start();
 const pruneTimer = setInterval(() => store.prune(180), 12 * 3600_000);
 pruneTimer.unref();
 
-const app = createWebApp({ config, store, stock, whatsapp, logger });
+// Product photos: re-read the Drive folder every night at 3 AM, and at start if the last sync is old.
+const syncPhotos = (why) => {
+  if (!store.getSettings().photoFolder) return;
+  photos.sync().catch((err) => logger.warn({ err: err.message, why }, 'photo sync failed'));
+};
+const lastSync = store.getSettings().photosSync;
+if (!lastSync?.ok || Date.now() - new Date(lastSync.at).getTime() > 20 * 3600_000) setTimeout(() => syncPhotos('startup'), 15_000);
+let photoDay = null;
+const photoTimer = setInterval(() => {
+  const { date, hour } = zonedParts(new Date(), config.timeZone);
+  if (hour === 3 && photoDay !== date) {
+    photoDay = date;
+    syncPhotos('nightly');
+  }
+}, 5 * 60_000);
+photoTimer.unref();
+
+const app = createWebApp({ config, store, stock, whatsapp, photos, logger });
 const server = app.listen(config.port, config.host, () => {
   logger.info(`Admin page: http://localhost:${config.port}`);
 });

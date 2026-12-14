@@ -17,6 +17,9 @@ export const DEFAULT_SETTINGS = {
   selfChatCommands: true,
   showBatch: true, // list batch-wise stock under each godown
   showRack: false, // add rack/bin location (A25, MW09) after each batch
+  photosEnabled: true, // send the product photo with a stock reply when one exists
+  photoFolder: '', // public Google Drive folder link with the product photos
+  photosSync: null, // result of the last photo sync
 };
 
 const SCHEMA = `
@@ -56,6 +59,10 @@ CREATE TABLE IF NOT EXISTS query_items (
 );
 CREATE INDEX IF NOT EXISTS idx_query_items_q ON query_items(query_id);
 CREATE TABLE IF NOT EXISTS reminders (day TEXT PRIMARY KEY, sent_at TEXT, status TEXT);
+CREATE TABLE IF NOT EXISTS photos (
+  code TEXT NOT NULL, file_id TEXT NOT NULL, name TEXT, path TEXT, size TEXT, rank INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_photos_code ON photos(code);
 CREATE TABLE IF NOT EXISTS unknown_notified (phone TEXT PRIMARY KEY, at TEXT NOT NULL);
 `;
 
@@ -319,6 +326,26 @@ export class Store {
                 FROM queries q WHERE q.at >= ? ORDER BY q.id DESC LIMIT ? OFFSET ?`)
       .all(sinceIso, limit, offset)
       .map((r) => ({ ...r, is_group: !!r.is_group, replied: !!r.replied }));
+  }
+
+  // --- product photos ---------------------------------------------------
+  replacePhotos(rows) {
+    this.tx(() => {
+      this.db.prepare('DELETE FROM photos').run();
+      const ins = this.db.prepare('INSERT INTO photos(code, file_id, name, path, size, rank) VALUES(?,?,?,?,?,?)');
+      for (const r of rows) ins.run(r.code, r.fileId, r.name || '', r.path || '', r.size || null, r.rank || 0);
+    });
+  }
+
+  photosFor(code) {
+    return this.db
+      .prepare('SELECT code, file_id AS fileId, name, path, size, rank FROM photos WHERE code = ?')
+      .all(String(code || ''));
+  }
+
+  photoStats() {
+    const r = this.db.prepare('SELECT COUNT(*) AS photos, COUNT(DISTINCT code) AS codes FROM photos').get();
+    return { photos: Number(r.photos) || 0, codes: Number(r.codes) || 0 };
   }
 
   // --- reminders / polite replies ---------------------------------------

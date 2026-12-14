@@ -38,6 +38,7 @@ export function groupVariants(rows) {
     if (!variants.has(key)) {
       variants.set(key, {
         label: uniqueLabels([r.category, r.polish, r.grade, r.size]).join(' · '),
+        size: r._size || null,
         total: 0,
         godowns: new Map(),
       });
@@ -128,7 +129,8 @@ function foundBlock(index, item, parsed, opts) {
     const avail = availableSummary(index, item.code, unit);
     if (avail.length) lines.push('Available:', ...avail);
     for (const r of index.byCode.get(item.code) || []) godownsUsed.add(r.godown);
-    return { text: lines.join('\n'), outcome: 'unavailable', godowns: godownsUsed };
+    const size = groupVariants(index.byCode.get(item.code) || [])[0]?.size || null;
+    return { text: lines.join('\n'), outcome: 'unavailable', godowns: godownsUsed, size };
   }
   for (const r of rows) godownsUsed.add(r.godown);
   const variants = groupVariants(rows);
@@ -152,7 +154,8 @@ function foundBlock(index, item, parsed, opts) {
       lines.push('', `❌ *No stock:* ${labels}${empty.length > 4 ? ` +${empty.length - 4} more` : ''}`);
     }
   }
-  return { text: lines.join('\n'), outcome: inStock.length ? 'in_stock' : 'out_of_stock', godowns: godownsUsed };
+  const size = (inStock[0] || variants[0])?.size || null;
+  return { text: lines.join('\n'), outcome: inStock.length ? 'in_stock' : 'out_of_stock', godowns: godownsUsed, size };
 }
 
 function optionsText(index, codes) {
@@ -249,7 +252,7 @@ export function answerMessage(index, text, opts = {}) {
         const b = foundBlock(index, item, p, view);
         blocks.push(b.text);
         for (const g of b.godowns) godownsUsed.add(g);
-        outcomes.push({ code: index.display.get(item.code) || item.code, token: item.token || null, outcome: b.outcome });
+        outcomes.push({ code: index.display.get(item.code) || item.code, key: item.code, size: b.size, token: item.token || null, outcome: b.outcome });
       } else if (item.type === 'ambiguous') {
         if (strict && !strongSignal && !item.byName) continue;
         relevant = true;

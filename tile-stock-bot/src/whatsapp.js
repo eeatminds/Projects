@@ -191,6 +191,15 @@ export class WhatsAppClient extends EventEmitter {
     }
   }
 
+  /** Send a photo with a caption. thumb: small JPEG for the chat preview (optional). */
+  async sendImage(jid, image, caption, quote, thumb) {
+    if (!this.sock || this.status !== 'open') throw new Error('WhatsApp is not connected');
+    const content = { image, caption, mimetype: 'image/jpeg' };
+    if (thumb) content.jpegThumbnail = thumb.toString('base64');
+    const sent = await this.sock.sendMessage(jid, content, quote ? { quoted: quote } : undefined);
+    if (sent?.key?.id) this.sentIds.add(sent.key.id);
+  }
+
   rememberGroups(groups) {
     for (const g of groups) if (g.id) this.groupNames.set(g.id, g.subject || g.id);
     this.emit('groups', this.groupList(groups));

@@ -43,6 +43,7 @@ The bot is linked to your **existing WhatsApp Business number** as a "linked dev
 | **Groups** | Switch the bot on for chosen WhatsApp groups only. In those groups it replies to the question. |
 | **Excel on WhatsApp** | The admin can send the Excel on WhatsApp instead of using the website. The godown is found from the file name (`HUBLI_…xlsx`) or from the caption (`Hubli`). |
 | **Morning reminder** | At 10:00 (you can change it), if a godown is not updated, the Admin numbers get a WhatsApp message listing those godowns. |
+| **Product photos** | Paste your Google Drive photo folder link once. When someone asks for a design, the reply comes with that design's photo. Photos are matched by the design number only (`1055 pgvt`, `1055P`, `1055 gvt` all get the 1055 photo). |
 | **Reports** | Questions per day, most-asked designs, designs asked for but out of stock, codes not found, who asks the most. Download as CSV. |
 | **Admin page** | Clean, works on phone and computer. Pages: Home, Stock, WhatsApp, People, Reports, Settings. |
 
@@ -109,6 +110,15 @@ It installs everything, starts the bot as a service (it comes back by itself aft
 
 For an **https** admin page, first add a DNS **A record** such as `stock.yourdomain.com` → the VPS IP, then run the command with `DOMAIN=stock.yourdomain.com` in front of `bash`.
 
+**Going back to an older version.** Every version has a short code (for example `335ccce`). To go back, run the installer with that code. The data, password and WhatsApp link are kept:
+
+```bash
+curl -fo i.sh https://raw.githubusercontent.com/eeatminds/Projects/main/tile-stock-bot/deploy/install-vps.sh
+REF=335ccce DOMAIN=stock.yourdomain.com bash i.sh
+```
+
+To come back to the newest version, run it again with the branch name instead of the code.
+
 Only one copy of the bot may be linked to the shop number. Stop the PC copy and remove it under WhatsApp → Linked devices, otherwise every question gets two replies.
 
 ### 3. Link the shop's WhatsApp
@@ -161,6 +171,23 @@ After each upload, the admin page shows which columns were used and the first ro
 
 ---
 
+## Product photos
+
+1. Put the photos in a Google Drive folder. Sub-folders are fine (by size, by series, one folder per design).
+2. In Drive: **Share → General access → Anyone with the link → Viewer**.
+3. On the admin page: **Settings → Product photos**, paste the folder link and press **Save link & sync photos now**.
+
+How a photo is matched to a design:
+
+- Only the **design number** counts. The file `1055 AGRIYA WHITE.jpg`, `7505-ROYAL STATUARIO C.jpeg` or a folder named `3008-BLACK MERQUINA` gives the photo for 1055, 7505 or 3008. PGVT, GVT, DC and other words don't matter.
+- If a design has photos in different sizes (a `60X120` folder and a `60X60` folder), the reply uses the photo of the size that was found in stock.
+- Up to 3 photos per reply. With one design, the photo is sent with the stock text as its caption. With more designs, the stock text comes first and then one photo per design.
+- No photo for a design? The stock reply is sent as before.
+
+The bot reads the folder again every night at 3 AM, so new photos in Drive show up the next day. Press **Save link & sync photos now** to read it at once. The switch next to **Product photos** turns photos off without removing the link.
+
+---
+
 ## Important: WhatsApp linked device
 
 This bot connects like WhatsApp Web, using the open-source library [Baileys](https://github.com/WhiskeySockets/Baileys). This is **not an official WhatsApp API**, and WhatsApp can restrict numbers that act like bots. To keep the risk low, the bot:
@@ -178,7 +205,7 @@ If you ever want the official route, Meta's "Coexistence" lets the same number u
 ## For developers
 
 ```bash
-npm test            # 29 tests: Excel reading, replies, bot rules, reminder, web API
+npm test            # 36 tests: Excel reading, replies, bot rules, reminder, photos, web API
 npm run sample      # make example godown files in sample_data/
 ```
 
@@ -190,9 +217,10 @@ npm run sample      # make example godown files in sample_data/
 | `src/whatsapp.js` | Baileys connection: QR, pairing code, reconnect, sending |
 | `src/stock-service.js` | Godowns, uploads, "updated today" |
 | `src/reminder.js` | Morning reminder |
+| `src/photos.js` | Reads the shared Google Drive folder and matches photos to design numbers |
 | `src/web.js`, `public/` | Admin page and API |
 | `src/db.js` | SQLite storage (Node's built-in `node:sqlite`) |
 
-All data stays in the `data/` folder: the database and the WhatsApp login. Back it up. To reset the WhatsApp link, press **Unlink** on the WhatsApp page.
+All data stays in the `data/` folder: the database, the WhatsApp login and the downloaded photos (`data/photos/`). Back it up. To reset the WhatsApp link, press **Unlink** on the WhatsApp page.
 
 If the admin page is reachable from the internet, put it behind HTTPS (for example Caddy or Nginx) and use a strong `ADMIN_PASSWORD`.
