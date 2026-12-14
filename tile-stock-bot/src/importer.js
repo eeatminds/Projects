@@ -12,9 +12,11 @@
 //   * title rows ("... AS ON 25.11.2026") give the stock date
 //   * TOTAL rows, repeated headers, blank rows and helper columns are skipped
 //   * a sheet with one column per location ("wide" layout) also works
+//   * sheets made of many small tables, each with its own title and header
+//     ("PVT-4T" / "L No | Mat_Cod | Mat_Batno | Stk_Box", Jigani style): see parseBlocks
 
 import * as XLSX from 'xlsx';
-import { codeKey, contextFrom, isSectionText, parseDescription } from './describe.js';
+import { GRADE_WORDS, codeKey, contextFrom, isSectionText, parseDescription, plantGrade } from './describe.js';
 import { sizeLabel } from './sizes.js';
 import { norm } from './util.js';
 
@@ -104,7 +106,7 @@ const rowIsEmpty = (row) => !row || !row.some((c) => cellStr(c) !== '');
 function looksLikeTotal(text) {
   const n = norm(text);
   if (!n) return false;
-  return /^(GRAND|SUB|NET|PAGE)?TOTALS?$/.test(n) || (n.startsWith('TOTAL') && n.length <= 11) || (n.endsWith('TOTAL') && n.length <= 12);
+  return /^(GRAND|SUB|NET|PAGE)?TOTALS?$/.test(n) || /^G?TTL$/.test(n) || (n.startsWith('TOTAL') && n.length <= 11) || (n.endsWith('TOTAL') && n.length <= 12);
 }
 const rowHasTotal = (row) => (row || []).some((c) => typeof c === 'string' && c.length <= 20 && looksLikeTotal(c));
 
@@ -232,6 +234,187 @@ function findHeader(rows) {
  * @returns {{rows: object[], columns: object, locationColumns: string[], unit: string, warnings: string[], layout: string, stockDate: string|null}|null}
  */
 export function parseSheet(name, rows, defaultUnit = 'boxes') {
+  const table = parseTable(name, rows, defaultUnit);
+  if (table?.rows.length) return table;
+  const blocks = parseBlocks(name, rows, defaultUnit);
+  return blocks?.rows.length ? blocks : table;
+}
+
+// ---------------------------------------------------------------------------
+// Sheets made of many small tables (Jigani style):
+//
+//   PVT-4T                                                  <- table title: grade / type / size for the rows below
+//   L No | Mat_Cod   |      | Size    | Mat_Batno | Stk_Box  <- header (may differ per table, may be missing)
+//   N-7  | 1006P-ESS | PGVT | 600*600 | SN10/24   | 1
+//   ...
+//   300*300 SIZE-10T (0.9) |  |  |  | Boxes | PRM          <- title and header in one row
+//   2    | 3200-EGS  | 300*300 | GS1/10T | 23
+//
+// Columns are taken from each table's header; a column with no header is found by its content
+// (sizes look like 596*596). The code column is the one the sheet's headers call Mat_Cod / Code,
+// or else the column that holds design codes.
+
+const BLOCK_FIELDS = {
+  code: ['MATCOD', 'MATCODE', 'MATCD', 'MATERIALCODE', 'MATERIAL', 'CODE', 'COLOURCODE', 'COLORCODE', 'DESIGNCODE', 'DESIGNNO', 'ITEMCODE'],
+  shade: ['MATBATNO', 'MATBATCHNO', 'BATNO', 'BATCH', 'BATCHES', 'BATCHNO', 'SHADE', 'SHADENO', 'LOT', 'LOTNO'],
+  qty: ['STKBOX', 'STKBOXES', 'STOCKBOX', 'STOCKBOXES', 'BOX', 'BOXES', 'BXS', 'BOXS', 'BX', 'QTY', 'QUANTITY', 'STOCK',
+    'PHYSICALSTOCK', 'CLOSINGSTOCK', 'STKQTY'],
+  location: ['LNO', 'LOCATION', 'RACK', 'RACKNO', 'COLM', 'COLMNO', 'COM', 'LOC', 'BIN'],
+  grade: ['GRADE'],
+  other: ['SIZE', 'MFDATE', 'MFGDATE', 'DATE', 'SQMTR', 'SQMT', 'SQM', 'SQFT', 'RESERVED', 'REMARKS', 'REMARK'],
+};
+const BLOCK_LOOKUP = new Map();
+for (const [field, names] of Object.entries(BLOCK_FIELDS)) for (const n of names) BLOCK_LOOKUP.set(n, field);
+const GRADE_LABELS = new Set(['PRM', 'PREM', 'PREMIUM', 'STD', 'STANDARD', 'ECO', 'ECONOMY']);
+const SIZE_CELL = /^\d{2,4}(?:\.\d+)?\s*[*xX×]\s*\d{2,4}(?:\.\d+)?(?:\s*MM)?$/i;
+const DATE_CELL = /^\d{1,2}[./-]\d{1,2}[./-]\d{2,4}$/;
+
+/** A cell that can be a design code: "1055P-ESS", 12000, "MAGIC POLO-EGS", "SMPL" (not a size, date or batch-like "N-17"). */
+function codeLike(v) {
+  if (typeof v === 'number') return Number.isInteger(v) && v >= 100;
+  const t = cellStr(v);
+  if (!t || SIZE_CELL.test(t) || DATE_CELL.test(t) || BLOCK_LOOKUP.has(norm(t)) || GRADE_LABELS.has(norm(t))) return false;
+  return /\d{3,}/.test(t) || (t.match(/[A-Z]/gi) || []).length >= 3;
+}
+
+/** Field of a header cell in a table header, or null. */
+function blockField(text) {
+  const h = norm(text);
+  if (!h) return null;
+  if (BLOCK_LOOKUP.has(h)) return BLOCK_LOOKUP.get(h);
+  if (/^\d+X\d+SIZE$/.test(h) || h === 'SIZE') return 'other';
+  return null;
+}
+
+export function parseBlocks(name, rows, defaultUnit = 'boxes') {
+  const cellsOf = (row) => Array.from(row || [], cellStr);
+  // 1. The sheet's code / batch / location columns, from all its header rows.
+  const votes = { code: new Map(), shade: new Map(), location: new Map() };
+  const names = { code: new Set(), qty: new Set(), shade: new Set(), location: new Set() }; // header texts, for the upload summary
+  let headerRows = 0;
+  for (const row of rows) {
+    const cells = cellsOf(row);
+    const fields = cells.map(blockField);
+    if (!fields.includes('qty') && !fields.includes('code')) continue;
+    headerRows++;
+    fields.forEach((f, col) => {
+      if (f in votes) votes[f].set(col, (votes[f].get(col) || 0) + 1);
+      if (f in names) names[f].add(cells[col]);
+    });
+  }
+  if (!headerRows) return null;
+  const top = (m) => [...m.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+  const sheetCols = { code: top(votes.code), shade: top(votes.shade), location: top(votes.location) };
+
+  // No "Code" header anywhere: the column (left of the boxes) that mostly holds design codes.
+  if (sheetCols.code === undefined) {
+    const score = new Map();
+    let qtyCol;
+    for (const row of rows) {
+      const cells = cellsOf(row);
+      const q = cells.findIndex((c) => blockField(c) === 'qty');
+      if (q > 0) {
+        qtyCol = q;
+        continue;
+      }
+      if (qtyCol === undefined || parseNumber(row?.[qtyCol]) === null) continue;
+      for (let col = 0; col < qtyCol; col++) if (codeLike(row[col])) score.set(col, (score.get(col) || 0) + 1);
+    }
+    sheetCols.code = top(score);
+    if (sheetCols.code === undefined) return null;
+  }
+
+  // 2. Walk the tables.
+  const sheetCtx = contextFrom(name);
+  const stockDate = findDate(rows);
+  const out = [];
+  const warnings = [];
+  let cols = { ...sheetCols, qty: undefined, grade: undefined };
+  let section = {};
+  let sectionText = [];
+  let inData = false;
+
+  for (const row of rows) {
+    if (rowIsEmpty(row) || rowHasTotal(row)) continue;
+    const cells = cellsOf(row);
+    const filled = cells.map((c, i) => [c, i]).filter(([c]) => c);
+    if (filled.every(([c]) => parseNumber(c) !== null && !/[A-Z]/i.test(c))) continue; // sub-total line: numbers only
+    if (/^(TTL|GT|GTOTAL)$/.test(norm(filled[0][0]))) continue;
+
+    const codeCell = row[cols.code];
+    const isData = codeLike(codeCell) && cols.qty !== undefined &&
+      (parseNumber(row[cols.qty]) !== null || cells.some((c, i) => i !== cols.code && SIZE_CELL.test(c)));
+    if (!isData) {
+      // Title or header row: starts a new table.
+      if (inData) {
+        section = {};
+        sectionText = [];
+        inData = false;
+      }
+      const fields = cells.map(blockField);
+      const hasQty = fields.includes('qty');
+      fields.forEach((f, col) => {
+        if (f === 'qty' || f === 'shade' || f === 'location' || f === 'grade') cols[f] = col;
+        else if (f === 'code') cols.code = col;
+      });
+      for (const [c, col] of filled) {
+        const n = norm(c);
+        if (fields[col] && fields[col] !== 'other') continue;
+        // "PRM" / "STD" over the boxes column labels the grade (and is the boxes column when nothing else is)
+        if (GRADE_LABELS.has(n) && col !== filled[0][1] && !hasQty) cols.qty = col;
+        if (!DATE_CELL.test(c) && !/\b(LTD|LIMITED)\b/i.test(c)) sectionText.push(c); // not the company name title
+      }
+      section = contextFrom(sectionText.join(' '));
+      continue;
+    }
+
+    inData = true;
+    const codeText = cellStr(codeCell);
+    const desc = parseDescription(codeCell);
+    const qty = parseNumber(row[cols.qty]);
+    let size = '';
+    let rowType = '';
+    let rowFinish = '';
+    let extraName = '';
+    cells.forEach((c, col) => {
+      if (!c || col === cols.code) return;
+      if (!size && SIZE_CELL.test(c)) size = sizeLabel(c);
+      else if (col > cols.code && col < cols.qty && col !== cols.shade && col !== cols.location && col !== cols.grade && /[A-Z]/i.test(c)) {
+        // a type / finish column between code and boxes: "PGVT", "MATT", "PARKING TL"
+        const ctx = contextFrom(c);
+        if (ctx.type || ctx.finish) {
+          rowType ||= ctx.type;
+          rowFinish ||= ctx.finish;
+        } else if (!/\d/.test(c) && !extraName) extraName = c.replace(/\bTL\b/i, 'Tile');
+      }
+    });
+    const gradeCell = cols.grade !== undefined ? cells[cols.grade] : '';
+    const shade = cols.shade !== undefined && cols.shade !== cols.qty ? cells[cols.shade] : '';
+    const rack = cols.location !== undefined && cols.location !== cols.code ? cells[cols.location] : '';
+    const item = {
+      code: desc.design || desc.label,
+      key: desc.base || codeKey(codeText),
+      raw: codeText,
+      name: desc.name || (extraName ? extraName.toLowerCase().replace(/\b[a-z]/g, (x) => x.toUpperCase()) : ''),
+      category: rowType || desc.type || section.type || sheetCtx.type || '',
+      polish: desc.finish || rowFinish || section.finish || sheetCtx.finish || '',
+      grade: desc.grade || GRADE_WORDS[norm(gradeCell)] || section.grade || sheetCtx.grade || plantGrade(`${codeText} ${gradeCell}`) || '',
+      size: size || section.size || sheetCtx.size || '',
+      shade: SIZE_CELL.test(shade) || DATE_CELL.test(shade) ? '' : shade,
+      location: rack === '0' ? '' : rack,
+      qty: qty ?? 0,
+      sqft: null,
+    };
+    if (item.key) out.push(item);
+  }
+
+  const columns = { code: [...names.code].slice(0, 2).join(' / ') || 'found by content' };
+  for (const f of ['qty', 'shade', 'location']) if (names[f].size) columns[f] = [...names[f]].slice(0, 3).join(' / ');
+  columns.size = 'found by content (596*596)';
+  return { rows: out, columns, locationColumns: [], unit: defaultUnit, warnings, layout: 'tables', stockDate };
+}
+
+function parseTable(name, rows, defaultUnit = 'boxes') {
   const found = findHeader(rows);
   if (!found) return null;
   const { hdrIdx, assigned, candidates, headers } = found;

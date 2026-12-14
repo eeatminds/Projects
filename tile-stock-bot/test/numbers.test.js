@@ -15,6 +15,7 @@ function index() {
     row({ ...desc('[ASNLUD04-EGS] PREM-ASIAN LUD-04 MATT'), grade: 'Premium', qty: 6 }),
     row({ ...desc('[ASNLUD11-EGS] PREM-ASIAN LUD-11 MATT'), grade: 'Premium', qty: 9 }),
     row({ ...desc('OT 96 (PL IVORY)'), qty: 4 }),
+    row({ ...desc('ROCK MAGIC PEACH-01'), qty: 9 }),
     row({ key: '7139', code: '7139', raw: '7139-ESS-PGVT', category: 'PGVT', grade: 'Premium', qty: 53 }),
     row({ key: '7139', code: '7139', raw: '7139', category: 'GVT', size: '800x1600', godown: 'Sira', qty: 52 }),
     row({ key: '100', code: '100', raw: '100-EGS', grade: 'Premium', qty: 0 }),
@@ -56,6 +57,8 @@ test('lettered codes are found by their name and number', () => {
   for (const text of ['asian lud 01', 'ASNLUD01', 'lud 01', 'lud-1', 'Asian Lud 1']) assert.deepEqual(codes(idx, text), ['ASNLUD01'], text);
   assert.deepEqual(codes(idx, 'lud 11'), ['ASNLUD11']);
   assert.deepEqual(codes(idx, 'ot 96'), ['OT96']);
+  assert.deepEqual(codes(idx, 'rock magic peach 01'), ['ROCK MAGIC PEACH 01']);
+  assert.deepEqual(codes(idx, 'rock magic peach'), ['ROCK MAGIC PEACH 01']);
 });
 
 test('every spelling of a grade means the same grade', () => {

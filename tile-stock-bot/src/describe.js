@@ -23,7 +23,7 @@ export const TYPE_WORDS = {
 
 export const FINISH_WORDS = {
   SHINE: 'Shine', GLOSSY: 'Glossy', GLOSS: 'Glossy', MATT: 'Matt', MATTE: 'Matt', MAT: 'Matt',
-  NANO: 'Nano', HG: 'HG', RUSTIC: 'Rustic', RUSTRIC: 'Rustic', CARVING: 'Carving', CR: 'Carving', SATIN: 'Satin',
+  NANO: 'Nano', SHN: 'Shine', HG: 'HG', RUSTIC: 'Rustic', RUSTRIC: 'Rustic', CARVING: 'Carving', CR: 'Carving', SATIN: 'Satin',
   SUGAR: 'Sugar', LAPPATO: 'Lappato', LAPATO: 'Lappato', METALLIC: 'Metallic', POLISHED: 'Polished',
 };
 
@@ -74,6 +74,7 @@ export function parseDescription(value) {
   // A 1-2 digit number is never a design by itself: "[ASNLUD01-EGS] PREM-ASIAN LUD-01" is ASNLUD01,
   // "OT 96" is OT96. Otherwise a question like "7139 - 4 boxes" would also answer design "04".
   const prefixUsed = new Set();
+  let nameNumber = ''; // "ROCK MAGIC PEACH-01", "AMBER 10": a named design, the number is part of the name
   if (design && codeKey(design).length <= 2) {
     const short = codeKey(design);
     const lettered = tokens.find((t) => /^[A-Z]{2,}\d{1,3}[A-Z]?$/.test(t) && codeKey(t.match(/\d.*$/)[0]) === short);
@@ -89,6 +90,9 @@ export function parseDescription(value) {
       if (before.length) {
         before.forEach((t) => prefixUsed.add(t));
         design = before.join('') + design;
+      } else {
+        nameNumber = design;
+        design = null;
       }
     }
   }
@@ -128,10 +132,22 @@ export function parseDescription(value) {
   }
   if (!design) {
     // No design number: the remaining words are the code ("PL WHITE", "GRENNZO BROWN").
-    const label = name.join(' ') || tokens.filter((t) => !PLANT_RE.test(t)).join(' ') || text.toUpperCase();
+    const label = (nameNumber && name.length ? [...name, nameNumber].join(' ') : name.join(' ')) || tokens.filter((t) => !PLANT_RE.test(t)).join(' ') || text.toUpperCase();
     return { design: null, base: codeKey(label), name: '', type, finish: finishes.join(' '), grade, label };
   }
   return { design, base, name: titleCase(name.join(' ')), type, finish: finishes.join(' '), grade, label: design };
+}
+
+/**
+ * Grade from the factory code in a design: "1055P-ESS" -> Premium, "1055P-HSS" -> Standard, "4029-XKS" -> Economy.
+ * (E = Premium, H = Standard, X = Economy, as in the PREM-/STD-/ECO- descriptions.) '' when there is none.
+ */
+export function plantGrade(text) {
+  for (const t of tokensOf(text)) {
+    const m = t.match(/^([EHX])(SS|KS|GS|HO|KM|SF)$/);
+    if (m) return { E: 'Premium', H: 'Standard', X: 'Economy' }[m[1]];
+  }
+  return '';
 }
 
 /** Grade / type / finish / size hinted by a sheet name, title row or section row. */

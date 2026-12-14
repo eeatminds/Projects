@@ -147,3 +147,73 @@ test('Sira layout: "DesignName" holds codes, two-cell section rows, CR = carving
   assert.deepEqual(r.rows.filter((x) => x.key === '4056').map((x) => x.category).sort(), ['GVT', 'PGVT']);
   assert.equal(r.totalQty, 146, 'negative stock is not counted');
 });
+
+test('Jigani layout: many small tables per sheet, each with its own title and header', () => {
+  const E = '';
+  const file = xlsx({
+    PGVT: [
+      ['SAMPLE CERAMIC LTD-JIGANI BR.'],
+      [E, ' ', E, E, '07.12.2026'],
+      ['PREMIUM GRADE-4T'],
+      ['L No', 'Mat_Cod', E, E, 'Mat_Batno', 'Stk_Box', 'Mf.date', 'SQMTR'],
+      ['N-17', '366-EHO', E, '596*596', 'S01', 1, 'NO DATE'],
+      [8, '2022-EHO', E, '500*500', 'HO/14', 26, 'NO DATE', 26],
+      [E, 'TOTAL', E, E, E, 27],
+      ['PVT-4T'],
+      ['L No', 'Mat_Cod', E, 'Size', 'Mat_Batno', 'Stk_Box', 'Mf.date'],
+      ['N-9', '1055P-ESS', 'PGVT', '600*600', 'SN23/25', 20, '15.11.2025', 28.8],
+      [12, '1055P-ESS', 'PGVT', '600*600', 'SS07/22', 3, '05.12.2022'],
+      ['N-11', '1055P-ESS', 'PGVT', '600*600', 'SN06/25', 0],
+      ['PVT-600*1200 SIZE-4T (1.44)', E, E, E, E, E, E, 'SQMTR'],
+      ['N-3', '1055P-ESS', 'PGVT', '600*1200', 'SN09/26', 13],
+    ],
+    STD: [
+      [E, E, E, E, '07.12.2026'],
+      ['L No', 'Mat_Cod', E, E, 'Mat_Batno', 'Stk_Box', 'Mf date'],
+      [15, '501M-HKS', E, '396*396', 'KS61/9T', 18, '13.11.2018'],
+      ['PARKING TILE -5T (0.80)', E, E, 'Size', 'batch', 'PREM', 'Mf date'],
+      ['L No', 'Mat_Cod', E, E, 'Mat_Batno', 'Stk_Box', 'Mf date'],
+      [7, '12000-HKS', 'PARKING TL', '400*400', 'KS01', 1, '15.11.25'],
+      ['GVT-4T', E, E, E, E, 'STD', 'mf date'],
+      ['N-11', '4404R-HSS', 'GVT', '600*600', 'SN25/25', 9],
+      ['TTL', E, E, E, E, 28],
+    ],
+    'G SHINE': [
+      [E, E, E, '07.12.2026'],
+      ['300*300 SIZE-10T (0.9 )', E, E, E, 'Boxes', 'PRM'],
+      [2, '3200-EGS', '300*300', 'GS1/10T', 23, ' '],
+      [10, '3282-EGS', '300*300', 'GS02/10T', 49, '17.04.2014'],
+      [E, E, E, E, 72],
+      ['G-NANO 600*600 SIZE-4T (1.44)', E, 'Size', 'Batches', 'Boxes', 'mf date', 'Reserved'],
+      ['N-5', '3300-EGS', '600*600', 'GS02/S1', 1, E, 'SMP'],
+      ['N-3', '3311-EGS Matt', '600*600', 'GS03/S1', 7, 'NO.DATE'],
+      [26, 'ROCK MAGIC PEACH-01', '600*600', 'GS/14', 9],
+    ],
+    ECO: [
+      ['ECONOMY-4T', E, E, ' ', E, E, '07.12.2026'],
+      ['L No', 'Mat_Cod', E, 'Mat_Batno', 'Grade', 'Stk_Box', 'Mf date'],
+      [4, 4056, '596*596', 'ECO/NB/00', 'XKS', 1, '28.02.2017'],
+    ],
+  });
+  const r = importStock(file, 'JIGST071226.xlsx');
+  assert.deepEqual(r.sheetsSkipped, []);
+  assert.equal(r.stockDate, '2026-12-07');
+  const pick = (key) => r.rows.filter((x) => x.key === key).map((x) => [x.category, x.polish, x.grade, x.size, x.shade, x.qty]);
+  assert.deepEqual(pick('366'), [['PGVT', '', 'Premium', '600x600', 'S01', 1]], 'type from the sheet name, not "CERAMIC" in the company title');
+  assert.deepEqual(pick('1055'), [
+    ['PGVT', '', 'Premium', '600x600', 'SN23/25', 20],
+    ['PGVT', '', 'Premium', '600x600', 'SS07/22', 3],
+    ['PGVT', '', 'Premium', '600x600', 'SN06/25', 0],
+    ['PGVT', '', 'Premium', '600x1200', 'SN09/26', 13],
+  ]);
+  assert.deepEqual(pick('501'), [['', '', 'Standard', '400x400', 'KS61/9T', 18]]);
+  assert.equal(r.rows.find((x) => x.key === '12000').name, 'Parking Tile');
+  assert.deepEqual(pick('4404'), [['GVT', '', 'Standard', '600x600', 'SN25/25', 9]], '"STD" over the boxes column');
+  assert.deepEqual(pick('3200'), [['', 'Shine', 'Premium', '300x300', 'GS1/10T', 23]], 'no code header: code column found by content');
+  assert.deepEqual(pick('3311'), [['', 'Matt', 'Premium', '600x600', 'GS03/S1', 7]]);
+  assert.deepEqual(pick('3300')[0].slice(1, 3), ['Nano', 'Premium']);
+  assert.deepEqual(pick('ROCKMAGICPEACH01').length, 1, 'a named design keeps its number');
+  assert.deepEqual(pick('4056'), [['', '', 'Economy', '600x600', 'ECO/NB/00', 1]], 'factory code XKS in the Grade column = Economy');
+  assert.ok(!r.rows.some((x) => /^(TTL|TOTAL)$/.test(x.key)));
+  assert.equal(r.totalQty, 1 + 26 + 20 + 3 + 13 + 18 + 1 + 9 + 23 + 49 + 1 + 7 + 9 + 1);
+});

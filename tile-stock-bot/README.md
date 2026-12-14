@@ -158,15 +158,17 @@ No fixed template is needed. The bot looks for a header row and recognises commo
 
 | Meaning | Column names it understands |
 |---|---|
-| Design | COLOUR CODE, Design No, Code, Item Code |
-| Quantity | BOX, PHYSICAL STOCK, Closing Stock, Qty, Quantity |
-| Batch / shade | BATCH, Shade, Lot |
+| Design | COLOUR CODE, Design No, Code, Item Code, Mat_Cod |
+| Quantity | BOX, PHYSICAL STOCK, Closing Stock, Qty, Quantity, Stk_Box, Boxes, BXS |
+| Batch / shade | BATCH, Shade, Lot, Mat_Batno, Batches |
 | Size | SIZE (`600X600`, `BOX(1200X600)`, `794X1588` → 800x1600) |
 | Rack | LOCATION, Rack, L.NO |
 
 - **Grade** (Premium / Standard / Economy) comes from the sheet name (`PRM`, `STD`, `ECO`) or from the description (`[4029-XKS] ECO-PARANAT …`).
 - **Type** (GVT / PGVT / DC) and **finish** (Shine / Matt / Nano) come from the code (`1055P-ESS-PGVT`) or the sheet name (`PREM DC 60X60`).
 - The **stock date** comes from the title row (`… AS ON 25.11.2026`).
+- Sheets made of many small tables (Jigani style: a title such as `PVT-4T` or `G-NANO 600*600`, then `L No | Mat_Cod | Mat_Batno | Stk_Box`) are read table by table. Sizes are found by their shape (`596*596`), and the grade comes from the table title, the sheet name, or the factory code (`ESS`/`EGS` = Premium, `HSS`/`HKS` = Standard, `XKS` = Economy).
+- TOTAL / TTL rows and sub-total lines are skipped.
 - Sheets without a design-code column (like `UITILITY`) are skipped and listed in the upload summary.
 
 After each upload, the admin page shows which columns were used and the first rows, so you can check the result. Sample files are in `sample_data/` (`npm run sample` makes them again).
@@ -207,7 +209,7 @@ If you ever want the official route, Meta's "Coexistence" lets the same number u
 ## For developers
 
 ```bash
-npm test            # 45 tests: Excel reading, replies, bot rules, reminder, photos, web API
+npm test            # 46 tests: Excel reading, replies, bot rules, reminder, photos, web API
 npm run sample      # make example godown files in sample_data/
 ```
 

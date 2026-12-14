@@ -118,7 +118,7 @@ export class StockIndex {
       };
       if (!this.byCode.has(key)) this.byCode.set(key, []);
       this.byCode.get(key).push(row);
-      if (!this.names.has(key) && (r.name || !hasDigit(key))) this.names.set(key, norm(r.name || r.code));
+      if (!this.names.has(key) && (r.name || !/^\d/.test(key))) this.names.set(key, norm(r.name || r.code)); // "ROCKMAGICPEACH01" is a name too
       if (row._design && row._design !== key) this.designs.set(row._design, key);
 
       // the shortest spelling wins for display: "1055" over "1055P"
@@ -201,7 +201,7 @@ export class StockIndex {
     const spans = []; // each code as written, in order ("7139", "LUD01"), to split "7139 pgvt 8844 gvt"
     for (let i = 0; i < tokens.length; ) {
       let hit = 0;
-      for (let len = Math.min(3, tokens.length - i); len >= 1 && !hit; len--) {
+      for (let len = Math.min(4, tokens.length - i); len >= 1 && !hit; len--) {
         const joined = tokens.slice(i, i + len).map(norm).join('');
         let key = null;
         let design = null;
