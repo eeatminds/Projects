@@ -139,3 +139,15 @@ test('wall-tile pieces (LT / HL / DK / FL) of one design are shown apart', () =>
   assert.doesNotMatch(answerMessage(idx, '1043 hl').reply, /1043DK/);
   assert.match(answerMessage(idx, '603002').reply, /M603002LT · Premium · 300x600\*\n🏬 Jigani: \*4 boxes/, 'M603002LT is found by its number');
 });
+
+test('PRE / PREM / Premium from different godowns are one grade', () => {
+  const now = new Date().toISOString();
+  const r = (godown, grade, qty) => ({ key: '1055', code: '1055', raw: '1055', name: '', category: 'PGVT', polish: '', grade, size: '600x600', shade: '', location: '', qty, godown });
+  const idx = new StockIndex([r('Hubli', 'Premium', 314), r('Mysore', 'PRE', 68), r('Mysore', 'PREM', 0)], {
+    godowns: [{ name: 'Hubli', uploadedAt: now }, { name: 'Mysore', uploadedAt: now }],
+  });
+  const text = answerMessage(idx, '1055').reply;
+  assert.match(text, /\*PGVT · Premium · 600x600\*\n🏬 Hubli: \*314 boxes\*\n🏬 Mysore: \*68 boxes\*/);
+  assert.doesNotMatch(text, /PRE\b|PREM\b|No stock/);
+  assert.match(answerMessage(idx, '1055 prem mysore').reply, /68 boxes/);
+});
