@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="480" height="480" role="img" aria-label="Rankyaan"><title>Rankyaan</title><defs>
+  <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A3D"/><stop offset="1" stop-color="#E8400C"/></linearGradient>
+  <linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB020"/><stop offset=".55" stop-color="#FF5A1F" stop-opacity=".85"/><stop offset="1" stop-color="#FF5A1F" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<rect x="6" y="72" width="24" height="36" rx="6" fill="#2B4A8F"/>
+<rect x="36" y="50" width="24" height="58" rx="6" fill="#0B1F4B"/>
+<path d="M76 92 Q79.5 108 85 120 Q90.5 108 94 92 Z" fill="url(#gf)"/>
+<path d="M80.5 92 Q82.5 101 85 108 Q87.5 101 89.5 92 Z" fill="#FFE08A"/>
+<path d="M70.5 60 C65 67 63 76 63 90 Q63 93 66 92 L70.5 88 Z M99.5 60 C105 67 107 76 107 90 Q107 93 104 92 L99.5 88 Z" fill="#0B1F4B"/>
+<path d="M85 2 C97 12 100 28 100 46 L100 88 Q100 92 96 92 L74 92 Q70 92 70 88 L70 46 C70 28 73 12 85 2 Z" fill="url(#gr)"/>
+<path d="M85 2 C79 8 75.5 16 74 26 L74 84 Q74 88 77 88 L79 88 L79 40 C79 24 81 11 85 2 Z" fill="url(#gs)"/>
+<path d="M79 47 L87 41 L87 76" stroke="#FFFFFF" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
