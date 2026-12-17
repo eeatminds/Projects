@@ -403,9 +403,9 @@ Our approach is the same in every industry: be found for the searches people mak
 
 ## How much does digital marketing cost for a dental clinic in India?
 
-It depends on your city, the number of treatments you want to promote, how many branches you have and how much work your website needs. A single clinic in a tier-2 city needs a very different plan from a three-branch chain in Bengaluru or Mumbai.
+It depends on your city, the number of treatments you want to promote, how many branches you have and how much work your website needs. A single clinic in a tier-2 city needs a very different plan from a three-branch chain in Bengaluru or Mumbai. That's why we quote after your audit, not before.
 
-**Design:** Table, then the typical ranges as simple cards.
+**Design:** Table, then the two short paragraphs and a "Get a Free Clinic Audit" button. No prices anywhere in this section.
 
 | What you pay for | How it's charged | What changes the amount |
 |---|---|---|
@@ -414,18 +414,11 @@ It depends on your city, the number of treatments you want to promote, how many 
 | Website, if you need one | One-time | Number of pages, booking integration, content |
 | WhatsApp Business API, if used | Per message, through a provider | How many reminders and follow-ups you send |
 
-Typical starting points for a single clinic in India:
+Be wary of very cheap monthly packages. At that price there is rarely room for strategy, ad management and real reporting. You usually get template posts and little else.
 
-- **Google Business Profile and local SEO:** ₹12,000 to ₹25,000 a month
-- **Google Ads management:** ₹12,000 to ₹25,000 a month, plus an ad budget from about ₹20,000 a month
-- **Full-service (Maps, SEO, ads, social media and WhatsApp):** ₹40,000 to ₹1,00,000+ a month
-- **Dental website:** ₹40,000 to ₹1,50,000, one-time
+Your free clinic audit ends with a recommended plan, an ad budget suited to your area and a clear quote, before you commit to anything. If you don't need an agency yet, we'll tell you.
 
-Be wary of packages at ₹5,000 to ₹8,000 a month. At that price there is rarely room for strategy, ad management and real reporting. You usually get template posts and little else.
-
-Your free audit includes a recommended budget for your area. If you don't need an agency yet, we'll tell you.
-
-**SEO:** ⚠ The ranges above are estimates of the Indian market, written as a starting point. Rankyaan must confirm or change them before publishing. If you'd rather not show prices, delete the four bullet points and keep the table; the FAQ answer on cost must then be edited to match.
+**SEO:** Prices are deliberately left off this page, matching the rest of the site. The section still answers the cost question (what you pay for, how it's charged, what changes the amount), which is what searchers and AI Overviews look for. If prices are added later, update this section and the cost FAQ together.
 
 ---
 
@@ -497,7 +490,7 @@ We advise against it. The National Dental Commission's advisory of 14 October 20
 
 #### How much does digital marketing cost for a dental clinic in India?
 
-Most single clinics pay a monthly management fee plus a separate ad budget paid directly to Google and Meta. Local SEO or Google Ads management typically starts at ₹12,000 to ₹25,000 a month, and full-service plans run from about ₹40,000 a month. Your free audit includes a recommended budget for your area.
+It depends on your city, how competitive your area is, the treatments you want to grow and how many branches you have. You pay a monthly management fee for our work, plus a separate ad budget paid directly to Google and Meta, which you control. Your free clinic audit ends with a recommended plan and a clear quote, before you commit to anything.
 
 #### How long does dental SEO take to show results?
 
@@ -806,7 +799,7 @@ Notes:
           "name": "How much does digital marketing cost for a dental clinic in India?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Most single clinics pay a monthly management fee plus a separate ad budget paid directly to Google and Meta. Local SEO or Google Ads management typically starts at ₹12,000 to ₹25,000 a month, and full-service plans run from about ₹40,000 a month. Your free audit includes a recommended budget for your area."
+            "text": "It depends on your city, how competitive your area is, the treatments you want to grow and how many branches you have. You pay a monthly management fee for our work, plus a separate ad budget paid directly to Google and Meta, which you control. Your free clinic audit ends with a recommended plan and a clear quote, before you commit to anything."
           }
         },
         {
@@ -917,7 +910,7 @@ Notes:
 
 ## Part D. Check before publishing
 
-- [ ] **Pricing (Section 12 and FAQ 3).** Confirm the ranges match what Rankyaan charges, or remove them in both places.
+- [x] **Pricing.** Decided: no prices on the page. If prices are added later, update Section 12 and FAQ 3 together.
 - [ ] **Process claims (Section 8).** Confirm the team will (a) check current posts against the NDC advisory in every audit, (b) call the clinic as a patient would, and (c) get the client's approval on every treatment page. Edit the text if any of these won't happen.
 - [ ] **Testimonials (Section 11).** Real quotes with written permission, or hide the section.
 - [ ] **Dental reviewer (Section 18).** Ask a practising dentist to review the compliance section and FAQ, and add their name, qualification and registration number. This is the strongest trust signal you can add for a healthcare-adjacent page.
