@@ -373,29 +373,41 @@ Our approach is the same in every industry: be found for the searches people mak
 
 ### Section 11. Testimonials
 
-## What clinic owners say about working with Rankyaan
+## What our clients say about working with Rankyaan
 
-**Design:** Testimonial cards with photo, name, qualification, clinic, city and a link to the clinic's website or Google profile. Hide this whole section until at least two real testimonials are in.
+Different industries, same approach: be found when buyers are ready, and measure enquiries, not likes.
 
-**Important:** The four quotes below are templates, not testimonials. Replace every bracket with a real client's own words and numbers, with their written permission, or delete the card. Do not publish invented quotes. The reasons are in the notes after Part E.
+**Design:** Three testimonial cards: client logo, the person's photo, name, designation, company and a "Verify on Google" link where there is one. Under each quote, a small result chip (for example "106% more leads"). Do not publish a card until that client has approved its wording in writing (a WhatsApp reply is enough).
 
-> "In [X] months our clinic went from [not showing on Google Maps] to [the top three for 'dentist near me' in [locality]]. Most new patients now say they found us on Google, and the monthly report shows exactly how many calls came from where."
+**Important:** These are drafts written from each client's documented results, for the client to approve, edit or reject. They are not to be published as-is. Fill in the real person's name and designation only after they agree.
+
+> "We were already spending on Instagram and Facebook ads, but our leads were expensive and inconsistent. Rankyaan rebuilt our campaigns around real photos of our finished projects. Our leads went up 106%, our cost per lead came down, and we didn't increase our ad budget at all."
 >
-> **Dr. [Full name]**, [BDS / MDS, specialty] · [Clinic name], [Locality, City]
-
-> "We wanted more implant cases, not more cleaning appointments. Rankyaan built pages and ads just for implants and set up WhatsApp follow-ups. In [X] months, implant consultations went from [A] to [B] a month."
+> **[Full name]**, [Designation] · TASA, home interiors
 >
-> **Dr. [Full name]**, [Implantologist / Prosthodontist] · [Clinic name], [City]
+> Result chip: 106% more leads · same ad spend
 
-> "After the NDC advisory, we were worried about our Instagram page. Rankyaan reviewed every post, took down what was risky and replaced it with content we're proud of. [What happened to enquiries, in their words]."
+> "We wanted students and parents comparing engineering colleges in Bangalore to find us first. Today RNSIT ranks #1 on Google for 'top engineering colleges in bangalore', and in peak admission season Rankyaan's Google and Meta campaigns brought us three times more qualified enquiries."
 >
-> **Dr. [Full name]**, [Qualification] · [Clinic name], [City]
-
-> "Each of our [N] branches now has its own Google profile and page, and one report tells us which branch is getting which enquiries. [Specific result]."
+> **[Full name]**, [Designation] · RNS Institute of Technology, Bengaluru
 >
-> **Dr. [Full name]**, [Role, e.g. Founder] · [Clinic chain name], [City]
+> Result chip: #1 on Google · 3x admission enquiries
 
-**SEO:** Do not add Review or AggregateRating schema for these. Google does not show star ratings for reviews a business publishes about itself, so it adds risk and no benefit.
+> "When we started with Rankyaan, we had almost no presence online. Now Naveen Tile ranks #1 on Google for 'top tiles company', and Google Ads brings us enquiries from buyers outside India. We can check both results ourselves on Google any day."
+>
+> **[Full name]**, [Designation] · Naveen Tile
+>
+> Result chip: #1 on Google · international leads
+
+**WhatsApp message to send each client with their draft:**
+
+> Hi [Name], Shreyas from Rankyaan. We're adding client stories to our website, and I've drafted a few lines based on our results together (below). Please change anything you like, or tell me if you'd rather not be included. If it's OK, may we publish it with your name, designation and [company]?
+>
+> [Paste the draft]
+
+**For later, when the first dental clients agree:** Use the same pattern: the clinic's problem before, one specific number after, and the dentist's name, qualification, clinic and city. One dental testimonial with a real number will do more for this page than anything else in this section.
+
+**SEO:** Do not add Review or AggregateRating schema for these. Google does not show star ratings for reviews a business publishes about itself.
 
 ---
 
@@ -912,7 +924,7 @@ Notes:
 
 - [x] **Pricing.** Decided: no prices on the page. If prices are added later, update Section 12 and FAQ 3 together.
 - [ ] **Process claims (Section 8).** Confirm the team will (a) check current posts against the NDC advisory in every audit, (b) call the clinic as a patient would, and (c) get the client's approval on every treatment page. Edit the text if any of these won't happen.
-- [ ] **Testimonials (Section 11).** Real quotes with written permission, or hide the section.
+- [ ] **Testimonials (Section 11).** Send each client their draft. Publish only the ones approved in writing, with the real name and designation filled in. If none are approved yet, hide the section.
 - [ ] **Dental reviewer (Section 18).** Ask a practising dentist to review the compliance section and FAQ, and add their name, qualification and registration number. This is the strongest trust signal you can add for a healthcare-adjacent page.
 - [ ] **Dental case study (Section 10).** Add the first one as soon as a client agrees.
 - [ ] **Directories named in the copy.** Practo, Justdial and Lybrate are named as examples. Keep them only if the team actually manages listings there.
