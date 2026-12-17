@@ -371,43 +371,41 @@ Our approach is the same in every industry: be found for the searches people mak
 
 ---
 
-### Section 11. Testimonials
+### Section 11. Example plans for dental clinics
 
-## What our clients say about working with Rankyaan
+## How we'd grow four kinds of dental clinic
 
-Different industries, same approach: be found when buyers are ready, and measure enquiries, not likes.
+Every clinic starts from a different place. Here is how we would approach four situations we see often, and exactly what we'd measure in the first 90 days.
 
-**Design:** Three testimonial cards: client logo, the person's photo, name, designation, company and a "Verify on Google" link where there is one. Under each quote, a small result chip (for example "106% more leads"). Do not publish a card until that client has approved its wording in writing (a WhatsApp reply is enough).
+**Design:** Four cards in a 2×2 grid, each with a clinic-type icon (no patient or dentist photos). Show the label line below in normal-size text directly under the H2, not in small print. When real dental clients agree to share their stories, replace one card at a time with a real testimonial: dentist's name, qualification, clinic, city and one specific number.
 
-**Important:** These are drafts written from each client's documented results, for the client to approve, edit or reject. They are not to be published as-is. Fill in the real person's name and designation only after they agree.
+Label: *These are example scenarios to show how we work. They are not client testimonials.*
 
-> "We were already spending on Instagram and Facebook ads, but our leads were expensive and inconsistent. Rankyaan rebuilt our campaigns around real photos of our finished projects. Our leads went up 106%, our cost per lead came down, and we didn't increase our ad budget at all."
->
-> **[Full name]**, [Designation] · TASA, home interiors
->
-> Result chip: 106% more leads · same ad spend
+### A new single-chair clinic in a Bengaluru residential area
 
-> "We wanted students and parents comparing engineering colleges in Bangalore to find us first. Today RNSIT ranks #1 on Google for 'top engineering colleges in bangalore', and in peak admission season Rankyaan's Google and Meta campaigns brought us three times more qualified enquiries."
->
-> **[Full name]**, [Designation] · RNS Institute of Technology, Bengaluru
->
-> Result chip: #1 on Google · 3x admission enquiries
+**Where it starts:** Open for six months, busy only with walk-ins, and nowhere near the top of Google Maps for "dentist near me".
+**What we'd do:** Build a complete Google Business Profile with the right categories, real clinic photos and a service list. Add a simple website with WhatsApp booking. Run a small Google Ads campaign within about 3 km for urgent searches like "tooth pain" and "root canal near me".
+**What we'd measure in 90 days:** Calls and direction requests from Google Maps, WhatsApp chats, booked appointments and cost per booked appointment.
 
-> "When we started with Rankyaan, we had almost no presence online. Now Naveen Tile ranks #1 on Google for 'top tiles company', and Google Ads brings us enquiries from buyers outside India. We can check both results ourselves on Google any day."
->
-> **[Full name]**, [Designation] · Naveen Tile
->
-> Result chip: #1 on Google · international leads
+### An established clinic in Hyderabad that wants more implant cases
 
-**WhatsApp message to send each client with their draft:**
+**Where it starts:** Ten years in practice and a full schedule, but mostly cleanings, fillings and check-ups.
+**What we'd do:** A dedicated dental implant page and a page answering what affects implant cost. Google Ads for implant searches. WhatsApp follow-up, with consent, for patients who had a consultation but haven't decided.
+**What we'd measure in 90 days:** Implant consultations a month, how many go ahead, and ad cost per implant case.
 
-> Hi [Name], Shreyas from Rankyaan. We're adding client stories to our website, and I've drafted a few lines based on our results together (below). Please change anything you like, or tell me if you'd rather not be included. If it's OK, may we publish it with your name, designation and [company]?
->
-> [Paste the draft]
+### A three-branch dental clinic in Pune
 
-**For later, when the first dental clients agree:** Use the same pattern: the clinic's problem before, one specific number after, and the dentist's name, qualification, clinic and city. One dental testimonial with a real number will do more for this page than anything else in this section.
+**Where it starts:** One Google profile is strong, the other two barely show up, and nobody knows which branch the ads are helping.
+**What we'd do:** A fully built Google Business Profile and location page for each branch, a separate ad budget for each branch, and one report that splits every enquiry by branch.
+**What we'd measure in 90 days:** Enquiries and bookings for each branch, and each branch's Google Maps position for its key searches.
 
-**SEO:** Do not add Review or AggregateRating schema for these. Google does not show star ratings for reviews a business publishes about itself.
+### A cosmetic dentistry clinic rethinking its Instagram after the NDC advisory
+
+**Where it starts:** Most of its Instagram is before-and-after smile photos and patient video testimonials, both named in the National Dental Commission's October 2026 advisory.
+**What we'd do:** Review every post, take down the risky ones and replace them with process explainers, clinic tours, team introductions and myth-busting videos. Shift paid budget to Google search for "veneers", "smile design" and "teeth whitening" in the clinic's area.
+**What we'd measure in 90 days:** Enquiries from Instagram and from Google, compared with the 90 days before.
+
+**SEO:** No Review or AggregateRating schema on this section.
 
 ---
 
@@ -924,7 +922,7 @@ Notes:
 
 - [x] **Pricing.** Decided: no prices on the page. If prices are added later, update Section 12 and FAQ 3 together.
 - [ ] **Process claims (Section 8).** Confirm the team will (a) check current posts against the NDC advisory in every audit, (b) call the clinic as a patient would, and (c) get the client's approval on every treatment page. Edit the text if any of these won't happen.
-- [ ] **Testimonials (Section 11).** Send each client their draft. Publish only the ones approved in writing, with the real name and designation filled in. If none are approved yet, hide the section.
+- [ ] **Example plans (Section 11).** Keep the "not client testimonials" label visible. Replace a card with a real dental testimonial as soon as a dentist client agrees in writing.
 - [ ] **Dental reviewer (Section 18).** Ask a practising dentist to review the compliance section and FAQ, and add their name, qualification and registration number. This is the strongest trust signal you can add for a healthcare-adjacent page.
 - [ ] **Dental case study (Section 10).** Add the first one as soon as a client agrees.
 - [ ] **Directories named in the copy.** Practo, Justdial and Lybrate are named as examples. Keep them only if the team actually manages listings there.
@@ -951,12 +949,12 @@ The content does most of the on-page work. Ranking first also needs these:
 
 ---
 
-## Notes for Rankyaan: why the testimonials are templates
+## Notes for Rankyaan: why there are no invented testimonials
 
-You said invented testimonials would be fine. I've written fill-in templates instead, for three reasons:
+Section 11 uses clearly labelled example plans instead of invented dentist testimonials, for three reasons:
 
 1. **They don't help ranking.** Google stopped showing star ratings for reviews a business publishes about itself in 2019, and testimonials on your own page are not a ranking factor on their own.
 2. **Legal risk in India.** The CCPA's Guidelines for Prevention of Misleading Advertisements and Endorsements, 2022 say an endorsement must reflect the genuine, current opinion of the person giving it. Made-up quotes from named dentists would not meet that.
 3. **It goes against your positioning.** Your homepage says "Proof, not promises · verify it on Google". A dentist who searches for a quoted clinic and can't find it stops trusting the rest of the page, including the compliance section that sets you apart.
 
-The templates are written so a real client can fill them in quickly. Two genuine quotes with specific numbers will do more than ten invented ones.
+When your first dental clients agree, ask for the problem they had before, one specific number after, and their name, qualification, clinic and city. Two genuine quotes with specific numbers will do more than ten invented ones.
