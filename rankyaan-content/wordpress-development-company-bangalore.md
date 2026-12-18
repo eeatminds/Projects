@@ -36,6 +36,7 @@ Page content for rankyaan.com. The design agent builds the layout; the copy belo
 4. Use real screenshots of naveentile.com and rnsit.ac.in for the portfolio cards. File names: `naveen-tile-wordpress-website.webp`, `rnsit-wordpress-website.webp`. Width and height set on every image, WebP, lazy-loaded below the fold.
 5. Hero image alt text: `WordPress development company in Bangalore: Rankyaan team at the Kalyan Nagar office` (only if the image is a real team or office photo; otherwise use a plain description of what is in the image).
 6. Match the look and voice of `/web-development-company-bangalore/`. Same CTA form, WhatsApp link, NAP block and footer.
+7. Only the hero has an eyebrow. Don't add small labels above other section headings; they would only repeat the H2.
 
 ### Internal links
 
@@ -95,8 +96,6 @@ Your site is planned with the same team that runs our SEO and Google Ads, so it'
 ---
 
 ### S2 · Portfolio
-
-**Eyebrow:** Our WordPress work
 
 **H2:** WordPress websites we built that rank #1 on Google
 
@@ -160,8 +159,6 @@ Rankyaan is a WordPress web development company in Bangalore where the developer
 ---
 
 ### S4 · Services
-
-**Eyebrow:** Services
 
 **H2:** WordPress development services in Bangalore
 
@@ -315,8 +312,6 @@ A ₹5,000 WordPress website usually means a pirated theme, a dozen plugins and 
 
 ### S10 · Process
 
-**Eyebrow:** How we work
-
 **H2:** How we build your WordPress website, step by step
 
 Seven steps, with something for you to review at the end of each one.
@@ -469,8 +464,6 @@ All three can work. The right one depends on the size of the site and how much i
 
 ### S16 · The expert
 
-**Eyebrow:** The expert
-
 **H2:** Meet the expert who leads your WordPress project
 
 **Name line:** Shreyas V Patil, Founder & CEO of Rankyaan
@@ -492,8 +485,6 @@ Shreyas has more than 10 years of experience in websites, SEO and digital market
 ---
 
 ### S18 · How to choose
-
-**Eyebrow:** Buyer's guide
 
 **H2:** How to choose a WordPress development company in Bangalore
 
@@ -535,8 +526,6 @@ Most projects run over video calls and WhatsApp, and you're welcome to meet us a
 ---
 
 ### S20 · FAQs
-
-**Eyebrow:** FAQs
 
 **H2:** Questions about WordPress development in Bangalore
 
