@@ -1,0 +1,120 @@
+# ---- e-idpa.com SEO redirects (301) ----
+# Paste ABOVE the "# BEGIN WordPress" line in /public_html/.htaccess
+# (or import data/redirects.csv into the free "Redirection" plugin instead - do NOT do both).
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Old WooCommerce shop page id
+RewriteCond %{QUERY_STRING} ^page_id=10$
+RewriteRule ^$ https://e-idpa.com/pricing/? [R=301,L]
+
+# Old URL now 404 but still shows in Google
+RewriteRule ^idp-renewal-in-india/?$ https://e-idpa.com/blog/idp-renewal-in-india/ [R=301,L,NC]
+# Old URL now 404 but still shows in Google
+RewriteRule ^what-is-idp-license/?$ https://e-idpa.com/why-do-i-need-an-idp/ [R=301,L,NC]
+# Old URL now 404 but still shows in Google
+RewriteRule ^international-driving-license-dubai-for-indians/?$ https://e-idpa.com/blog/international-driving-license-dubai-for-indians/ [R=301,L,NC]
+# Old URL now 404 but still shows in Google
+RewriteRule ^international-driving-license-price-registration/?$ https://e-idpa.com/blog/international-driving-license-price-registration/ [R=301,L,NC]
+# Replaced by the new India hub
+RewriteRule ^apply-international-driving-license-online/?$ https://e-idpa.com/international-driving-license-india/ [R=301,L,NC]
+# Moved into the new UK hub
+RewriteRule ^travel-guides/international-driver-permit-uk-everything-you-need-to-know-before-driving/?$ https://e-idpa.com/international-driving-permit-uk/ [R=301,L,NC]
+# Duplicate tag archive
+RewriteRule ^tag/international-driver-permit-uk/?$ https://e-idpa.com/international-driving-permit-uk/ [R=301,L,NC]
+# Duplicate tag archive
+RewriteRule ^tag/international-drivers-permit-uk/?$ https://e-idpa.com/international-driving-permit-uk/ [R=301,L,NC]
+# Duplicate tag archive
+RewriteRule ^tag/uk-international-driver-permit/?$ https://e-idpa.com/international-driving-permit-uk/ [R=301,L,NC]
+# Thin tag archive
+RewriteRule ^tag/international-driving-permit/?$ https://e-idpa.com/why-do-i-need-an-idp/ [R=301,L,NC]
+# Thin tag archive
+RewriteRule ^tag/international-driving-permit-travel-guide/?$ https://e-idpa.com/guides/ [R=301,L,NC]
+# Thin tag archive
+RewriteRule ^tag/e-idpa/?$ https://e-idpa.com/ [R=301,L,NC]
+# Merge: same intent
+RewriteRule ^blog/what-is-idp-license/?$ https://e-idpa.com/why-do-i-need-an-idp/ [R=301,L,NC]
+# Merge: same intent
+RewriteRule ^blog/rent-a-car-without-international-driving-permit/?$ https://e-idpa.com/blog/can-i-rent-a-car-without-an-idp-everything-you-need-to-know-before-renting-abroad/ [R=301,L,NC]
+# Merge: same intent
+RewriteRule ^blog/do-i-need-an-idp-to-drive-in-usa/?$ https://e-idpa.com/united-states-permit/ [R=301,L,NC]
+# Merge: same intent
+RewriteRule ^blog/international-driving-permit-in-the-philippines-what-visitors-and-residents-need/?$ https://e-idpa.com/philippines-permit/ [R=301,L,NC]
+# Merge: same intent
+RewriteRule ^blog/international-driving-permit-uae-complete-travel-guide/?$ https://e-idpa.com/united-arab-emirates-permit/ [R=301,L,NC]
+# Year removed from the URL
+RewriteRule ^blog/best-countries-to-self-drive-as-a-tourist-in-2026/?$ https://e-idpa.com/blog/best-countries-to-self-drive/ [R=301,L,NC]
+# Year removed from the URL
+RewriteRule ^blog/what-happens-if-you-drive-without-an-idp-2026/?$ https://e-idpa.com/blog/what-happens-if-you-drive-without-an-idp/ [R=301,L,NC]
+# Duplicate page
+RewriteRule ^eswatini-permit-2/?$ https://e-idpa.com/eswatini-permit/ [R=301,L,NC]
+# Broken WooCommerce shop page (canonical points to ?page_id=10)
+RewriteRule ^shop/?$ https://e-idpa.com/pricing/ [R=301,L,NC]
+# Empty product category archive
+RewriteRule ^product-category/uncategorized/?$ https://e-idpa.com/pricing/ [R=301,L,NC]
+# Thin archive of a single item
+RewriteRule ^3d-flip-book/?$ https://e-idpa.com/3d-flip-book/international-driving-permit-sample/ [R=301,L,NC]
+# Do this only AFTER /countries/ has the crawlable A-Z country list  >>> ENABLE LATER: remove the "#" at the start of the next line when the condition is met
+# RewriteRule ^sitemap/?$ https://e-idpa.com/countries/ [R=301,L,NC]
+# Author archive exposes a login name. Do this after changing the author slug  >>> ENABLE LATER: remove the "#" at the start of the next line when the condition is met
+# RewriteRule ^author/barry-growthtrip-com/?$ https://e-idpa.com/about-us/ [R=301,L,NC]
+# Country slug fixed to match how people search
+RewriteRule ^viet-nam-permit/?$ https://e-idpa.com/vietnam-permit/ [R=301,L,NC]
+# Country slug fixed to match how people search
+RewriteRule ^korea-republic-of-korea-permit/?$ https://e-idpa.com/south-korea-permit/ [R=301,L,NC]
+# Country slug fixed to match how people search
+RewriteRule ^brunei-darussalam-permit/?$ https://e-idpa.com/brunei-permit/ [R=301,L,NC]
+# Country slug fixed to match how people search
+RewriteRule ^cura-ao-permit/?$ https://e-idpa.com/curacao-permit/ [R=301,L,NC]
+# Country slug fixed to match how people search
+RewriteRule ^congo-democratic-republic-of-the-permit/?$ https://e-idpa.com/dr-congo-permit/ [R=301,L,NC]
+# Country slug fixed to match how people search
+RewriteRule ^lao-people-s-democratic-republic-permit/?$ https://e-idpa.com/laos-permit/ [R=301,L,NC]
+# Country slug fixed to match how people search
+RewriteRule ^palestine-state-of-permit/?$ https://e-idpa.com/palestine-permit/ [R=301,L,NC]
+# Country slug fixed to match how people search
+RewriteRule ^russian-federation-permit/?$ https://e-idpa.com/russia-permit/ [R=301,L,NC]
+# Country slug fixed to match how people search
+RewriteRule ^r-union-permit/?$ https://e-idpa.com/reunion-permit/ [R=301,L,NC]
+# Country slug fixed to match how people search
+RewriteRule ^saint-barth-lemy-permit/?$ https://e-idpa.com/saint-barthelemy-permit/ [R=301,L,NC]
+# Country slug fixed to match how people search
+RewriteRule ^surin-permit/?$ https://e-idpa.com/suriname-permit/ [R=301,L,NC]
+# Country slug fixed to match how people search
+RewriteRule ^syrian-arab-republic-permit/?$ https://e-idpa.com/syria-permit/ [R=301,L,NC]
+# Country slug fixed to match how people search
+RewriteRule ^tanzania-united-republic-of-permit/?$ https://e-idpa.com/tanzania-permit/ [R=301,L,NC]
+# Country page removed (no road network / no demand)
+RewriteRule ^antarctica-permit/?$ https://e-idpa.com/countries/ [R=301,L,NC]
+# Country page removed (no road network / no demand)
+RewriteRule ^bouvet-island-permit/?$ https://e-idpa.com/countries/ [R=301,L,NC]
+# Country page removed (no road network / no demand)
+RewriteRule ^french-southern-territories-permit/?$ https://e-idpa.com/countries/ [R=301,L,NC]
+# Country page removed (no road network / no demand)
+RewriteRule ^heard-island-and-mcdonald-islands-permit/?$ https://e-idpa.com/countries/ [R=301,L,NC]
+# Country page removed (no road network / no demand)
+RewriteRule ^british-indian-ocean-territory-permit/?$ https://e-idpa.com/countries/ [R=301,L,NC]
+# Country page removed (no road network / no demand)
+RewriteRule ^pitcairn-permit/?$ https://e-idpa.com/countries/ [R=301,L,NC]
+# Country page removed (no road network / no demand)
+RewriteRule ^south-georgia-and-the-south-sandwich-islands-permit/?$ https://e-idpa.com/countries/ [R=301,L,NC]
+# Country page removed (no road network / no demand)
+RewriteRule ^united-states-minor-outlying-islands-permit/?$ https://e-idpa.com/countries/ [R=301,L,NC]
+# ---- Moves into the new hubs and tools (Chapter 15, section 4.1) ----
+# Each line stays switched off until its new page is live. Enable one line at a time.
+# Moved into the Canada hub. Do this only on the day the Canada hub goes live  >>> ENABLE LATER: remove the "#" at the start of the next line when the condition is met
+# RewriteRule ^blog/how-to-get-an-idp-in-canada/?$ https://e-idpa.com/international-driving-permit-canada/ [R=301,L,NC]
+# Moved into the Singapore hub. Do this only on the day the Singapore hub goes live  >>> ENABLE LATER: remove the "#" at the start of the next line when the condition is met
+# RewriteRule ^blog/international-driving-license-singapore/?$ https://e-idpa.com/international-driving-permit-singapore/ [R=301,L,NC]
+# Moved into the Philippines hub. Do this only on the day the Philippines hub goes live  >>> ENABLE LATER: remove the "#" at the start of the next line when the condition is met
+# RewriteRule ^blog/how-to-get-an-idp-in-the-philippines/?$ https://e-idpa.com/international-driving-permit-philippines/ [R=301,L,NC]
+# Moved into the pillar /how-to-get-an-idp/. Do this only on the day the pillar /how-to-get-an-idp/ goes live  >>> ENABLE LATER: remove the "#" at the start of the next line when the condition is met
+# RewriteRule ^travel-guides/how-to-apply-for-an-international-driving-permit-complete-guide/?$ https://e-idpa.com/how-to-get-an-idp/ [R=301,L,NC]
+# Moved into the IDP checker. Do this only on the day the IDP checker goes live  >>> ENABLE LATER: remove the "#" at the start of the next line when the condition is met
+# RewriteRule ^travel-guides/international-driving-permit-complete-guide-for-driving-abroad/?$ https://e-idpa.com/idp-checker/ [R=301,L,NC]
+# Moved into the USA hub. Do this only on the day the USA hub goes live  >>> ENABLE LATER: remove the "#" at the start of the next line when the condition is met
+# RewriteRule ^blog/how-to-get-idp-in-usa/?$ https://e-idpa.com/international-driving-permit-usa/ [R=301,L,NC]
+# Moved into the South Africa hub. Do this only on the day the South Africa hub goes live  >>> ENABLE LATER: remove the "#" at the start of the next line when the condition is met
+# RewriteRule ^blog/idp-in-south-africa/?$ https://e-idpa.com/international-driving-permit-south-africa/ [R=301,L,NC]
+</IfModule>
+# ---- end e-idpa.com SEO redirects ----

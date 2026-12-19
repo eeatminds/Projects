@@ -1,0 +1,54 @@
+source,target,regex,code,reason
+/idp-renewal-in-india/,/blog/idp-renewal-in-india/,0,301,Old URL now 404 but still shows in Google
+/what-is-idp-license/,/why-do-i-need-an-idp/,0,301,Old URL now 404 but still shows in Google
+/international-driving-license-dubai-for-indians/,/blog/international-driving-license-dubai-for-indians/,0,301,Old URL now 404 but still shows in Google
+/international-driving-license-price-registration/,/blog/international-driving-license-price-registration/,0,301,Old URL now 404 but still shows in Google
+/apply-international-driving-license-online/,/international-driving-license-india/,0,301,Replaced by the new India hub
+/travel-guides/international-driver-permit-uk-everything-you-need-to-know-before-driving/,/international-driving-permit-uk/,0,301,Moved into the new UK hub
+/tag/international-driver-permit-uk/,/international-driving-permit-uk/,0,301,Duplicate tag archive
+/tag/international-drivers-permit-uk/,/international-driving-permit-uk/,0,301,Duplicate tag archive
+/tag/uk-international-driver-permit/,/international-driving-permit-uk/,0,301,Duplicate tag archive
+/tag/international-driving-permit/,/why-do-i-need-an-idp/,0,301,Thin tag archive
+/tag/international-driving-permit-travel-guide/,/guides/,0,301,Thin tag archive
+/tag/e-idpa/,/,0,301,Thin tag archive
+/blog/what-is-idp-license/,/why-do-i-need-an-idp/,0,301,Merge: same intent
+/blog/rent-a-car-without-international-driving-permit/,/blog/can-i-rent-a-car-without-an-idp-everything-you-need-to-know-before-renting-abroad/,0,301,Merge: same intent
+/blog/do-i-need-an-idp-to-drive-in-usa/,/united-states-permit/,0,301,Merge: same intent
+/blog/international-driving-permit-in-the-philippines-what-visitors-and-residents-need/,/philippines-permit/,0,301,Merge: same intent
+/blog/international-driving-permit-uae-complete-travel-guide/,/united-arab-emirates-permit/,0,301,Merge: same intent
+/blog/best-countries-to-self-drive-as-a-tourist-in-2026/,/blog/best-countries-to-self-drive/,0,301,Year removed from the URL
+/blog/what-happens-if-you-drive-without-an-idp-2026/,/blog/what-happens-if-you-drive-without-an-idp/,0,301,Year removed from the URL
+/eswatini-permit-2/,/eswatini-permit/,0,301,Duplicate page
+/shop/,/pricing/,0,301,Broken WooCommerce shop page (canonical points to ?page_id=10)
+/product-category/uncategorized/,/pricing/,0,301,Empty product category archive
+/3d-flip-book/,/3d-flip-book/international-driving-permit-sample/,0,301,Thin archive of a single item
+/sitemap/,/countries/,0,301,Do this only AFTER /countries/ has the crawlable A-Z country list
+/author/barry-growthtrip-com/,/about-us/,0,301,Author archive exposes a login name. Do this after changing the author slug
+/viet-nam-permit/,/vietnam-permit/,0,301,Country slug fixed to match how people search
+/korea-republic-of-korea-permit/,/south-korea-permit/,0,301,Country slug fixed to match how people search
+/brunei-darussalam-permit/,/brunei-permit/,0,301,Country slug fixed to match how people search
+/cura-ao-permit/,/curacao-permit/,0,301,Country slug fixed to match how people search
+/congo-democratic-republic-of-the-permit/,/dr-congo-permit/,0,301,Country slug fixed to match how people search
+/lao-people-s-democratic-republic-permit/,/laos-permit/,0,301,Country slug fixed to match how people search
+/palestine-state-of-permit/,/palestine-permit/,0,301,Country slug fixed to match how people search
+/russian-federation-permit/,/russia-permit/,0,301,Country slug fixed to match how people search
+/r-union-permit/,/reunion-permit/,0,301,Country slug fixed to match how people search
+/saint-barth-lemy-permit/,/saint-barthelemy-permit/,0,301,Country slug fixed to match how people search
+/surin-permit/,/suriname-permit/,0,301,Country slug fixed to match how people search
+/syrian-arab-republic-permit/,/syria-permit/,0,301,Country slug fixed to match how people search
+/tanzania-united-republic-of-permit/,/tanzania-permit/,0,301,Country slug fixed to match how people search
+/antarctica-permit/,/countries/,0,301,Country page removed (no road network / no demand)
+/bouvet-island-permit/,/countries/,0,301,Country page removed (no road network / no demand)
+/french-southern-territories-permit/,/countries/,0,301,Country page removed (no road network / no demand)
+/heard-island-and-mcdonald-islands-permit/,/countries/,0,301,Country page removed (no road network / no demand)
+/british-indian-ocean-territory-permit/,/countries/,0,301,Country page removed (no road network / no demand)
+/pitcairn-permit/,/countries/,0,301,Country page removed (no road network / no demand)
+/south-georgia-and-the-south-sandwich-islands-permit/,/countries/,0,301,Country page removed (no road network / no demand)
+/united-states-minor-outlying-islands-permit/,/countries/,0,301,Country page removed (no road network / no demand)
+/blog/how-to-get-an-idp-in-canada/,/international-driving-permit-canada/,0,301,Moved into the Canada hub (file 15). Do this only on the day the Canada hub goes live
+/blog/international-driving-license-singapore/,/international-driving-permit-singapore/,0,301,Moved into the Singapore hub (file 15). Do this only on the day the Singapore hub goes live
+/blog/how-to-get-an-idp-in-the-philippines/,/international-driving-permit-philippines/,0,301,Moved into the Philippines hub (file 15). Do this only on the day the Philippines hub goes live
+/travel-guides/how-to-apply-for-an-international-driving-permit-complete-guide/,/how-to-get-an-idp/,0,301,Moved into the pillar /how-to-get-an-idp/ (file 15). Do this only on the day the pillar /how-to-get-an-idp/ goes live
+/travel-guides/international-driving-permit-complete-guide-for-driving-abroad/,/idp-checker/,0,301,Moved into the IDP checker (file 15). Do this only on the day the IDP checker goes live
+/blog/how-to-get-idp-in-usa/,/international-driving-permit-usa/,0,301,Moved into the USA hub (file 15). Do this only on the day the USA hub goes live
+/blog/idp-in-south-africa/,/international-driving-permit-south-africa/,0,301,Moved into the South Africa hub (file 15). Do this only on the day the South Africa hub goes live

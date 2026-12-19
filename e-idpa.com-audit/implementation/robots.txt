@@ -1,0 +1,29 @@
+# robots.txt for https://e-idpa.com
+# Replace the whole current file with this one: Yoast SEO → Tools → File editor → robots.txt
+# (or /public_html/robots.txt in SiteGround File Manager).
+
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+# WooCommerce and account pages (already noindex; this stops wasted crawling)
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /my-account/
+Disallow: /*?add-to-cart=
+Disallow: /*&add-to-cart=
+
+# Internal search and parameter URLs
+Disallow: /?s=
+Disallow: /*?s=
+Disallow: /search/
+Disallow: /*?orderby=
+Disallow: /*?filter_
+
+# Private documents folder
+Disallow: /wp-content/themes/IDA/documents/
+
+# AI search crawlers are allowed on purpose (visibility in ChatGPT, Perplexity, Claude, Gemini).
+# Do not block GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot or Google-Extended.
+
+Sitemap: https://e-idpa.com/sitemap_index.xml

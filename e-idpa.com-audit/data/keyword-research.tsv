@@ -1,0 +1,107 @@
+market	keyword	volume	kd	intent_note
+IN	international driving license	8100	34	head
+IN	international driving permit	8100	43	head
+IN	international driving license india	6600	24	head
+IN	international driving permit india	1900	27	head
+IN	international driving license price	1300	17	transactional
+IN	international driving license online	1000	-	transactional
+IN	how to get international driving license in india	1000	15	informational
+IN	international driving license apply online	880	-	transactional
+IN	idp online	880	32	transactional
+IN	international driving license bangalore	590	35	local
+IN	international driving license mumbai	590	33	local
+IN	international driving license delhi	590	28	local
+IN	international driving license kerala	590	24	local
+IN	international driving license dubai	480	23	info
+IN	international driving license hyderabad	390	23	local
+IN	international driving license validity	390	30	info
+IN	international driving licence	320	-	head-variant
+IN	parivahan international driving license	260	21	navigational
+IN	indian driving license valid in which countries	260	-	info
+IN	international driving license chennai	260	24	local
+IN	international driving license fees	210	25	transactional
+IN	international driving license renewal	170	-	info
+IN	international driving license pune	140	16	local
+IN	can i drive in uk with indian license	140	-	bridge IN-UK
+UK	international driving permit	22200	57	head
+UK	international driving license	9900	27	head
+UK	international driving permit uk	4400	16	head
+UK	international driving licence	2900	53	head
+UK	idp uk	1300	52	head
+UK	international driving permit 1949	1000	56	info
+UK	international driving permit paypoint	880	27	navigational(competitor)
+UK	international driving permit japan	880	12	destination
+UK	do i need an international driving permit	720	31	info
+UK	international driving permit thailand	720	34	destination
+UK	international driving permit near me	590	42	local/transactional
+UK	international driving permit post office	480	31	navigational(competitor)
+UK	international driving permit usa	480	64	destination
+UK	international driving permit online	390	52	transactional
+UK	international drivers licence uk	320	36	head-variant
+UK	international driving permit cost	260	47	transactional
+UK	international driving permit australia	140	16	destination
+UK	can i drive in uk with indian license	140	22	bridge IN-UK
+UK	international driving permit dubai	110	11	destination
+US	international driving permit	60500	77	head
+US	international driving permit online	720	60	transactional
+AE	international driving permit	590	36	head
+US	how to get an international driving permit	6600	49	info (source market: USA)
+US	international driving permit japan	1900	51	destination
+US	international driving permit italy	1900	43	destination
+US	international driving permit spain	480	18	destination
+AU	international driving permit	9900	41	head (source market: Australia)
+AU	international driving license	1300	38	head
+AU	international driving permit australia	1000	39	source market hub
+CA	international driving permit	8100	43	head (source market: Canada)
+CA	international driving license	1600	32	head
+CA	international driving permit canada	1300	30	source market hub
+AE	international driving license dubai	5400	19	source market hub (UAE residents)
+AE	international driving license	1900	-	head
+AE	international driving permit dubai	30	21	head-variant
+PH	international driving permit philippines	1900	30	source market hub
+PH	international driving permit	480	27	head
+PH	international driving license	320	-	head
+SG	international driving permit	6600	46	head (source market: Singapore)
+SG	international driving license	2900	-	head
+SG	international driving permit singapore	1000	28	source market hub
+NZ	international driving permit	1600	23	head (source market: New Zealand)
+NZ	international driving permit nz	480	22	source market hub
+ZA	international driving permit south africa	480	24	source market hub
+ZA	international driving permit	320	20	head
+ZA	international drivers licence	110	-	head-variant
+IE	international driving permit	590	16	head (source market: Ireland)
+IE	international driving permit ireland	390	35	source market hub
+MY	international driving license malaysia	8100	30	source market hub
+MY	international driving permit	720	64	head
+NG	international driving license	260	-	head (source market: Nigeria)
+NG	international driving permit	170	-	head
+PK	international driving license pakistan	4400	34	source market hub
+PK	international driving license	1300	-	head
+SA	international driving license	880	-	head (source market: Saudi Arabia)
+IN	international driving license for usa	390	-	corridor IN-US
+IN	international driving license for uk	320	-	corridor IN-UK
+IN	indian driving license valid in usa	210	-	corridor IN-US
+IN	can i drive in thailand with indian license	210	-	corridor IN-TH (seasonal)
+IN	can i drive in usa with indian license	170	20	corridor IN-US
+IN	can i drive in dubai with indian license	170	13	corridor IN-AE
+IN	international driving license for europe	90	-	corridor IN-EU
+IN	indian driving license valid in australia	40	-	corridor IN-AU
+IN	international driving license for australia	40	-	corridor IN-AU
+IN	international driving license for canada	40	-	corridor IN-CA
+IN	indian driving license valid in europe	30	-	corridor IN-EU
+IN	indian driving license in germany	30	-	corridor IN-DE
+IN	international driving license status	30	-	info
+UK	can i drive in usa with uk licence	320	25	corridor UK-US
+UK	international driving permit 1968	260	48	info
+UK	how long does an international driving permit last	210	36	info
+UK	do i need an international driving permit for italy	140	19	corridor UK-EU
+UK	do i need an international driving permit for spain	110	-	corridor UK-EU
+UK	do i need an international driving permit for france	90	-	corridor UK-EU
+UK	international driving permit greece	50	-	corridor UK-EU
+UK	international driving permit canada	50	-	destination
+UK	international driving permit new zealand	50	-	destination
+UK	renew international driving permit	50	-	info
+UK	international driving permit turkey	20	-	destination
+UK	international driving permit mexico	20	-	destination
+UK	international driving permit south africa	20	-	destination
+UK	international driving permit northern ireland	20	-	info
