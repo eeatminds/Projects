@@ -1,0 +1,326 @@
+<article>
+<h1>WhatsApp Business API Pricing in India (2026): Per-Message Rates and Real Costs</h1>
+<p><strong>Short answer:</strong> In India, Meta charges <strong>₹0.8631 for each marketing message</strong> and <strong>₹0.115 for each utility, authentication (OTP) or service message</strong> that reaches your customer. 18% GST is added on top. Each business phone number gets its first <strong>1,000 service replies a month free</strong>, and messages that fail to deliver cost nothing. Messages your customers send to you are always free.</p>
+<p>Those are Meta's rates on its INR rate card, effective 1 October 2026. Meta has also said India's INR rates <strong>will not change on 1 January 2027</strong>, so these numbers hold into next year.</p>
+<p>The rate card is the easy part, though. Most surprise bills come from three things: which category your message lands in, the October 2026 change to service replies, and your provider's fees. This guide covers each one, with worked examples you can copy for your own budget.</p>
+<blockquote>
+<p><strong>Last checked:</strong> 11 December 2026, against Meta's pricing documentation (updated 2 December 2026). Meta can only change rates on 1 January, 1 April, 1 July or 1 October, and we review this page after each date.</p>
+</blockquote>
+<h2>WhatsApp API rates in India at a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Message category</th>
+<th>What it's for</th>
+<th>Meta's rate per delivered message (INR, before GST)</th>
+<th>Cost per 1,000 messages with 18% GST</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Marketing</td>
+<td>Offers, launches, cart reminders, festival greetings, re-engagement</td>
+<td>₹0.8631</td>
+<td>₹1,018.46</td>
+</tr>
+<tr>
+<td>Utility</td>
+<td>Order confirmations, delivery updates, payment reminders, booking alerts</td>
+<td>₹0.115</td>
+<td>₹135.70</td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>One-time passwords (OTPs) for login or sign-up</td>
+<td>₹0.115</td>
+<td>₹135.70</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>Free-form replies to a customer who messaged you</td>
+<td>First 1,000 a month free per number, then ₹0.115</td>
+<td>₹135.70 (after the free 1,000)</td>
+</tr>
+<tr>
+<td>Authentication-international</td>
+<td>OTPs to Indian numbers from businesses that qualify for this rate</td>
+<td>₹2.4971</td>
+<td>₹2,946.58</td>
+</tr>
+</tbody>
+</table>
+<p>A marketing message costs about <strong>7.5 times</strong> as much as a utility message. That one ratio decides most WhatsApp budgets in India: two businesses sending the same number of messages can get very different bills because of their mix of message types.</p>
+<p>Always check the live numbers on <a rel="noopener" target="_blank" href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing">Meta's rate cards</a> before you approve a budget. Meta's card is the only source that settles a dispute with a provider.</p>
+<h2>How WhatsApp API billing works</h2>
+<h3>You pay per delivered message</h3>
+<p>Since 1 July 2025, Meta has charged <strong>per message</strong>, not per 24-hour "conversation". If a guide still talks about "1,000 free conversations a month", it's describing a system that has been gone for over a year.</p>
+<p>Three rules decide what you pay:</p>
+<ol>
+<li><strong>Only delivered messages cost money.</strong> If you send 10,000 offers and 9,200 arrive, you pay for 9,200.</li>
+<li><strong>The rate depends on the customer's number, not your location.</strong> A Bangalore business messaging a +971 number in Dubai pays the UAE rate. A Dubai business messaging a +91 number pays India's rate.</li>
+<li><strong>Every message has exactly one category and one charge.</strong> A message is never billed twice.</li>
+</ol>
+<h3>The five message categories</h3>
+<p>Meta puts every message from your business into one category:</p>
+<ul>
+<li>Marketing is anything meant to sell or persuade. That includes offers, new arrivals, abandoned cart reminders, "renew now and save 10%" and even birthday wishes. If a template mixes a useful update with a promotion, Meta treats the whole message as marketing.</li>
+<li>Utility is an update about something the customer did or asked for, such as "Your order #4521 has shipped" or "Your appointment is at 4 pm tomorrow". It has to be specific to that customer and must not try to sell anything.</li>
+<li>Authentication covers OTPs for login, sign-up or account recovery, sent using Meta's authentication templates.</li>
+<li>Service is any reply that isn't a template, sent while a customer service window is open (more on that below). Replies typed by your staff and replies from a third-party chatbot both count as service messages.</li>
+<li>Meta Business Agent messages are replies written by Meta's own AI agent, added in July 2026. They're billed by AI usage instead of a flat rate. Meta charges US$2 per million tokens and says a typical message uses 20,000 to 25,000 tokens, which works out to about 4 or 5 US cents a message. That's far more than a ₹0.115 service reply, so check the numbers before you switch your support to it.</li>
+</ul>
+<h3>The 24-hour customer service window</h3>
+<p>When a customer messages you, a 24-hour <strong>customer service window</strong> opens. Every new message from them resets the timer to 24 hours. While the window is open, you can reply with normal text, photos, PDFs and voice notes. Once it closes, the only way to reach that customer is an approved template, which is charged as marketing, utility or authentication.</p>
+<p>You can only message people who have <strong>opted in</strong> to hear from you. That's Meta's rule, and it also protects you under India's data protection law.</p>
+<h2>What changed on 1 October 2026</h2>
+<p>From November 2024 until 30 September 2026, service replies were free and unlimited. On 1 October 2026, Meta started charging for them again:</p>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Until 30 Sep 2026</th>
+<th>From 1 Oct 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Service replies (non-template)</td>
+<td>Free, unlimited</td>
+<td>First 1,000 a month free <strong>per business phone number</strong>, then ₹0.115 each</td>
+</tr>
+<tr>
+<td>Utility templates sent inside an open service window</td>
+<td>Free</td>
+<td>₹0.115 each</td>
+</tr>
+<tr>
+<td>Marketing, authentication</td>
+<td>Charged</td>
+<td>Charged (India's rates unchanged)</td>
+</tr>
+</tbody>
+</table>
+<p>A few details catch people out:</p>
+<ul>
+<li><strong>The 1,000 free replies don't roll over.</strong> If you use 300 in October, November still starts at 1,000.</li>
+<li><strong>The allowance is per phone number.</strong> A business with three numbers gets 1,000 free replies on each.</li>
+<li><strong>No payment method means no replies.</strong> Without a payment method on your Meta account, replies stop being delivered once your 1,000 free ones are used up. If your support replies suddenly stopped arriving in October, check this first.</li>
+</ul>
+<p><strong>What this means for you:</strong> if your team handles a lot of WhatsApp support, your bill went up in October even if you didn't send a single extra offer. A business sending 20,000 support replies a month now pays for 19,000 of them: ₹2,185 + GST a month that used to be free.</p>
+<h2>The only fully free option left: ads that click to WhatsApp</h2>
+<p>There's still one way to message customers for free. If you already run Meta ads, it's the biggest saving available to you.</p>
+<p>When someone taps a <strong>Click-to-WhatsApp ad</strong> on Facebook or Instagram and messages you from their phone:</p>
+<ol>
+<li>A customer service window opens.</li>
+<li>If you reply within that window, your reply is free and starts a <strong>free entry point window</strong>.</li>
+<li>For <strong>up to 7 days</strong>, Meta doesn't charge for any marketing, utility, authentication or service message you send that person.</li>
+</ol>
+<p>The only exception is Meta Business Agent replies, which are still charged.</p>
+<p>Many older guides say this window lasts 72 hours. Meta's current documentation says up to 7 days. This matters a lot for businesses with long sales cycles, like real estate, education, interiors and healthcare. You can share the brochure, answer questions, send the site-visit reminder and confirm the booking without paying Meta anything.</p>
+<p>Two catches: it only works when the customer messages from the <strong>WhatsApp mobile app</strong> (not WhatsApp Web or desktop), and only for chats that <strong>start from the ad</strong>.</p>
+<h2>Your real bill: Meta's rate + provider fees + GST</h2>
+<p>Most businesses don't connect to Meta directly. They use a <strong>Business Solution Provider (BSP)</strong>, a company that gives you the dashboard, shared inbox, chatbot and campaign tools. Your final bill has three parts.</p>
+<p><strong>1. Meta's per-message rate.</strong> This is the table above, and it's the same whichever provider you choose. No provider can get you a lower Meta rate.</p>
+<p><strong>2. Your provider's fees.</strong> Providers usually charge in one or more of these ways:</p>
+<ul>
+<li>A monthly or yearly <strong>platform subscription</strong></li>
+<li>A <strong>markup</strong> added to each message, on top of Meta's rate</li>
+<li><strong>Setup fees</strong>, or charges for extra users, numbers or chatbot flows</li>
+</ul>
+<p>When you compare quotes, ask every provider this question: <em>"What will I pay per marketing message and per utility message, all-in, before GST?"</em> If their number is higher than ₹0.8631 or ₹0.115, the difference is their markup.</p>
+<p><strong>3. GST.</strong> 18% GST applies to WhatsApp API charges in India. Since 1 January 2026, Meta bills eligible Indian businesses in INR through its Indian entity. If you're registered for GST, you can usually claim this as input tax credit, so ask your accountant.</p>
+<blockquote>
+<p><strong>INR billing deadline: 31 December 2026.</strong> If you're an Indian business connected directly to Meta (or a provider), every WhatsApp account in your Meta business portfolio has to move to INR billing by 31 December 2026. From 1 January 2027, Meta will <strong>stop delivering messages</strong> from non-INR accounts of eligible businesses. If you use a provider, ask them today whether your account has been moved.</p>
+</blockquote>
+<h2>How to estimate your monthly WhatsApp bill</h2>
+<p>Use this formula:</p>
+<p><strong>Monthly Meta cost = (marketing messages × ₹0.8631) + (utility + authentication messages × ₹0.115) + (service replies above 1,000 × ₹0.115)</strong></p>
+<p>Then add 18% GST and your provider's fees. Here are three examples.</p>
+<h3>Example 1: A local clinic or shop</h3>
+<ul>
+<li>2,000 festival and offer messages (marketing)</li>
+<li>1,500 appointment or order reminders (utility)</li>
+<li>2,500 replies to customer questions (service): 1,000 free, 1,500 charged</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Calculation</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Marketing</td>
+<td>2,000 × ₹0.8631</td>
+<td>₹1,726.20</td>
+</tr>
+<tr>
+<td>Utility</td>
+<td>1,500 × ₹0.115</td>
+<td>₹172.50</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>1,500 × ₹0.115</td>
+<td>₹172.50</td>
+</tr>
+<tr>
+<td><strong>Meta subtotal</strong></td>
+<td></td>
+<td><strong>₹2,071.20</strong></td>
+</tr>
+<tr>
+<td>GST (18%)</td>
+<td></td>
+<td>₹372.82</td>
+</tr>
+<tr>
+<td><strong>Total paid to Meta</strong></td>
+<td></td>
+<td><strong>₹2,444.02</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Marketing is only 33% of the messages here, but it's 83% of the cost.</p>
+<h3>Example 2: A D2C brand selling online</h3>
+<ul>
+<li>20,000 marketing messages (launches, cart reminders, sale alerts)</li>
+<li>15,000 order and shipping updates (utility)</li>
+<li>6,000 login OTPs (authentication)</li>
+<li>8,000 support replies (service): 1,000 free, 7,000 charged</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Calculation</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Marketing</td>
+<td>20,000 × ₹0.8631</td>
+<td>₹17,262.00</td>
+</tr>
+<tr>
+<td>Utility</td>
+<td>15,000 × ₹0.115</td>
+<td>₹1,725.00</td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>6,000 × ₹0.115</td>
+<td>₹690.00</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>7,000 × ₹0.115</td>
+<td>₹805.00</td>
+</tr>
+<tr>
+<td><strong>Meta subtotal</strong></td>
+<td></td>
+<td><strong>₹20,482.00</strong></td>
+</tr>
+<tr>
+<td>GST (18%)</td>
+<td></td>
+<td>₹3,686.76</td>
+</tr>
+<tr>
+<td><strong>Total paid to Meta</strong></td>
+<td></td>
+<td><strong>₹24,168.76</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>Example 3: A real estate developer, form leads vs Click-to-WhatsApp leads</h3>
+<p>Say a project gets 3,000 leads a month and each lead gets six messages: a welcome with the brochure, two utility reminders (site visit and booking) and three replies to questions.</p>
+<p><strong>If the leads come from a website or Facebook lead form</strong>, you have to start the chat with a template, and the welcome counts as marketing:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Calculation</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Welcome + brochure (marketing)</td>
+<td>3,000 × ₹0.8631</td>
+<td>₹2,589.30</td>
+</tr>
+<tr>
+<td>Visit and booking reminders (utility)</td>
+<td>6,000 × ₹0.115</td>
+<td>₹690.00</td>
+</tr>
+<tr>
+<td>Replies (service): 9,000, of which 1,000 free</td>
+<td>8,000 × ₹0.115</td>
+<td>₹920.00</td>
+</tr>
+<tr>
+<td><strong>Meta subtotal</strong></td>
+<td></td>
+<td><strong>₹4,199.30</strong> (₹4,955.17 with GST)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>If the same 3,000 leads come from Click-to-WhatsApp ads</strong> and you reply within 24 hours, all six messages fall inside the free entry point window. <strong>Meta's charge: ₹0.</strong></p>
+<p>You still pay for the ads, of course. But if you're deciding between a lead form and a Click-to-WhatsApp ad, the WhatsApp ad wipes out most of the follow-up cost.</p>
+<h2>Volume discounts: who actually gets them</h2>
+<p>Meta gives <strong>volume tiers</strong> on utility and authentication messages only. Marketing and service messages never get volume discounts. The tiers are marginal, like income tax slabs: only the messages above each threshold get the lower rate, and the count resets every month.</p>
+<p>For India, the first utility discount only starts at about <strong>25 million messages a month</strong> (according to providers that track Meta's tier card). Messages sent inside a free entry point window don't count toward the tiers. Most small and mid-size businesses will never reach a tier, so don't let a provider sell you on "volume pricing" unless you're a bank, a large e-commerce brand or a big platform.</p>
+<h2>6 common problems that raise your bill (and how to fix them)</h2>
+<p><strong>1. Your utility template gets reclassified as marketing.</strong> Meta reviews templates and can move them to marketing if they include anything promotional, such as "Your order has shipped! Use code SAVE10 on your next order." That one line costs you 7.5 times more on every send. <em>Fix:</em> keep updates and offers in separate templates.</p>
+<p><strong>2. Your support bill went up after October.</strong> <em>Fix:</em> answer common questions (timings, prices, location, order status) with one clear reply and a quick-reply menu instead of five back-and-forth messages. Fewer replies per chat means fewer charged messages after the first 1,000.</p>
+<p><strong>3. Marketing messages don't get delivered (error 131049).</strong> Meta limits how many marketing messages each person receives from businesses, to protect the user experience. You aren't charged for messages it holds back. <em>Fix:</em> send to smaller, engaged segments instead of your whole list, and test sending at different times.</p>
+<p><strong>4. Your sending limit is too low at launch.</strong> New WhatsApp API accounts can only message a limited number of new customers in 24 hours. The limit goes up as you verify your business and keep quality high. <em>Fix:</em> complete Meta Business verification early and don't blast cold lists. A wave of blocks and reports can lower your quality rating.</p>
+<p><strong>5. OTPs cost much more than you planned.</strong> If your business qualifies for the authentication-international rate, OTPs to Indian numbers cost ₹2.4971 instead of ₹0.115. <em>Fix:</em> check your eligibility in Meta's documentation before you launch OTP login on WhatsApp.</p>
+<p><strong>6. You pay for messages to people who never reply.</strong> <em>Fix:</em> clean your list every month. Remove numbers that aren't on WhatsApp and people who haven't opened anything in 90 days.</p>
+<h2>7 ways to lower your WhatsApp API costs</h2>
+<ol>
+<li><strong>Get leads through Click-to-WhatsApp ads</strong> so follow-ups fall in the free entry point window, which lasts up to 7 days.</li>
+<li><strong>Reply fast.</strong> The customer service window only lasts 24 hours. Reply while it's open and you can use cheap service messages instead of templates.</li>
+<li><strong>Keep utility templates clean.</strong> No offers, coupons or "shop now" buttons in order and booking updates.</li>
+<li><strong>Send fewer, better marketing messages</strong> to segments based on what people actually bought or asked about.</li>
+<li><strong>Use your 1,000 free service replies</strong> on every number, and spread support across numbers if that suits how your team works.</li>
+<li><strong>Compare all-in prices</strong> from providers. A cheap subscription can hide a big per-message markup.</li>
+<li><strong>Track cost per lead and cost per sale</strong> as well as cost per message. A ₹0.86 message that leads to a sale is cheap.</li>
+</ol>
+<h2>Is the WhatsApp Business API worth the cost?</h2>
+<p>For most Indian businesses that sell through conversations, yes. A ₹0.115 utility message can carry photos, PDFs, buttons and two-way replies, which a plain SMS can't. For marketing messages, judge the ₹0.86 by how many of them turn into replies, visits and sales.</p>
+<p>The free <strong>WhatsApp Business app</strong> still makes sense if you're a single shop sending a few messages by hand. Once a team shares one number, or leads arrive from ads and forms every day, the API usually earns its cost back in leads that would otherwise go cold. That's our view, anyway.</p>
+<h2>Want WhatsApp set up without the billing surprises?</h2>
+<p>Rankyaan is a <a href="https://rankyaan.com/whatsapp-marketing-agency/">WhatsApp marketing agency</a> based in Bangalore. We set up the official WhatsApp Business API for you, write and get approval for your templates (in the right category, so you're not overcharged), connect your ad and form leads, and run your campaigns. It all runs on <strong>WA Reach</strong>, our own WhatsApp CRM, from <strong>₹999 a month + GST</strong> (or ₹9,999 a year), with a shared inbox, automatic follow-ups and a dashboard that shows which leads turned into sales.</p>
+<p>Not sure what your bill will look like? <a href="https://rankyaan.com/whatsapp-marketing-agency/">Book a free WA Reach demo</a> and we'll estimate your monthly WhatsApp cost from your real lead numbers.</p>
+<p>If you also want more leads coming in, see our <a href="https://rankyaan.com/google-ads-agency/">Google Ads management</a> and <a href="https://rankyaan.com/social-media-marketing-agency-bangalore/">social media marketing</a> services.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is the WhatsApp Business API free in India?</h3>
+<p>No. Access to the API itself is free, and messages customers send you are free. Meta charges for each message your business delivers: ₹0.8631 for marketing and ₹0.115 for utility, authentication and service messages, plus 18% GST. The first 1,000 service replies each month are free on every business number, and all messages in a Click-to-WhatsApp free entry point window are free.</p>
+<h3>How much does one WhatsApp marketing message cost in India?</h3>
+<p>₹0.8631 before GST, or about ₹1.02 with 18% GST, at Meta's INR rate card effective 1 October 2026. Your provider may add a markup on top.</p>
+<h3>Are WhatsApp service messages free?</h3>
+<p>Only the first 1,000 each month on each business phone number. Since 1 October 2026, every service reply after that costs ₹0.115 in India. Unused free replies don't roll over.</p>
+<h3>Do I pay for WhatsApp messages that fail to deliver?</h3>
+<p>No. Meta only charges for messages that are delivered.</p>
+<h3>Does GST apply to WhatsApp API charges in India?</h3>
+<p>Yes, 18% GST applies. Meta bills eligible Indian businesses in INR, and GST-registered businesses can usually claim input tax credit.</p>
+<h3>Will WhatsApp API prices in India change in 2027?</h3>
+<p>Meta has said there's no change to India's rates on its INR rate card on 1 January 2027. Rates on the USD card for messages to India will go down on that date. Meta can only change rates on the first day of a quarter.</p>
+<h3>What is the deadline to switch to INR billing?</h3>
+<p>31 December 2026. Eligible Indian businesses have to move all WhatsApp accounts in their Meta business portfolio to INR. From 1 January 2027, Meta stops delivering messages from their non-INR accounts.</p>
+<h3>What's the difference between the WhatsApp Business app and the API?</h3>
+<p>The app is free and runs on one phone, with manual messaging. The API is paid per message but supports a shared team inbox, automation, chatbots, CRM connections and broadcasts to opted-in customers through approved templates.</p>
+<h2>Sources</h2>
+<ul>
+<li>Meta for Developers: <a rel="noopener" target="_blank" href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing">Pricing on the WhatsApp Business Platform</a> (updated 2 December 2026). Covers per-message pricing, categories, the free tier, the free entry point window, volume tiers, the pricing calendar, INR billing localisation and January 2027 changes.</li>
+<li>Meta's INR rate card and volume tiers, effective 1 October 2026 (linked from the page above).</li>
+</ul>
+<p><em>Written by Shreyas V Patil, Founder &amp; CEO of Rankyaan, who has run digital marketing campaigns since 2015.</em></p>
+</article>
