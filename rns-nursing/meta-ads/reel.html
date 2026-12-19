@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RNS Admissions Reel</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<!--
+  Deterministic Reel timeline. reel.mjs calls window.seek(t) for every frame and screenshots it.
+  reel.html?fmt=v  -> 1080x1920 (Reels/Stories)      reel.html?fmt=f  -> 1080x1350 (Feed 4:5)
+  Preview in a browser: reel.html?fmt=v&play=1
+-->
+<style>
+:root{--navy:#011A41;--orange:#FF6501;--yellow:#FFC72C;--red:#E3262B;--wa:#25D366}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;overflow:hidden}
+body{font-family:Montserrat,sans-serif;-webkit-font-smoothing:antialiased}
+#v{position:relative;overflow:hidden;width:1080px;background:var(--navy);color:#fff}
+.v #v{height:1920px} .f #v{height:1350px}
+.scene{position:absolute;inset:0;visibility:hidden}
+.bg{position:absolute;inset:-6%;background-size:cover;background-position:center;will-change:transform}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,26,65,.45) 0%,rgba(1,26,65,.15) 30%,rgba(1,26,65,.45) 50%,rgba(1,26,65,.15) 70%,rgba(1,26,65,.75) 100%)}
+.shade.dark{background:radial-gradient(70% 45% at 50% 50%,rgba(1,26,65,.72),rgba(1,26,65,.35))}
+.mid{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding:0 60px}
+.v .mid{top:430px;bottom:560px;justify-content:center}
+.f .mid{top:150px;bottom:150px;justify-content:center}
+.k{display:block;font-family:Anton;letter-spacing:1px;line-height:1;text-shadow:0 8px 0 rgba(0,0,0,.25),0 18px 40px rgba(0,0,0,.45);will-change:transform,opacity}
+.k1{font-size:150px}.k2{font-size:230px}.k3{font-size:118px}.k4{font-size:84px}
+.f .k1{font-size:126px}.f .k2{font-size:190px}.f .k3{font-size:100px}.f .k4{font-size:72px}
+.y{color:var(--yellow)}.o{color:var(--orange)}
+.pill{display:inline-block;font-weight:900;font-size:30px;letter-spacing:3px;text-transform:uppercase;background:var(--orange);padding:14px 28px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pill.w{background:#fff;color:var(--navy)}
+.logo{width:230px;height:230px;border-radius:50%;background:#fff;border:8px solid #F5B700;display:grid;place-items:center;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.logo img{width:84%;height:84%;object-fit:contain}
+.cardrow{display:flex;flex-direction:column;gap:26px;width:100%;align-items:center}
+.ccard{width:940px;border-radius:30px;padding:30px 40px;text-align:left;box-shadow:0 24px 60px rgba(0,0,0,.45);border:4px solid rgba(255,255,255,.85)}
+.ccard b{display:block;font-family:Anton;font-weight:400;font-size:130px;line-height:1}
+.ccard span{display:block;margin-top:10px;font-weight:900;font-size:40px;letter-spacing:1px;text-transform:uppercase}
+.f .ccard b{font-size:92px}.f .ccard{padding:24px 36px}
+.cc1{background:linear-gradient(135deg,#FF6501,#E03E00)}.cc2{background:linear-gradient(135deg,#0B4DA2,#062B66)}
+.seals{display:flex;gap:26px;justify-content:center}
+.seal{width:300px;height:300px;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5))}
+.f .seal{width:240px;height:240px}
+.ticks{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.tick{display:flex;align-items:center;gap:20px;background:#fff;color:var(--navy);border-radius:20px;padding:20px 34px 20px 20px;font-weight:900;font-size:50px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.tick i{width:58px;height:58px;border-radius:50%;background:#1DB954 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/62% no-repeat}
+.f .tick{font-size:36px}
+.cut{position:absolute;filter:drop-shadow(7px 0 0 #fff) drop-shadow(-7px 0 0 #fff) drop-shadow(0 -7px 0 #fff) drop-shadow(0 30px 40px rgba(0,0,0,.5))}
+.chip{display:flex;align-items:center;gap:18px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);border-radius:999px;padding:10px 30px 10px 10px}
+.chip .av{width:96px;height:96px;border-radius:50%;background-size:cover;background-position:center 20%;border:4px solid var(--yellow)}
+.chip b{display:block;font-weight:900;font-size:32px;text-align:left}
+.chip span{display:block;font-weight:700;font-size:24px;color:#C9D6EE;text-align:left}
+/* end card */
+.endbg{position:absolute;inset:0;background:linear-gradient(165deg,#FF7A00,#FF5200 60%,#E03A00);}
+.endbg::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.08) 0 18px,transparent 18px 44px)}
+.ribbon{display:inline-block;background:linear-gradient(180deg,#FF2E2E,#C8101A);border:6px solid #fff;border-radius:16px;padding:14px 50px;transform:skewX(-10deg);box-shadow:0 12px 0 #7A0A10,0 24px 50px rgba(0,0,0,.35)}
+.ribbon span{display:block;transform:skewX(10deg);font-family:Anton;font-size:122px;line-height:1;letter-spacing:2px}
+.f .ribbon span{font-size:92px}
+.cta{display:flex;align-items:center;gap:24px;background:#fff;color:var(--navy);border-radius:30px;padding:26px 36px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.cta .wa{width:120px;height:120px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 7px 0 #149a45}
+.cta .wa svg{width:62%;height:62%}
+.cta small{display:block;font-weight:900;font-size:26px;letter-spacing:2px;color:var(--orange);text-align:left}
+.cta b{display:block;font-family:Anton;font-weight:400;font-size:104px;line-height:1.02;white-space:nowrap}
+.btn{display:inline-block;background:var(--yellow);color:var(--navy);font-family:Anton;font-size:88px;letter-spacing:1px;padding:18px 70px;border-radius:20px;box-shadow:0 12px 0 #B98900,0 24px 50px rgba(0,0,0,.3)}
+.f .btn{font-size:64px}
+/* persistent brand pill + wipes */
+#brand{position:absolute;z-index:20;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:#fff;color:var(--navy);border-radius:999px;padding:8px 28px 8px 8px;box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:nowrap}
+.v #brand{top:250px} .f #brand{top:44px}
+#brand img{width:70px;height:70px;border-radius:50%;object-fit:contain;border:3px solid #F5B700;background:#fff;padding:3px}
+#brand b{font-weight:900;font-size:28px;letter-spacing:.5px}
+.wipe{position:absolute;z-index:30;top:-20%;bottom:-20%;width:2200px;left:0;transform:translateX(-4000px) skewX(-18deg)}
+.wipe.a{background:var(--orange)} .wipe.b{background:var(--yellow)}
+</style>
+</head>
+<body>
+<div id="v">
+  <div id="brand"><img src="../assets/img/Nursing-logo.png" alt=""><b>RNS COLLEGE OF NURSING</b></div>
+  <div class="wipe b" id="w2"></div><div class="wipe a" id="w1"></div>
+</div>
+<script>
+const IMG = '../assets/img/', CUT = '../assets/cutouts/', PHONE = '99640 06920';
+const fmt = new URLSearchParams(location.search).get('fmt') || 'v';
+document.body.className = fmt;
+const V = fmt === 'v';
+const WA = `<svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3C8.8 3 3 8.6 3 15.6c0 2.5.8 4.9 2.1 6.9L3.6 29l6.8-1.7c1.7.9 3.6 1.4 5.6 1.4 7.2 0 13-5.6 13-12.6S23.2 3 16 3zm0 23.4c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4 1 1-3.8-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.5 9.9 10.2 5.4 16 5.4s10.5 4.5 10.5 10.2S21.8 26.4 16 26.4z"/><path fill="#fff" d="M12.2 9.8c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.5 3.1 1.2 3.7 1 4.4.9.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5l-2.5-1.2c-.3-.1-.6-.2-.9.2l-1.2 1.4c-.2.3-.4.3-.8.1-.4-.2-1.6-.6-3-1.8-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7l-1-2.6z"/></svg>`;
+let sn = 0;
+const seal = (top, bottom, mid, status) => { const i = ++sn; return `<svg class="seal" viewBox="0 0 200 200">
+  <defs><path id="a${i}" d="M 31,100 A 69,69 0 0 1 169,100"/><path id="b${i}" d="M 21,100 A 79,79 0 0 0 179,100"/></defs>
+  <circle cx="100" cy="100" r="98" fill="#F5B700"/><circle cx="100" cy="100" r="90" fill="#011A41"/>
+  <circle cx="100" cy="100" r="56" fill="none" stroke="#F5B700" stroke-width="2.5"/>
+  <text font-family="Montserrat" font-weight="900" font-size="15" fill="#fff" letter-spacing="1.5"><textPath href="#a${i}" startOffset="50%" text-anchor="middle">${top}</textPath></text>
+  <text font-family="Montserrat" font-weight="900" font-size="15" fill="#fff" letter-spacing="1.5"><textPath href="#b${i}" startOffset="50%" text-anchor="middle">${bottom}</textPath></text>
+  <text x="100" y="104" text-anchor="middle" font-family="Anton" font-size="${mid.length > 4 ? 36 : 46}" fill="#F5B700">${mid}</text>
+  <rect x="44" y="114" width="112" height="24" rx="5" fill="#E3262B"/>
+  <text x="100" y="131.5" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="13.5" fill="#fff" letter-spacing="1.5">${status}</text></svg>`; };
+
+/* Timeline is on a 92.3 BPM grid: one bar = 2.6 s, so every cut lands on a downbeat of music.wav.
+   a/b = scene start/end (s). kb = Ken Burns [scale0, scale1, x0%, x1%, y0%, y1%]. Items: fx up|pop|left|right|rise, at = seconds after scene start. */
+const S = [
+  { a: 0, b: 2.6, bg: 'banner4.webp', pos: 'center 30%', kb: [1.18, 1.05, 2, -2, 0, 0], brand: false, html: `
+    <div class="mid"><span class="k k1" data-fx="up" data-at=".05">DREAM OF</span><span class="k k1" data-fx="up" data-at=".22">BECOMING A</span>
+    <span class="k k2 y" data-fx="pop" data-at=".45">NURSE?</span></div>` },
+  { a: 2.6, b: 5.2, bg: 'contact-us-banner.jpg', pos: 'center 40%', kb: [1.05, 1.16, 0, 0, 2, -1], brand: false, html: `
+    <div class="mid"><div class="logo" data-fx="pop" data-at=".05"><img src="${IMG}Nursing-logo.png"></div>
+    <span class="k k3" data-fx="up" data-at=".3">RNS COLLEGE</span><span class="k k3 y" data-fx="up" data-at=".42">OF NURSING</span>
+    <span class="pill" data-fx="up" data-at=".7">Murudeshwar · Since 2005</span></div>` },
+  { a: 5.2, b: 7.8, bg: 'laboratory/lab6.jpg', pos: 'center 35%', kb: [1.1, 1.2, -2, 2, 0, 0], shade: 'dark', html: `
+    <div class="mid"><span class="k k4" data-fx="up" data-at=".05">CHOOSE YOUR COURSE</span>
+    <div class="cardrow"><div class="ccard cc1" data-fx="left" data-at=".25"><b>B.Sc NURSING</b><span>4-year degree · RGUHS</span></div>
+    <div class="ccard cc2" data-fx="right" data-at=".45"><b>G.N.M</b><span>3-year diploma · 12th pass</span></div></div></div>` },
+  { a: 7.8, b: 10.4, bg: 'laboratory/lab3.jpg', pos: 'center 30%', kb: [1.2, 1.08, 0, 0, -2, 1], shade: 'dark', html: `
+    <div class="mid"><span class="k k1" data-fx="up" data-at=".05">FULLY</span><span class="k k2 y" data-fx="pop" data-at=".2">APPROVED</span>
+    <div class="seals"><span data-fx="pop" data-at=".5">${seal('INDIAN NURSING', 'COUNCIL', 'INC', 'APPROVED')}</span>
+    <span data-fx="pop" data-at=".65">${seal('KARNATAKA STATE', 'NURSING COUNCIL', 'KSNC', 'RECOGNISED')}</span>
+    ${V ? '' : ''}<span data-fx="pop" data-at=".8">${seal('RAJIV GANDHI UNIV.', 'OF HEALTH SCIENCES', 'RGUHS', 'AFFILIATED')}</span></div></div>` },
+  { a: 10.4, b: 11.7, bg: 'laboratory/lab2.jpg', pos: 'center 40%', kb: [1.06, 1.14, 0, -2, 0, 0], html: `
+    <div class="mid"><span class="k k1" data-fx="up" data-at=".05">HANDS-ON</span></div>` },
+  { a: 11.7, b: 13.0, bg: 'laboratory/lab8.jpg', pos: 'center 30%', kb: [1.14, 1.06, 2, 0, 0, 0], html: `
+    <div class="mid"><span class="k k1">HANDS-ON</span><span class="k k1 y" data-fx="up" data-at=".05">CLINICAL</span><span class="k k1 y" data-fx="up" data-at=".15">TRAINING</span></div>` },
+  { a: 13.0, b: 15.6, bg: 'library/library6.jpg', pos: 'center 40%', kb: [1.08, 1.18, 0, 0, 0, 0], shade: 'dark', html: `
+    <div class="mid"><span class="k k3" data-fx="up" data-at=".05">STUDY. STAY. <span class="y">SAFE.</span></span>
+    <div class="ticks"><div class="tick" data-fx="left" data-at=".3"><i></i>Girls’ hostel with wardens</div>
+    <div class="tick" data-fx="left" data-at=".45"><i></i>Hostel + food + tuition</div>
+    <div class="tick" data-fx="left" data-at=".6"><i></i>One all-in fee</div></div></div>` },
+  { a: 15.6, b: 18.2, color: '#011A41', html: `
+    <div style="position:absolute;inset:0;background:radial-gradient(80% 60% at 70% 40%,#0E4BA8,#011A41 70%)"></div>
+    <img class="cut" data-fx="rise" data-at=".0" src="${CUT}alumna-scrubs.png" style="height:${V ? 860 : 700}px;right:${V ? -110 : -90}px;bottom:${V ? 470 : 0}px">
+    <div class="mid" style="align-items:flex-start;text-align:left"><span class="k k3" data-fx="up" data-at=".1">CAREERS IN</span>
+    <span class="k k3 y" data-fx="up" data-at=".22">INDIA &amp;</span><span class="k k3 y" data-fx="up" data-at=".34">ABROAD</span>
+    <div class="chip" data-fx="left" data-at=".6"><div class="av" style="background-image:url('${IMG}testimonial/Devika-Mohan.jpg')"></div><div><b>Devika Mohan</b><span>Alumna · Nurse in Ireland</span></div></div>
+    <div class="chip" data-fx="left" data-at=".75"><div class="av" style="background-image:url('${IMG}testimonial/Deeksha-Gouda.jpg')"></div><div><b>Deeksha Gouda</b><span>Alumna · Kasturba Hospital</span></div></div></div>` },
+  { a: 18.2, b: 23.4, html: `
+    <div class="endbg"></div>
+    <img class="cut" data-fx="rise" data-at=".1" src="${CUT}students-row.png" style="width:${V ? 1040 : 820}px;left:50%;margin-left:-${V ? 520 : 410}px;bottom:${V ? 300 : -30}px">
+    <div class="mid" style="justify-content:flex-start;${V ? 'top:300px' : 'top:60px'}">
+      <div class="logo" style="width:${V ? 180 : 130}px;height:${V ? 180 : 130}px" data-fx="pop" data-at="0"><img src="${IMG}Nursing-logo.png"></div>
+      <div class="ribbon" data-fx="pop" data-at=".15"><span>ADMISSIONS OPEN</span></div>
+      <span class="k k4" data-fx="up" data-at=".35" style="margin-top:6px">B.Sc NURSING &amp; GNM</span><span class="k k4 y" data-fx="up" data-at=".45" style="margin-top:-6px">2027–28 BATCH</span>
+      <div class="cta" data-fx="up" data-at=".6"><div class="wa">${WA}</div><div><small>CALL / WHATSAPP NOW</small><b>+91 ${PHONE}</b></div></div>
+      <div class="btn" data-fx="pulse" data-at=".85">APPLY NOW →</div>
+    </div>` },
+];
+
+const root = document.getElementById('v');
+for (const s of S) {
+  const el = document.createElement('div'); el.className = 'scene';
+  el.innerHTML = (s.bg ? `<div class="bg" style="background-image:url('${IMG}${s.bg}');background-position:${s.pos}"></div><div class="shade ${s.shade || ''}"></div>` : '') + s.html;
+  root.insertBefore(el, document.getElementById('brand'));
+  s.el = el; s.bgEl = el.querySelector('.bg'); s.items = [...el.querySelectorAll('[data-fx]')];
+}
+const brand = document.getElementById('brand'), w1 = document.getElementById('w1'), w2 = document.getElementById('w2');
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const out3 = p => 1 - Math.pow(1 - p, 3);
+const back = p => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+const CUTS = S.slice(1).map(s => s.a).filter(a => a !== 11.7);   // hard-cut inside the training beat, wipe elsewhere
+const DUR = S[S.length - 1].b;
+
+window.seek = t => {
+  for (const s of S) {
+    const on = t >= s.a && t < s.b + (s === S[S.length - 1] ? 1 : 0);
+    s.el.style.visibility = on ? 'visible' : 'hidden';
+    if (!on) continue;
+    const p = clamp((t - s.a) / (s.b - s.a));
+    const ph = (t % 1.3) / 1.3, punch = 1 + 0.035 * Math.exp(-ph * 9);
+    if (s.bgEl) { const k = s.kb; s.bgEl.style.transform = `scale(${lerp(k[0], k[1], p) * punch}) translate(${lerp(k[2], k[3], p)}%, ${lerp(k[4], k[5], p)}%)`; }
+    for (const it of s.items) {
+      const q = clamp((t - s.a - +it.dataset.at) / 0.45), fx = it.dataset.fx;
+      it.style.opacity = clamp(q * 4);
+      if (fx === 'up') it.style.transform = `translateY(${(1 - out3(q)) * 90}px)`;
+      else if (fx === 'pop') it.style.transform = `scale(${0.4 + 0.6 * back(q)})`;
+      else if (fx === 'left') it.style.transform = `translateX(${(1 - out3(q)) * -1200}px)`;
+      else if (fx === 'right') it.style.transform = `translateX(${(1 - out3(q)) * 1200}px)`;
+      else if (fx === 'rise') it.style.transform = `translateY(${(1 - out3(q)) * 700}px)`;
+      else if (fx === 'pulse') { const u = t - s.a - +it.dataset.at; it.style.transform = `scale(${q < 1 ? 0.4 + 0.6 * back(q) : 1 + 0.06 * Math.sin(u * Math.PI * 2 * 1.4)})`; }
+    }
+  }
+  brand.style.opacity = (t > 5.2 && t < 18.2) ? 1 : 0;
+  // diagonal double wipe across each scene boundary (0.42s, covers the frame at the cut)
+  // band is 2200px wide; at the cut its centre sits on the frame centre, so the whole frame is covered
+  const sm = p => p * p * (3 - 2 * p), X = p => lerp(-2200 - 450, 1080 + 450, sm(p));
+  let x1 = -4000, x2 = -4000;
+  for (const c of CUTS) {
+    const d = t - c;
+    if (d > -0.26 && d < 0.26) { const p = (d + 0.26) / 0.52; x1 = X(p); x2 = X(clamp(p * 1.12 - 0.1)); }
+  }
+  w1.style.transform = `translateX(${x1}px) skewX(-18deg)`; w2.style.transform = `translateX(${x2}px) skewX(-18deg)`;
+};
+window.__DUR = DUR;
+window.seek(0);
+if (new URLSearchParams(location.search).get('play')) { const t0 = performance.now(); const f = () => { window.seek(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(f); }; f(); }
+</script>
+</body>
+</html>
