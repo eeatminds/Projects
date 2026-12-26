@@ -2,9 +2,9 @@
 
 ## Status in Wix
 
-Saved as a draft in the Eeat Minds blog on 26 December 2026, not published. Draft ID: `427d040d-2fee-47f7-8b46-f84e8d23c2da`.
+Published on 26 December 2026: https://www.eeatminds.in/post/top-10-ad-agencies-in-india. Post ID: `427d040d-2fee-47f7-8b46-f84e8d23c2da`.
 
-| Field | Value in the draft |
+| Field | Value |
 |---|---|
 | Title tag | Top 10 Ad Agencies in India (2027): Fees, Work & Contacts |
 | Meta description | Compare the top 10 ad agencies in India for 2027: what each one does best, recent awards, fees, contact details and the famous agency names that are gone. |
