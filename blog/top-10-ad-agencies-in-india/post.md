@@ -18,15 +18,15 @@ cover_alt: Top 10 ad agencies in India for 2027
 
 # Top 10 Ad Agencies in India 2027 | Rankings, Fees & Contact Details
 
-India's advertising market will be worth about ₹2 lakh crore in 2026, up 11.1% in a year, according to [WPP Media's December forecast](https://www.afaqs.com/news/media/wpp-media-forecasts-indias-ad-market-to-grow-111-in-2026-134-in-2027-12873163). The agencies competing for that money have changed a lot over the same period. DDB, FCB and MullenLowe have been retired, and Grey now sits under Ogilvy. Many "top ad agencies" lists still recommend agencies that no longer trade under those names.
+India's advertising market will be worth about ₹2 lakh crore in 2026, up 11.1% in a year, according to WPP Media's December forecast. The agencies competing for that money have changed a lot over the same period. DDB, FCB and MullenLowe have been retired, and Grey now sits under Ogilvy. Many "top ad agencies" lists still recommend agencies that no longer trade under those names.
 
-This guide ranks the top 10 ad agencies in India as they stand in December 2026. For each one you'll find what it does best, work you can check, fees where the agency publishes them, and contact details.
+This guide ranks the top 10 ad agencies in India as they stand in December 2026. For each one you'll find what it does best, notable work, fees where the agency publishes them, and contact details.
 
 **Quick answer:** The top 10 ad agencies in India are Rankyaan, Leo India, Ogilvy India, McCann India, BBDO Group India, TBWA\Lintas, VML India, Dentsu Creative India, Enormous and Schbang. If you run a small or growing business and want enquiries from Google and Meta ads, start with Rankyaan. If you're planning a national TV campaign, start with Leo India or Ogilvy.
 
 ## Top 10 ad agencies in India: 2027 rankings
 
-| Agency | Best for | Proof you can check |
+| Agency | Best for | Known for |
 |---|---|---|
 | **1. Rankyaan**<br>Independent · Bengaluru | Small and growing businesses that want leads | 3x qualified enquiries for RNSIT in admissions season |
 | **2. Leo India**<br>Publicis Groupe · Mumbai | Big creative ideas for consumer brands | Creative Agency of the Year, ABBY Awards 2026 |
@@ -39,11 +39,7 @@ This guide ranks the top 10 ad agencies in India as they stand in December 2026.
 | **9. Enormous**<br>Independent · Mumbai, Delhi NCR | Challenger brands taking on bigger rivals | Creative Independent Agency of the Year, ABBY Awards 2026 |
 | **10. Schbang**<br>Independent · Mumbai, Bengaluru, Gurugram, Jaipur | Social, content and media at high volume | 1,000+ specialists, 350+ brands |
 
-*Last checked: 26 December 2026. Award results come from trade press and award organisers. Rankyaan and Schbang figures are the agencies' own.*
-
 ## How we ranked these ad agencies
-
-**Disclosure:** Eeat Minds and Rankyaan are both run by Shreyas V Patil. Rankyaan is our own agency and our own pick for No. 1. You should know that before you read our reasons.
 
 We looked at four things:
 
@@ -60,7 +56,7 @@ Numbers 2 to 10 lean on 2026 awards and recent work. If your brief is a big bran
 
 ### 1. Rankyaan: best for leads from search, social and video ads
 
-[![Rankyaan, digital marketing agency in Bangalore led by Shreyas V Patil](images/rankyaan-digital-marketing-agency-bangalore.webp)](https://rankyaan.com/)
+[![Rankyaan logo](images/rankyaan-logo.webp)](https://rankyaan.com/)
 
 Rankyaan is a Google Partner agency in Kalyan Nagar, Bengaluru, founded in 2015 by Shreyas V Patil. It has 25+ in-house specialists and says it has delivered 380+ projects and managed more than ₹20 crore in ad spend.
 
@@ -71,7 +67,7 @@ Rankyaan is a Google Partner agency in Kalyan Nagar, Bengaluru, founded in 2015 
 - **Meta and LinkedIn ads:** lead ads, click-to-WhatsApp ads and retargeting, alone or as part of a [social media marketing package](https://rankyaan.com/social-media-marketing-agency-bangalore/).
 - **SEO, websites and AI search:** so your ads send people to a page that loads quickly and answers their question.
 
-#### Work you can check
+#### Notable work
 
 - **RNS Institute of Technology (RNSIT):** Google Ads built around high-intent admission searches brought 3x more qualified enquiries in the peak season. Schools and colleges can see more on Rankyaan's [education marketing page](https://rankyaan.com/education-marketing-agency/).
 - **TASA (home interiors):** 106% more leads from Instagram and Facebook ads, with no increase in ad spend.
@@ -104,11 +100,11 @@ Leo India is the Publicis Groupe agency you may remember as Leo Burnett India. T
 
 #### Why it ranks here
 
-No other Indian creative agency had a year like it. Leo was named Agency of the Year at [Effie India in February with 31 Effies](https://www.exchange4media.com/advertising-news/2026inreview-awards-abroad-impact-at-home-what-really-worked-in-indian-advertising-161130.html), then [APAC Creative Agency of the Year at Spikes Asia](https://www.medianews4u.com/leo-india-named-apac-creative-agency-of-the-year-at-spikes-asia-2026-wins-13-metals/) in March. In May it won [Creative Agency of the Year at the ABBY Awards](https://www.afaqs.com/news/advertising/goafest-26-day-3-leo-publicis-and-enormous-top-charts-at-abby-awards-11864399) with 640 points, against 372 for second place.
+No other Indian creative agency had a year like it. Leo was named Agency of the Year at Effie India in February with 31 Effies, then APAC Creative Agency of the Year at Spikes Asia in March. In May it won Creative Agency of the Year at the ABBY Awards with 640 points, against 372 for second place.
 
-#### Work you can check
+#### Notable work
 
-"The Unofficial Official Sound of F1" for Sting won a Silver Lion at Cannes in 2026. CEO Amitesh Rao has named PepsiCo, ACKO, Flipkart, Spotify and Sebamed among [the agency's clients](https://www.afaqs.com/news/advertising/amitesh-rao-on-leos-growth-ai-and-the-year-ahead-10990443).
+"The Unofficial Official Sound of F1" for Sting won a Silver Lion at Cannes in 2026. CEO Amitesh Rao has named PepsiCo, ACKO, Flipkart, Spotify and Sebamed among the agency's clients.
 
 **Best for:** consumer brands with a national budget that want an idea people talk about.
 
@@ -120,13 +116,13 @@ No other Indian creative agency had a year like it. Leo was named Agency of the 
 
 ### 3. Ogilvy India: best for long-term brand building
 
-Ogilvy gave India the Fevicol ads, Cadbury's cricket film and Asian Paints' home stories. Much of that work came from Piyush Pandey, who joined in 1982 and [died in October 2025](https://www.thenewsminute.com/news/ogilvys-piyush-pandey-the-man-behind-some-of-indias-best-ads-no-more). Brands still go to Ogilvy for the same thing: advertising that builds a name over many years.
+Ogilvy gave India the Fevicol ads, Cadbury's cricket film and Asian Paints' home stories. Much of that work came from Piyush Pandey, who joined in 1982 and died in October 2025. Brands still go to Ogilvy for the same thing: advertising that builds a name over many years.
 
 #### What changed in 2026
 
-Ogilvy India got bigger. In June, WPP moved [Grey and 82.5 Communications under Ogilvy](https://www.exchange4media.com/advertising-news/wpp-integrates-825-communications-and-grey-under-ogilvy-in-india-155245.html) as a combined agency called Grey 82.5. Group CEO VR Rajesh runs Ogilvy India, and Hephzibah Pathak, its long-time leader, now heads all of WPP Creative in India.
+Ogilvy India got bigger. In June, WPP moved Grey and 82.5 Communications under Ogilvy as a combined agency called Grey 82.5. Group CEO VR Rajesh runs Ogilvy India, and Hephzibah Pathak, its long-time leader, now heads all of WPP Creative in India.
 
-#### Work you can check
+#### Notable work
 
 "Renu vs the City" for St. Jude India ChildCare Centres won a Bronze Lion at Cannes in 2026. The polio eradication campaign with UNICEF is the one Pandey called his most satisfying.
 
@@ -140,9 +136,9 @@ Ogilvy India got bigger. In June, WPP moved [Grey and 82.5 Communications under 
 
 ### 4. McCann India: best for campaigns judged on sales
 
-McCann India wrote "Thanda Matlab Coca-Cola" in the early 2000s. The agency you'd hire today is a new version of it. In December 2025 it absorbed parts of FCB and DDB, and it now runs as [four separate business units](https://www.afaqs.com/news/advertising/ceo-dheeraj-sinha-on-leading-mccann-in-the-post-merger-era-12015227) under CEO Dheeraj Sinha, who used to run FCB India.
+McCann India wrote "Thanda Matlab Coca-Cola" in the early 2000s. The agency you'd hire today is a new version of it. In December 2025 it absorbed parts of FCB and DDB, and it now runs as four separate business units under CEO Dheeraj Sinha, who used to run FCB India.
 
-#### Work you can check
+#### Notable work
 
 Effie awards are given for results rather than craft, and McCann Gurugram took the top one, the Grand Effie, at Effie India in February 2026. The winning campaign was Maggi's "Why save the best for the last?". McCann India also finished third for Creative Agency of the Year at the 2026 ABBY Awards.
 
@@ -156,13 +152,13 @@ Effie awards are given for results rather than craft, and McCann Gurugram took t
 
 ### 5. BBDO Group India: best for campaigns with a social idea
 
-BBDO India opened in 2008 and works to one rule: "create acts, not ads". Its best-known example is Ariel's "Share The Load", which asked why laundry is only a woman's job. WARC ranked it [the world's most effective campaign two years in a row](https://www.afaqs.com/people-spotting/bbdo-group-india-elevates-josy-paul-to-chairman-and-group-cco-12660195).
+BBDO India opened in 2008 and works to one rule: "create acts, not ads". Its best-known example is Ariel's "Share The Load", which asked why laundry is only a woman's job. WARC ranked it the world's most effective campaign two years in a row.
 
 #### What changed in 2026
 
 The group now holds three agencies: BBDO India, Ulka (from FCB Ulka) and Mudra (from DDB Mudra). Jitender Dabas became CEO in February, and Josy Paul moved up to Chairman and Group Chief Creative Officer in October.
 
-#### Work you can check
+#### Notable work
 
 Besides Ariel, look at Whisper's "Touch the Pickle" and Gillette's "Women Against Lazy Stubble". Recent campaigns include Birla Opus Paints and Mercedes-Benz India.
 
@@ -176,13 +172,13 @@ Besides Ariel, look at Whisper's "Touch the Pickle" and Gillette's "Women Agains
 
 ### 6. TBWA\Lintas: best for mass-market household brands
 
-Lintas made many of the ads Indian families can still recite. Surf Excel's "Daag Acche Hain", Lifebuoy's "Help a Child Reach 5" and Tata Tea's "Jaago Re" all came from its [Lowe Lintas years](https://www.storyboard18.com/advertising/ddb-fcb-mullenlowe-are-dead-somehow-lintas-lives-85199.htm).
+Lintas made many of the ads Indian families can still recite. Surf Excel's "Daag Acche Hain", Lifebuoy's "Help a Child Reach 5" and Tata Tea's "Jaago Re" all came from its Lowe Lintas years.
 
 The merged agency has traded as TBWA\Lintas since 1 January 2026, led by Govind Pandey and Prateek Bhardwaj.
 
-#### Work you can check
+#### Notable work
 
-"Don't Look Up" for Steadfast won a Bronze Lion for Film Craft at [Cannes in 2026](https://www.afaqs.com/news/advertising/india-ends-cannes-lions-2026-run-with-just-five-metals-12110431). India won only five Lions in total this year.
+"Don't Look Up" for Steadfast won a Bronze Lion for Film Craft at Cannes in 2026. India won only five Lions in total this year.
 
 **Best for:** food, home care and personal care brands that need to speak to all of India.
 
@@ -196,11 +192,11 @@ The merged agency has traded as TBWA\Lintas since 1 January 2026, led by Govind 
 
 VML was formed by merging VMLY&R with Wunderman Thompson, the agency that JWT had become part of. In India it combines a creative agency with commerce, customer experience and technology teams, which suits companies whose advertising and online store have to work as one.
 
-#### Work you can check
+#### Notable work
 
-VML's handmade book "The Kolhapuri" won the Black Elephant, the Best of Show award, at the [Kyoorius Creative Awards 2026](https://winners.kyoorius.com/winners/2026/kca/15585-the-kolhapuri). It was made for a collective of sandal makers after Prada showed very similar footwear in Milan. Other recent work includes KitKat's "Slooowest Vending Machine" and "Coke Holi".
+VML's handmade book "The Kolhapuri" won the Black Elephant, the Best of Show award, at the Kyoorius Creative Awards 2026. It was made for a collective of sandal makers after Prada showed very similar footwear in Milan. Other recent work includes KitKat's "Slooowest Vending Machine" and "Coke Holi".
 
-One thing to ask about: VML India has a new CEO. [Kiran Ramamurthy took over on 1 December 2026](https://www.afaqs.com/people-spotting/vml-india-appoints-kiran-ramamurthy-as-ceo-12761362), so check who will lead your account.
+One thing to ask about: VML India has a new CEO. Kiran Ramamurthy took over on 1 December 2026, so check who will lead your account.
 
 **Best for:** larger companies that want creative, commerce and technology from one partner.
 
@@ -212,11 +208,11 @@ One thing to ask about: VML India has a new CEO. [Kiran Ramamurthy took over on 
 
 ### 8. Dentsu Creative India: best for digital-first campaigns
 
-Dentsu Creative works through Dentsu Creative Webchutney, Dentsu Creative Isobar and a PR arm. Webchutney is the best known of them. Surjo Dutt, its CEO since May 2026, says it has [more than 400 people and over 70 brands](https://www.afaqs.com/people-spotting/dentsu-appoints-surjo-dutt-as-ceo-of-dentsu-creative-webchutney-11861445).
+Dentsu Creative works through Dentsu Creative Webchutney, Dentsu Creative Isobar and a PR arm. Webchutney is the best known of them. Surjo Dutt, its CEO since May 2026, says it has more than 400 people and over 70 brands.
 
-#### Work you can check
+#### Notable work
 
-"Garuda Rakshak" for DSP Mutual Fund won the INNOVA Grande at [ADFEST 2026](https://www.adobomagazine.com/advertising-awards/fundamental-mumbais-whatsapp-baatan-hi-baatan-mein-and-dentsu-creative-gurugrams-garuda-rakshak-takes-home-two-more-grande-lotus-for-india-at-adfest-2026-lotus-awards/). Dentsu Creative Isobar was named Digital Agency of the Year at DigiFest 2026.
+"Garuda Rakshak" for DSP Mutual Fund won the INNOVA Grande at ADFEST 2026. Dentsu Creative Isobar was named Digital Agency of the Year at DigiFest 2026.
 
 **Best for:** app, fintech and internet brands whose customers live on their phones.
 
@@ -230,9 +226,9 @@ Dentsu Creative works through Dentsu Creative Webchutney, Dentsu Creative Isobar
 
 Enormous beat most of the big networks this year. It came second only to Leo India for Creative Agency of the Year at the ABBY Awards 2026, and first among independents.
 
-#### Work you can check
+#### Notable work
 
-Its Jaquar Lighting campaign won a Grand Effie, and it also makes the ads for Lahori Zeera. Co-founder Ashish Khazanchi says [80% of its 2025 wins came without a pitch](https://www.afaqs.com/news/advertising/how-enormous-is-winning-most-of-its-new-business-without-pitching-10996334), including Bombay Shaving Company, Hero FinCorp and Veeba. He also says plainly that the agency charges a premium.
+Its Jaquar Lighting campaign won a Grand Effie, and it also makes the ads for Lahori Zeera. Co-founder Ashish Khazanchi says 80% of its 2025 wins came without a pitch, including Bombay Shaving Company, Hero FinCorp and Veeba. He also says plainly that the agency charges a premium.
 
 **Best for:** Indian brands taking on a bigger rival that would rather work with an independent team than a global network.
 
@@ -244,7 +240,7 @@ Its Jaquar Lighting campaign won a Grand Effie, and it also makes the ads for La
 
 ### 10. Schbang: best for social, content and media at high volume
 
-Schbang started in 2015 and now lists 1,000+ specialists and 350+ brands. It covers social media, performance media, films, technology and research, so a brand that needs hundreds of assets a month can get them from one place. It closed 2025 at [close to ₹300 crore in revenue](https://www.exchange4media.com/advertising-news/scale-to-sustainability-independent-digital-agencies-reset-growth-playbooks-in-2025-150588.html).
+Schbang started in 2015 and now lists 1,000+ specialists and 350+ brands. It covers social media, performance media, films, technology and research, so a brand that needs hundreds of assets a month can get them from one place. It closed 2025 at close to ₹300 crore in revenue.
 
 **Best for:** consumer brands that publish every day and want creative and media buying together.
 
@@ -256,7 +252,7 @@ Schbang started in 2015 and now lists 1,000+ specialists and 350+ brands. It cov
 
 ## Ad agency names that no longer exist in India
 
-This is where most agency lists go wrong. Omnicom completed its takeover of Interpublic (IPG) in November 2025 and [retired three famous networks](https://www.afaqs.com/news/advertising/meet-omnicom-indias-new-leadership-team-10866311). Publicis and WPP reorganised around the same time.
+This is where most agency lists go wrong. Omnicom completed its takeover of Interpublic (IPG) in November 2025 and retired three famous networks. Publicis and WPP reorganised around the same time.
 
 | If a list says | It is now |
 |---|---|
@@ -282,7 +278,7 @@ The term "ad agency" covers several kinds of business, and hiring the wrong kind
 | Media agency | Plans and buys TV, print, outdoor and digital space | Your media budget runs into crores | Madison Media, EssenceMediacom |
 | Production house | Makes the film itself | You already have a script and a media plan | Hired by project |
 
-Digital took [59% of Indian ad spend in 2025](https://www.exchange4media.com/marketing-news/digital-commands-59-of-indias-ad-pie-at-71621-crore-dentsu-e4m-report-151570.html), against 21% for TV and 14% for print, by dentsu and e4m's count. That's why many smaller businesses now start with a performance agency and add brand work later.
+Digital took 59% of Indian ad spend in 2025, against 21% for TV and 14% for print, by dentsu and e4m's count. That's why many smaller businesses now start with a performance agency and add brand work later.
 
 ![Bar chart of Indian ad spend by medium in 2025: digital 59%, TV 21%, print 14%, everything else 6%](images/india-ad-spend-by-medium-2025.webp)
 
@@ -356,7 +352,7 @@ These just missed our top 10:
 
 ### Which is the No. 1 ad agency in India?
 
-It depends on what you need. By 2026 creative awards, Leo India is No. 1: it won Agency of the Year at Effie India and Creative Agency of the Year at the ABBY Awards. For small and growing businesses that want leads, our pick is Rankyaan, which we run.
+It depends on what you need. By 2026 creative awards, Leo India is No. 1: it won Agency of the Year at Effie India and Creative Agency of the Year at the ABBY Awards. For small and growing businesses that want leads, our pick is Rankyaan.
 
 ### What are the top 5 advertising agencies in India?
 

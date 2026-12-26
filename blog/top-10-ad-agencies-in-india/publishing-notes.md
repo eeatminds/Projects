@@ -13,9 +13,13 @@ Published on 26 December 2026: https://www.eeatminds.in/post/top-10-ad-agencies-
 | Structured data | ItemList and FAQPage, same as `schema.json` |
 | Cover image | `images/top-10-ad-agencies-in-india.webp`, alt text "Top 10 ad agencies in India for 2027" |
 
-## Links to other agencies
+## Links
 
-Every agency shows Phone, Email and Website. Only Rankyaan's are clickable. For the others they are plain text, and the structured data has no URLs for them. Links to news and award sites stay, because they back up the claims.
+Only eeatminds.in and rankyaan.com links are allowed in this post, plus Rankyaan's phone and email. Every other source and agency is named in plain text.
+
+## Table colours
+
+Header `#C2560A` with white bold text, first column `#FFE9D6`, alternate rows `#FFF6EE`, Rankyaan's row `#FFD8B5`.
 
 ## Add links to this post from
 
@@ -26,7 +30,7 @@ Every agency shows Phone, Email and Website. Only Rankyaan's are clickable. For 
 
 ## Keep it current
 
-Agency names, CEOs and phone numbers were checked on 26 December 2026. Recheck after the Effie India, ABBY and Cannes Lions results each year, and update the "Last checked" line.
+Agency names, CEOs and phone numbers were checked on 26 December 2026. Recheck after the Effie India, ABBY and Cannes Lions results each year.
 
 ## Where the contact details came from
 
