@@ -15,7 +15,7 @@ Saved as a draft in the Eeat Minds blog on 26 December 2026, not published. Draf
 
 ## Links to other agencies
 
-Only Rankyaan has clickable contact details and a website link. The other agencies have no website URLs, in the text or in the structured data, and their phone numbers and emails are plain text. Links to news and award sites stay, because they back up the claims.
+Every agency shows Phone, Email and Website. Only Rankyaan's are clickable. For the others they are plain text, and the structured data has no URLs for them. Links to news and award sites stay, because they back up the claims.
 
 ## Add links to this post from
 
@@ -28,8 +28,10 @@ Only Rankyaan has clickable contact details and a website link. The other agenci
 
 Agency names, CEOs and phone numbers were checked on 26 December 2026. Recheck after the Effie India, ABBY and Cannes Lions results each year, and update the "Last checked" line.
 
-## Contact details that are missing
+## Where the contact details came from
 
-- Leo India, VML India and Enormous: no public India phone number or email found.
-- Ogilvy India: only named employees and mobile numbers are published, so none are listed.
-- BBDO's Mumbai number comes from its Little Black Book profile, because its own site does not list an India number.
+- From the agency's own site: McCann, TBWA\Lintas, VML, Dentsu, Ogilvy, Enormous, and Schbang's email.
+- Leo India's phone comes from a notice on its own social media pages (2023). No India email is published.
+- Schbang's phone comes from its Facebook page.
+- BBDO's phone comes from its Little Black Book profile. The email is the Omnicom Advertising India address that McCann India lists, because BBDO is part of the same group.
+- Ogilvy and Enormous publish named employees as their contacts, so recheck those first when you update the post.
