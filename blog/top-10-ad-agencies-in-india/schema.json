@@ -1,0 +1,165 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ItemList",
+   "@id": "https://www.eeatminds.in/post/top-10-ad-agencies-in-india#list",
+   "name": "Top 10 Ad Agencies in India",
+   "itemListOrder": "https://schema.org/ItemListOrderAscending",
+   "numberOfItems": 10,
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@type": "Organization",
+      "name": "Rankyaan",
+      "url": "https://rankyaan.com/"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@type": "Organization",
+      "name": "Leo India",
+      "url": "https://leoburnett.com/"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "Organization",
+      "name": "Ogilvy India",
+      "url": "https://www.ogilvy.com/"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@type": "Organization",
+      "name": "McCann India",
+      "url": "https://mccann.com/offices/"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "item": {
+      "@type": "Organization",
+      "name": "BBDO Group India",
+      "url": "https://bbdo.com/"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "item": {
+      "@type": "Organization",
+      "name": "TBWA\\Lintas",
+      "url": "https://www.tbwaindia.com/"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "item": {
+      "@type": "Organization",
+      "name": "VML India",
+      "url": "https://www.vml.com/india"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "item": {
+      "@type": "Organization",
+      "name": "Dentsu Creative India",
+      "url": "https://www.dentsu.com/in/en"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 9,
+     "item": {
+      "@type": "Organization",
+      "name": "Enormous"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 10,
+     "item": {
+      "@type": "Organization",
+      "name": "Schbang",
+      "url": "https://www.schbang.com/contact-us"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.eeatminds.in/post/top-10-ad-agencies-in-india#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Which is the No. 1 ad agency in India?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on what you need. By 2026 creative awards, Leo India is No. 1: it won Agency of the Year at Effie India and Creative Agency of the Year at the ABBY Awards. For small and growing businesses that want leads, our pick is Rankyaan, which we run."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What are the top 5 advertising agencies in India?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Our top five are Rankyaan, Leo India, Ogilvy India, McCann India and BBDO Group India. Rankyaan focuses on leads from search, social and video ads. The other four are large creative networks that mostly work with national brands."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does an ad agency charge in India?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Performance agencies usually charge 10% to 20% of ad spend or a flat monthly retainer. Rankyaan's Google Ads management starts at ₹7,000 a month plus GST. Big creative agencies quote per brief and rarely publish fees."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happened to DDB Mudra, FCB Ulka and Lowe Lintas?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Omnicom retired the DDB, FCB and MullenLowe networks after buying IPG in November 2025. In India, Mudra and Ulka now sit inside BBDO Group India, and Lintas became TBWA\\Lintas from 1 January 2026."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between an ad agency and a digital marketing agency?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "An ad agency plans and makes advertising across TV, print, outdoor and digital. A digital marketing agency works online only, and usually adds SEO, websites and social media. Many agencies now do both. If online ads are your main need, see what our PPC services cover."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can a small business hire a top ad agency in India?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, but choose one built for your budget. Large networks staff their teams for national brands, so a small account can get little senior time. A performance agency with a low minimum fee is usually a better first step. You can also start by learning how to use Facebook advertising effectively."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need an ad agency in Mumbai?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Nine of the ten agencies on this list have a Mumbai office, which matters if you're making films there. For Google, Meta and YouTube ads, pick the team with the best record in your industry, wherever it is based."
+     }
+    }
+   ]
+  }
+ ]
+}
