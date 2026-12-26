@@ -1,17 +1,21 @@
 # Publishing notes: Top 10 Ad Agencies in India
 
-## Wix SEO settings
+## Status in Wix
 
-| Field | Value |
+Saved as a draft in the Eeat Minds blog on 26 December 2026, not published. Draft ID: `427d040d-2fee-47f7-8b46-f84e8d23c2da`.
+
+| Field | Value in the draft |
 |---|---|
 | Title tag | Top 10 Ad Agencies in India (2027): Fees, Work & Contacts |
 | Meta description | Compare the top 10 ad agencies in India for 2027: what each one does best, recent awards, fees, contact details and the famous agency names that are gone. |
-| URL slug | top-10-ad-agencies-in-india |
-| Author | Shreyas V Patil (the last few posts show "Admin", which gives readers and Google no author to trust) |
-| Structured data | Paste `schema.json` in SEO settings > Advanced > Structured data markup. Wix adds the BlogPosting markup itself. |
-| Cover image alt text | Top 10 ad agencies in India 2027 |
+| URL | https://www.eeatminds.in/post/top-10-ad-agencies-in-india |
+| Author | Shreyas V Patil |
+| Structured data | ItemList and FAQPage, same as `schema.json` |
+| Cover image | `images/top-10-ad-agencies-in-india.webp`, alt text "Top 10 ad agencies in India for 2027" |
 
-Open `post.html` in a browser, select everything below the title and paste it into the Wix editor. Then check the six tables and the heading levels, because Wix can change both.
+## Links to other agencies
+
+Only Rankyaan has clickable contact details and a website link. The other agencies have no website URLs, in the text or in the structured data, and their phone numbers and emails are plain text. Links to news and award sites stay, because they back up the claims.
 
 ## Add links to this post from
 
@@ -26,6 +30,6 @@ Agency names, CEOs and phone numbers were checked on 26 December 2026. Recheck a
 
 ## Contact details that are missing
 
-- Leo India, VML India and Enormous: no public India phone number or email found. Enormous's official website could not be confirmed either (enormous.co.in shows no details that identify the agency).
-- Ogilvy India: its contact page gives named employees and mobile numbers, so the post links to that page.
-- BBDO's Mumbai number comes from its Little Black Book profile, because bbdo.com does not list an India number.
+- Leo India, VML India and Enormous: no public India phone number or email found.
+- Ogilvy India: only named employees and mobile numbers are published, so none are listed.
+- BBDO's Mumbai number comes from its Little Black Book profile, because its own site does not list an India number.

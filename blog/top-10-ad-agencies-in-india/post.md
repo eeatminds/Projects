@@ -12,30 +12,32 @@ secondary_keywords:
   - ad agency charges
 author: Shreyas V Patil
 last_checked: 2026-12-26
+cover_image: images/top-10-ad-agencies-in-india.webp
+cover_alt: Top 10 ad agencies in India for 2027
 ---
 
 # Top 10 Ad Agencies in India 2027 | Rankings, Fees & Contact Details
 
 India's advertising market will be worth about ₹2 lakh crore in 2026, up 11.1% in a year, according to [WPP Media's December forecast](https://www.afaqs.com/news/media/wpp-media-forecasts-indias-ad-market-to-grow-111-in-2026-134-in-2027-12873163). The agencies competing for that money have changed a lot over the same period. DDB, FCB and MullenLowe have been retired, and Grey now sits under Ogilvy. Many "top ad agencies" lists still recommend agencies that no longer trade under those names.
 
-This guide ranks the top 10 ad agencies in India as they stand in December 2026. For each one you'll find what it does best, work you can check, fees where the agency publishes them, and contact details.
+This guide ranks the top 10 ad agencies in India as they stand in December 2026. For each one you'll find what it does best, work you can check, fees where the agency publishes them, and any phone number or email we could confirm.
 
 **Quick answer:** The top 10 ad agencies in India are Rankyaan, Leo India, Ogilvy India, McCann India, BBDO Group India, TBWA\Lintas, VML India, Dentsu Creative India, Enormous and Schbang. If you run a small or growing business and want enquiries from Google and Meta ads, start with Rankyaan. If you're planning a national TV campaign, start with Leo India or Ogilvy.
 
 ## Top 10 ad agencies in India: 2027 rankings
 
-| Rank | Agency | Group | Main offices | Best for | Proof you can check |
-|---|---|---|---|---|---|
-| 1 | Rankyaan | Independent | Bengaluru | Small and growing businesses that want leads | 3x qualified enquiries for RNSIT in admissions season |
-| 2 | Leo India | Publicis Groupe | Mumbai | Big creative ideas for consumer brands | Creative Agency of the Year, ABBY Awards 2026 |
-| 3 | Ogilvy India | WPP | Mumbai, Gurugram, Bengaluru, Kolkata | Long-term brand building | Bronze Lion, Cannes Lions 2026 |
-| 4 | McCann India | Omnicom | Mumbai, Gurugram, Bengaluru, Chennai | Campaigns judged on sales results | Grand Effie, Effie India 2026 |
-| 5 | BBDO Group India | Omnicom | Mumbai, Gurugram, Bengaluru | Campaigns built on a social idea | Ariel "Share The Load" |
-| 6 | TBWA\Lintas | Omnicom | Mumbai, Gurugram, Bengaluru, Kolkata | Mass-market household brands | Bronze Lion, Cannes Lions 2026 |
-| 7 | VML India | WPP | Mumbai, Gurugram, Bengaluru, Kolkata, Noida | Brand, commerce and technology together | Best of Show, Kyoorius Creative Awards 2026 |
-| 8 | Dentsu Creative India | dentsu | Mumbai, Gurugram | Digital-first campaigns | INNOVA Grande, ADFEST 2026 |
-| 9 | Enormous | Independent | Mumbai, Delhi NCR | Challenger brands taking on bigger rivals | Creative Independent Agency of the Year, ABBY Awards 2026 |
-| 10 | Schbang | Independent | Mumbai, Bengaluru, Gurugram, Jaipur | Social, content and media at high volume | 1,000+ specialists, 350+ brands |
+| Agency | Best for | Proof you can check |
+|---|---|---|
+| **1. Rankyaan**<br>Independent · Bengaluru | Small and growing businesses that want leads | 3x qualified enquiries for RNSIT in admissions season |
+| **2. Leo India**<br>Publicis Groupe · Mumbai | Big creative ideas for consumer brands | Creative Agency of the Year, ABBY Awards 2026 |
+| **3. Ogilvy India**<br>WPP · Mumbai, Gurugram, Bengaluru, Kolkata | Long-term brand building | Bronze Lion, Cannes Lions 2026 |
+| **4. McCann India**<br>Omnicom · Mumbai, Gurugram, Bengaluru, Chennai | Campaigns judged on sales results | Grand Effie, Effie India 2026 |
+| **5. BBDO Group India**<br>Omnicom · Mumbai, Gurugram, Bengaluru | Campaigns built on a social idea | Ariel "Share The Load" |
+| **6. TBWA\Lintas**<br>Omnicom · Mumbai, Gurugram, Bengaluru, Kolkata | Mass-market household brands | Bronze Lion, Cannes Lions 2026 |
+| **7. VML India**<br>WPP · Mumbai, Gurugram, Bengaluru, Kolkata, Noida | Brand, commerce and technology together | Best of Show, Kyoorius Creative Awards 2026 |
+| **8. Dentsu Creative India**<br>dentsu · Mumbai, Gurugram | Digital-first campaigns | INNOVA Grande, ADFEST 2026 |
+| **9. Enormous**<br>Independent · Mumbai, Delhi NCR | Challenger brands taking on bigger rivals | Creative Independent Agency of the Year, ABBY Awards 2026 |
+| **10. Schbang**<br>Independent · Mumbai, Bengaluru, Gurugram, Jaipur | Social, content and media at high volume | 1,000+ specialists, 350+ brands |
 
 *Last checked: 26 December 2026. Award results come from trade press and award organisers. Rankyaan and Schbang figures are the agencies' own.*
 
@@ -57,6 +59,8 @@ Numbers 2 to 10 lean on 2026 awards and recent work. If your brief is a big bran
 ## Detailed analysis of the top 10 ad agencies in India
 
 ### 1. Rankyaan: best for leads from search, social and video ads
+
+[![Rankyaan, digital marketing agency in Bangalore led by Shreyas V Patil](images/rankyaan-digital-marketing-agency-bangalore.webp)](https://rankyaan.com/)
 
 Rankyaan is a Google Partner agency in Kalyan Nagar, Bengaluru, founded in 2015 by Shreyas V Patil. It has 25+ in-house specialists and says it has delivered 380+ projects and managed more than ₹20 crore in ad spend.
 
@@ -110,12 +114,11 @@ No other Indian creative agency had a year like it. Leo was named Agency of the 
 
 #### Contact details
 
-- **Phone and email:** no India number or general email is listed on Leo's site
-- **Website:** [leoburnett.com](https://leoburnett.com/)
+- **Phone and email:** no India number or general email is published
 
 ### 3. Ogilvy India: best for long-term brand building
 
-Ogilvy gave India the Fevicol ads, Cadbury's cricket film and Asian Paints' home stories. Much of that work came from Piyush Pandey, who joined in 1982 and [died in October 2025](https://www.ogilvy.com/ap/ideas/remembering-piyush-pandey-man-who-made-creativity-live-peoples-hearts). Brands still go to Ogilvy for the same thing: advertising that builds a name over many years.
+Ogilvy gave India the Fevicol ads, Cadbury's cricket film and Asian Paints' home stories. Much of that work came from Piyush Pandey, who joined in 1982 and [died in October 2025](https://www.thenewsminute.com/news/ogilvys-piyush-pandey-the-man-behind-some-of-indias-best-ads-no-more). Brands still go to Ogilvy for the same thing: advertising that builds a name over many years.
 
 #### What changed in 2026
 
@@ -129,8 +132,7 @@ Ogilvy India got bigger. In June, WPP moved [Grey and 82.5 Communications under 
 
 #### Contact details
 
-- **Phone and email:** listed office by office on [Ogilvy's contact page](https://www.ogilvy.com/ap/contact)
-- **Website:** [ogilvy.com](https://www.ogilvy.com/)
+- **Phone and email:** published separately for each office
 
 ### 4. McCann India: best for campaigns judged on sales
 
@@ -144,9 +146,8 @@ Effie awards are given for results rather than craft, and McCann Gurugram took t
 
 #### Contact details
 
-- **Phone:** [0124-4006510](tel:+911244006510) (Gurugram)
-- **Email:** [indiabusiness@omnicomadvertising.com](mailto:indiabusiness@omnicomadvertising.com)
-- **Website:** [mccann.com](https://mccann.com/offices/)
+- **Phone:** 0124-4006510 (Gurugram)
+- **Email:** indiabusiness@omnicomadvertising.com
 
 ### 5. BBDO Group India: best for campaigns with a social idea
 
@@ -164,9 +165,8 @@ Besides Ariel, look at Whisper's "Touch the Pickle" and Gillette's "Women Agains
 
 #### Contact details
 
-- **Phone:** [+91 22 6154 4444](tel:+912261544444) (Mumbai)
-- **Email:** use the contact form on the website
-- **Website:** [bbdo.com](https://bbdo.com/)
+- **Phone:** +91 22 6154 4444 (Mumbai)
+- **Email:** no general email is published
 
 ### 6. TBWA\Lintas: best for mass-market household brands
 
@@ -182,9 +182,8 @@ The merged agency has traded as TBWA\Lintas since 1 January 2026, led by Govind 
 
 #### Contact details
 
-- **Phone:** [+91 22 2653 0217](tel:+912226530217) (Mumbai)
-- **Email:** [hello.mumbai@tbwa.com](mailto:hello.mumbai@tbwa.com)
-- **Website:** [tbwaindia.com](https://www.tbwaindia.com/)
+- **Phone:** +91 22 2653 0217 (Mumbai)
+- **Email:** hello.mumbai@tbwa.com
 
 ### 7. VML India: best for brand, commerce and technology together
 
@@ -200,12 +199,11 @@ One thing to ask about: VML India has a new CEO. [Kiran Ramamurthy took over on 
 
 #### Contact details
 
-- **Phone and email:** use the [VML India enquiry form](https://www.vml.com/contact-us?region=AP&office=india)
-- **Website:** [vml.com/india](https://www.vml.com/india)
+- **Phone and email:** not published; enquiries go through an online form
 
 ### 8. Dentsu Creative India: best for digital-first campaigns
 
-Dentsu Creative works through Dentsu Creative Webchutney, Dentsu Creative Isobar and a PR arm. Webchutney is the best known of them. Surjo Dutt, its CEO since May 2026, says it has [more than 400 people and over 70 brands](https://www.dentsu.com/in/en/our-news/dentsu-doubles-down-on-creativity-in-the-era-of-ai-).
+Dentsu Creative works through Dentsu Creative Webchutney, Dentsu Creative Isobar and a PR arm. Webchutney is the best known of them. Surjo Dutt, its CEO since May 2026, says it has [more than 400 people and over 70 brands](https://www.afaqs.com/people-spotting/dentsu-appoints-surjo-dutt-as-ceo-of-dentsu-creative-webchutney-11861445).
 
 #### Work you can check
 
@@ -215,9 +213,8 @@ Dentsu Creative works through Dentsu Creative Webchutney, Dentsu Creative Isobar
 
 #### Contact details
 
-- **Phone:** [022 6808 8100](tel:+912268088100)
-- **Email:** [Connect.India@dentsu.com](mailto:Connect.India@dentsu.com)
-- **Website:** [dentsu.com/in/en](https://www.dentsu.com/in/en)
+- **Phone:** 022 6808 8100
+- **Email:** Connect.India@dentsu.com
 
 ### 9. Enormous: best independent creative agency
 
@@ -231,8 +228,7 @@ Its Jaquar Lighting campaign won a Grand Effie, and it also makes the ads for La
 
 #### Contact details
 
-- **Phone and email:** we couldn't confirm a public number, email or official website
-- **Profile:** [Enormous on exchange4media](https://www.exchange4media.com/companies/enormous.html)
+- **Phone and email:** we couldn't confirm a public number or email
 
 ### 10. Schbang: best for social, content and media at high volume
 
@@ -242,9 +238,8 @@ Schbang started in 2015 and now lists 1,000+ specialists and 350+ brands. It cov
 
 #### Contact details
 
-- **Phone:** not listed; use the contact form or email
-- **Email:** [bd@schbang.com](mailto:bd@schbang.com)
-- **Website:** [schbang.com](https://www.schbang.com/contact-us)
+- **Phone:** not published
+- **Email:** bd@schbang.com
 
 ## Ad agency names that no longer exist in India
 
@@ -274,7 +269,11 @@ The term "ad agency" covers several kinds of business, and hiring the wrong kind
 | Media agency | Plans and buys TV, print, outdoor and digital space | Your media budget runs into crores | Madison Media, EssenceMediacom |
 | Production house | Makes the film itself | You already have a script and a media plan | Hired by project |
 
-Digital took [59% of Indian ad spend in 2025](https://www.exchange4media.com/marketing-news/digital-commands-59-of-indias-ad-pie-at-71621-crore-dentsu-e4m-report-151570.html), against 21% for TV and 14% for print, by dentsu and e4m's count. That's why many smaller businesses now start with a performance agency and add brand work later. If you're still working out how paid ads fit with your website and word of mouth, our guide to the [POEM framework](https://www.eeatminds.in/post/poem-framework-in-digital-marketing) explains it.
+Digital took [59% of Indian ad spend in 2025](https://www.exchange4media.com/marketing-news/digital-commands-59-of-indias-ad-pie-at-71621-crore-dentsu-e4m-report-151570.html), against 21% for TV and 14% for print, by dentsu and e4m's count. That's why many smaller businesses now start with a performance agency and add brand work later.
+
+![Bar chart of Indian ad spend by medium in 2025: digital 59%, TV 21%, print 14%, everything else 6%](images/india-ad-spend-by-medium-2025.webp)
+
+If you're still working out how paid ads fit with your website and word of mouth, our guide to the [POEM framework](https://www.eeatminds.in/post/poem-framework-in-digital-marketing) explains it.
 
 ## How much do ad agencies in India charge?
 
@@ -287,7 +286,7 @@ Most of the big creative agencies don't publish fees. They quote after a brief, 
 | Minimum fee or percentage | Whichever is higher | From ₹7,000 a month | A minimum that eats a small budget |
 | Project fee | One price for one campaign or film | Quoted per brief | Revisions and usage rights left out |
 
-*Ranges come from [Rankyaan's published fees](https://rankyaan.com/google-ads-agency/) and [upGrowth's 2026 pricing guide](https://upgrowth.in/performance-marketing-retainer-pricing-india-2026/).*
+*Ranges come from [Rankyaan's published fees](https://rankyaan.com/google-ads-agency/) and a 2026 pricing guide by performance agency upGrowth.*
 
 ### Worked example: a ₹1.5 lakh Google Ads budget
 
@@ -335,10 +334,10 @@ If your budget is too small for an agency, a freelancer may suit you better. We'
 
 These just missed our top 10:
 
-- **Madison World:** Sam Balsara's independent group, best known for media planning and buying. Phone: [+91 22 6640 1500](tel:+912266401500). Email: [info@madisonindia.com](mailto:info@madisonindia.com).
+- **Madison World:** Sam Balsara's independent group, best known for media planning and buying. Phone: +91 22 6640 1500. Email: info@madisonindia.com.
 - **The Womb:** an independent whose Piramal Finance campaign won a Global Grand Effie in the 2025 Best of the Best awards.
 - **Tribes Communications:** second among independents at the 2026 ABBY Awards.
-- **Havas India:** the Indian arm of the Havas network, with creative, health and design units. Phone: [+91 22 6177 6177](tel:+912261776177).
+- **Havas India:** the Indian arm of the Havas network, with creative, health and design units. Phone: +91 22 6177 6177.
 
 ## Frequently asked questions
 
