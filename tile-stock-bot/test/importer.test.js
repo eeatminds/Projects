@@ -83,6 +83,30 @@ test('"Physical stock" / "Box" beats a generic "Quantity" column', () => {
   assert.equal(r.rows[0].size, '800x1600');
 });
 
+test('"NEW STOCK" is the stock when it is the only stock column; "BOX" wins when both are there', () => {
+  const buf = xlsx({
+    'PRM 600X1200': [
+      ['PREMIUM GVT&PGVT 600X1200 AS ON', '27.12.2026'],
+      ['COLOUR CODE', 'BATCH', 'SIZE', 'NEW STOCK', 'LOCATION'],
+      ['5001-ESS-GVT', 'SN08/25', 'BOX(1200X600)', 10, 'B15'],
+      ['PGVT'],
+      ['5001P-ESS-PGVT', 'SN 75', 'BOX(1200X600)', 180, 'p'],
+    ],
+    'PRM 800X1600': [
+      ['800X1600 PREMIUM GRADE AS ON', '27.12.2026'],
+      ['COLOUR CODE', 'BATCH', 'SIZE', 'BOX', 'LOCATION', 'NEW STOCK', 'DEFRENCE', 'LOCATION'],
+      ['5421-ESS-GVT', 'SS01/24', '796X1592', 8, 'WG1', 9, 1, 'WG1'],
+    ],
+  });
+  const r = importStock(buf, 'x.xlsx');
+  assert.deepEqual(r.sheetsSkipped, []);
+  assert.deepEqual(r.rows.map((x) => [x.code, x.category, x.size, x.qty]), [
+    ['5001', 'GVT', '600x1200', 10],
+    ['5001P', 'PGVT', '600x1200', 180],
+    ['5421', 'GVT', '800x1600', 8],
+  ]);
+});
+
 test('falls back to a grade-named quantity column and section rows set the grade', () => {
   const buf = xlsx({
     '50X50 OLDE': [

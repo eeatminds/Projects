@@ -159,7 +159,7 @@ No fixed template is needed. The bot looks for a header row and recognises commo
 | Meaning | Column names it understands |
 |---|---|
 | Design | COLOUR CODE, Design No, Code, Item Code, Mat_Cod |
-| Quantity | BOX, PHYSICAL STOCK, Closing Stock, Qty, Quantity, Stk_Box, Boxes, BXS |
+| Quantity | BOX, PHYSICAL STOCK, Closing Stock, Qty, Quantity, Stk_Box, Boxes, BXS; NEW STOCK only when the sheet has no other stock column |
 | Batch / shade | BATCH, Shade, Lot, Mat_Batno, Batches |
 | Size | SIZE (`600X600`, `BOX(1200X600)`, `794X1588` → 800x1600) |
 | Rack | LOCATION, Rack, L.NO |
@@ -211,7 +211,7 @@ If you ever want the official route, Meta's "Coexistence" lets the same number u
 ## For developers
 
 ```bash
-npm test            # 50 tests: Excel reading, replies, bot rules, reminder, photos, web API
+npm test            # 51 tests: Excel reading, replies, bot rules, reminder, photos, web API
 npm run sample      # make example godown files in sample_data/
 ```
 

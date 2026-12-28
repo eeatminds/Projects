@@ -41,7 +41,8 @@ const FIELD_EXACT = {
     'DEPOT', 'STORE', 'PLACE', 'LOC', 'GODOWNNAME', 'LOCATIONNAME', 'SHOWROOM'],
   qty: ['PHYSICALSTOCK', 'PHYSICALESTOCK', 'PHYSICAL', 'BOX', 'BOXES', 'NOOFBOXES', 'QTYBOXES', 'STOCKBOXES', 'BOXQTY',
     'CLOSINGSTOCK', 'CLOSINGQTY', 'CLOSING', 'BALANCE', 'BALANCEQTY', 'STOCK', 'STOCKQTY', 'AVAILABLESTOCK', 'AVAILABLE',
-    'AVLSTOCK', 'AVL', 'QTY', 'QUANTITY', 'CTNS', 'CARTONS'],
+    'AVLSTOCK', 'AVL', 'QTY', 'QUANTITY', 'CTNS', 'CARTONS',
+    'NEWSTOCK'], // last: used only when the sheet has no other stock column (Hubli "PRM 600X1200" since Dec)
   sqft: ['SQFT', 'STOCKSQFT', 'SQMT', 'SQM', 'AREA', 'QTYSQFT', 'TOTALSQFT'],
 };
 // For quantity the order above is the priority: "Physical stock" / "Box" beat a generic "Quantity".
@@ -65,7 +66,7 @@ const FIELD_CONTAINS = [
 const IGNORE_EXACT = new Set(['SRNO', 'SNO', 'SLNO', 'SL', 'NO', 'SERIAL', 'SR', 'ID', 'UNIT', 'UOM', 'S', 'SN', 'SERIALNO', 'PCS']);
 const IGNORE_CONTAINS = ['RATE', 'PRICE', 'MRP', 'AMOUNT', 'VALUE', 'REMARK', 'HSN', 'PERBOX', 'WEIGHT', 'GST', 'TAX',
   'DISCOUNT', 'REORDER', 'MINSTOCK', 'THICK', 'PCSBOX', 'BOXSQFT', 'COVERAGE', 'DATE', 'DIFF', 'DEFRENCE', 'DEFFRENCE',
-  'NEWSTOCK', 'GROUP'];
+  'GROUP'];
 
 const QTY_WORDS = /\b(closing|balance|available|avl|physical|stock|qty|quantity|boxes|box|ctns|cartons)\b/gi;
 
