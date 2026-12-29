@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="512" height="512" role="img" aria-label="Rankyaan"><title>Rankyaan</title>
+  <rect width="160" height="160" rx="38" fill="#0B0A24"/><g transform="translate(20 20)"><defs><linearGradient id="Aicg" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#7B5CFF"/><stop offset="1" stop-color="#22D3EE"/></linearGradient><linearGradient id="Aicf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#22D3EE00"/></linearGradient></defs>
+  <path d="M38 98 Q41 110 44 118 Q47 110 50 98 Z" fill="url(#Aicf)"/>
+  <path d="M44 4 C55 13 58 26 58 38 L58 96 Q58 100 54 100 L34 100 Q30 100 30 96 L30 38 C30 26 33 13 44 4 Z" fill="url(#Aicg)"/>
+  <path d="M30 80 L22 94 Q21 100 26 100 L30 100 Z" fill="#FFFFFF"/>
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M58 30 H74 A23 23 0 0 1 74 76 H58 Z M58 46 H72 A7 7 0 0 1 72 60 H58 Z"/>
+  <path d="M66 72 H86 L104 100 H84 Z" fill="#FFFFFF"/>
+  <circle cx="44" cy="34" r="5.5" fill="#0B0A24"/></g></svg>

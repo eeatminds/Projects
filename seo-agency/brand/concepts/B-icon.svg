@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="512" height="512" role="img" aria-label="Rankyaan"><title>Rankyaan</title>
+  <rect width="160" height="160" rx="38" fill="#081633"/><g transform="translate(20 20)"><defs><linearGradient id="Bicg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC300"/><stop offset="1" stop-color="#FF6A00"/></linearGradient><linearGradient id="Bicf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC300"/><stop offset="1" stop-color="#FF6A0000"/></linearGradient></defs>
+  <circle cx="48" cy="62" r="34" fill="none" stroke="#FFFFFF" stroke-width="11"/>
+  <path d="M73 87 L98 112" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+  <path d="M43 78 Q46 89 48 96 Q50 89 53 78 Z" fill="url(#Bicf)"/>
+  <path d="M38 60 L31 72 Q30 79 35 79 L38 79 Z M58 60 L65 72 Q66 79 61 79 L58 79 Z" fill="#FFFFFF" stroke="#081633" stroke-width="3" paint-order="stroke"/>
+  <path d="M48 4 C57 12 59 23 59 34 L59 76 Q59 80 55 80 L41 80 Q37 80 37 76 L37 34 C37 23 39 12 48 4 Z"
+        fill="url(#Bicg)" stroke="#081633" stroke-width="4.5" paint-order="stroke"/>
+  <path d="M43.5 40 L50 35.5 L50 64" stroke="#081633" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>

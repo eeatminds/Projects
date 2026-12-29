@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Marketing Agency in Bangalore, India | Rankyaan</title>
+<meta name="description" content="Rankyaan is a Bangalore digital marketing agency for SEO, Google Ads, social media and web design. We help businesses become #1 in their industry.">
+<link rel="icon" type="image/svg+xml" href="{{FAVICON}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   RANKYAAN MASTER STYLES. Copy this <style> block into every page.
+   Colour rules live in COLOR-GUIDE.md. Never hard-code a hex below
+   the :root block: always use a token.
+   ===================================================================== */
+:root{
+  /* Brand */
+  --ry-night:#070C1C;       /* scrolled header, footer, dark sections */
+  --ry-navy:#0B1F4B;        /* headings on light, logo "Rank", navy sections */
+  --ry-navy-700:#13306E;    /* navy hover, chart bars */
+  --ry-orange:#FF5A1F;      /* Launch Orange: primary CTA, accents, "yaan" */
+  --ry-orange-hi:#FF7A3D;   /* primary CTA hover */
+  --ry-burn:#C2410C;        /* small orange text on white, white-text buttons */
+  --ry-amber:#FFB020;       /* highlights on dark, star ratings */
+  --ry-blue:#1E4FD8;        /* text links on light */
+  /* Neutrals */
+  --ry-ink:#0B1F4B;         /* = navy, for headings */
+  --ry-text:#475569;        /* body text on white or cloud */
+  --ry-muted:#64748B;       /* captions, on WHITE only */
+  --ry-line:#E2E8F0;        /* borders, dividers */
+  --ry-cloud:#F5F7FB;       /* alternate light sections */
+  --ry-white:#FFFFFF;
+  --ry-mist:#A7B1C8;        /* body text on night or navy */
+  /* Effects */
+  --ry-grad-launch:linear-gradient(135deg,#FF7A3D 0%,#FF5A1F 45%,#E8400C 100%);
+  --ry-grad-night:radial-gradient(1200px 600px at 85% -10%,rgba(255,90,31,.28),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(30,79,216,.30),transparent 60%),#070C1C;
+  --ry-shadow:0 1px 2px rgba(11,31,75,.06),0 8px 24px rgba(11,31,75,.06);
+  --ry-shadow-lg:0 24px 60px rgba(7,12,28,.18);
+  /* Type and shape */
+  --ry-font-display:"Sora",system-ui,sans-serif;
+  --ry-font-body:"Inter",system-ui,sans-serif;
+  --ry-radius:16px; --ry-radius-lg:24px; --ry-radius-pill:999px;
+  --ry-container:1200px; --ry-header-h:76px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 17px/1.65 var(--ry-font-body);color:var(--ry-text);background:var(--ry-white);-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:var(--ry-blue);text-decoration-thickness:1px;text-underline-offset:3px}
+h1,h2,h3,h4{font-family:var(--ry-font-display);color:var(--ry-ink);line-height:1.12;letter-spacing:-.02em;margin:0 0 .5em}
+h1{font-size:clamp(38px,6vw,68px);font-weight:800}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+h3{font-size:21px;font-weight:700}
+p{margin:0 0 1em}
+.container{width:100%;max-width:var(--ry-container);margin:0 auto;padding:0 20px}
+.section{padding:clamp(64px,9vw,112px) 0}
+.section--cloud{background:var(--ry-cloud)}
+.section--night{background:var(--ry-grad-night);color:var(--ry-mist)}
+.section--navy{background:var(--ry-navy);color:var(--ry-mist)}
+.section--night h2,.section--night h3,.section--navy h2,.section--navy h3{color:var(--ry-white)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 var(--ry-font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--ry-burn);margin-bottom:16px}
+.section--night .eyebrow,.section--navy .eyebrow,.hero .eyebrow{color:var(--ry-orange)}
+.eyebrow::before{content:"";width:18px;height:2px;background:currentColor;border-radius:2px}
+.lead{font-size:clamp(17px,2vw,20px);max-width:640px}
+.hl{background:var(--ry-grad-launch);-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-head{max-width:720px;margin-bottom:48px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 16px/1 var(--ry-font-display);padding:16px 24px;border-radius:12px;text-decoration:none;border:2px solid transparent;transition:transform .15s ease,background .15s ease,box-shadow .15s ease;cursor:pointer}
+.btn:hover{transform:translateY(-1px)}
+.btn--primary{background:var(--ry-orange);color:var(--ry-night);box-shadow:0 10px 30px rgba(255,90,31,.35)}
+.btn--primary:hover{background:var(--ry-orange-hi)}
+.btn--navy{background:var(--ry-navy);color:var(--ry-white)}
+.btn--navy:hover{background:var(--ry-navy-700)}
+.btn--ghost-dark{border-color:rgba(255,255,255,.28);color:var(--ry-white)}
+.btn--ghost-dark:hover{border-color:var(--ry-white)}
+.btn--ghost-light{border-color:var(--ry-navy);color:var(--ry-navy)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ry-amber);outline-offset:3px}
+
+/* Header: transparent over the hero, Night once scrolled */
+.site-header{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--ry-header-h);display:flex;align-items:center;
+  background:linear-gradient(180deg,rgba(7,12,28,.55),rgba(7,12,28,0));transition:background .25s ease,box-shadow .25s ease,height .25s ease}
+.site-header.is-solid{background:rgba(7,12,28,.96);backdrop-filter:saturate(140%) blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.25);height:66px}
+.site-header .container{display:flex;align-items:center;gap:28px}
+.logo{display:block;height:44px;flex:none}
+.logo svg{height:100%;width:auto}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{color:rgba(255,255,255,.86);text-decoration:none;font:600 15px var(--ry-font-body)}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--ry-white)}
+.nav a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--ry-orange)}
+.header-phone{color:var(--ry-white);text-decoration:none;font:600 15px var(--ry-font-body);white-space:nowrap}
+.site-header .btn{padding:12px 18px;font-size:15px}
+.nav-toggle{display:none;margin-left:auto;background:none;border:0;color:#fff;padding:8px}
+@media (max-width:980px){
+  .nav,.header-phone{display:none}
+  .nav-toggle{display:block}
+  .site-header .btn{display:none}
+  .nav.is-open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--ry-night);padding:20px;gap:18px}
+}
+
+/* Hero */
+.hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:center;color:var(--ry-mist);background:var(--ry-grad-night);overflow:hidden;padding:calc(var(--ry-header-h) + 48px) 0 72px}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(180deg,#000 40%,transparent)}
+.hero .container{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+.hero h1{color:var(--ry-white)}
+.hero .lead{color:var(--ry-mist);margin-bottom:32px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:22px;margin-top:36px;font-size:14px;color:var(--ry-mist)}
+.trust b{color:var(--ry-white);font-family:var(--ry-font-display)}
+.stars{color:var(--ry-amber);letter-spacing:2px}
+.hero-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--ry-radius-lg);padding:28px;backdrop-filter:blur(8px)}
+.hero-card .row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px;color:rgba(255,255,255,.88)}
+.pos{font:800 14px var(--ry-font-display);color:var(--ry-night);background:var(--ry-amber);border-radius:8px;padding:4px 10px}
+.big{font:800 40px/1 var(--ry-font-display);color:var(--ry-white);margin-top:20px}
+.note{font-size:12px;color:rgba(167,177,200,.8)}
+@media (max-width:900px){.hero .container{grid-template-columns:1fr}}
+
+/* Cards and grids */
+.grid{display:grid;gap:24px}
+.grid--4{grid-template-columns:repeat(4,1fr)}
+.grid--3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:980px){.grid--4{grid-template-columns:repeat(2,1fr)}.grid--3{grid-template-columns:1fr}}
+@media (max-width:560px){.grid--4{grid-template-columns:1fr}}
+.card{background:var(--ry-white);border:1px solid var(--ry-line);border-radius:var(--ry-radius-lg);padding:28px;box-shadow:var(--ry-shadow);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+a.card{text-decoration:none;color:inherit;display:block}
+a.card:hover{transform:translateY(-4px);box-shadow:var(--ry-shadow-lg);border-color:rgba(255,90,31,.35)}
+.card p{color:var(--ry-text);margin:0}
+.icon{width:52px;height:52px;border-radius:14px;background:rgba(255,90,31,.10);display:grid;place-items:center;margin-bottom:18px}
+.icon svg{width:26px;height:26px;stroke:var(--ry-orange);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.more{display:inline-block;margin-top:14px;font:700 14px var(--ry-font-display);color:var(--ry-burn)}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat b{display:block;font:800 clamp(36px,4vw,52px)/1 var(--ry-font-display);color:var(--ry-white)}
+.stat b span{color:var(--ry-orange)}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* Process */
+.step{position:relative;padding-top:56px}
+.step::before{counter-increment:step;content:"0" counter(step);position:absolute;top:0;left:0;font:800 34px var(--ry-font-display);color:var(--ry-orange)}
+.steps{counter-reset:step}
+
+/* Case studies */
+.case{overflow:hidden;padding:0}
+.case .thumb{aspect-ratio:16/9;background:var(--ry-grad-night);display:grid;place-items:center;color:var(--ry-white);font:800 44px var(--ry-font-display)}
+.case .body{padding:24px}
+.tag{display:inline-block;font:600 12px var(--ry-font-body);color:var(--ry-navy);background:var(--ry-cloud);border-radius:var(--ry-radius-pill);padding:5px 12px;margin-bottom:10px}
+
+/* Testimonial */
+.quote{font:600 clamp(22px,2.6vw,30px)/1.4 var(--ry-font-display);color:var(--ry-white);max-width:880px;margin:0 0 24px}
+
+/* FAQ */
+.faq details{border-bottom:1px solid var(--ry-line);padding:20px 0}
+.faq summary{cursor:pointer;list-style:none;font:700 18px var(--ry-font-display);color:var(--ry-ink);display:flex;justify-content:space-between;gap:20px}
+.faq summary::after{content:"+";color:var(--ry-orange);font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:12px 0 0}
+
+/* CTA band */
+.cta-band{background:var(--ry-grad-launch);border-radius:var(--ry-radius-lg);padding:clamp(36px,6vw,64px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.cta-band h2{color:var(--ry-night);margin:0}
+.cta-band p{color:var(--ry-night);margin:8px 0 0;font-weight:500}
+.cta-band .btn{background:var(--ry-night);color:var(--ry-white)}
+
+/* Footer */
+.site-footer{background:var(--ry-night);color:var(--ry-mist);padding:72px 0 32px;font-size:15px}
+.site-footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px}
+.site-footer h4{color:var(--ry-white);font-size:15px;margin-bottom:14px}
+.site-footer a{color:var(--ry-mist);text-decoration:none;display:block;padding:4px 0}
+.site-footer a:hover{color:var(--ry-white)}
+.legal{border-top:1px solid rgba(255,255,255,.08);margin-top:48px;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px}
+@media (max-width:860px){.site-footer .cols{grid-template-columns:1fr 1fr}}
+
+/* WhatsApp button */
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.wa svg{width:30px;height:30px;fill:#fff}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER (same on every page) ============ -->
+<header class="site-header" id="top">
+  <div class="container">
+    <a class="logo" href="/" aria-label="Rankyaan home">{{LOGO_DARK}}</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/services/">Services</a>
+      <a href="/industries/">Industries</a>
+      <a href="/case-studies/">Case studies</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/about/">About</a>
+    </nav>
+    <a class="header-phone" href="tel:+910000000000">+91 00000 00000</a>
+    <a class="btn btn--primary" href="/contact/">Free growth audit</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO (dark, sits under the transparent header) ============ -->
+<section class="hero">
+  <div class="container">
+    <div>
+      <span class="eyebrow">Digital marketing agency · Bangalore, India</span>
+      <h1>We make businesses <span class="hl">#1 in their industry</span></h1>
+      <p class="lead">SEO, Google Ads, social media and websites, run by one growth team with one goal: putting you ahead of your competitors.</p>
+      <div class="hero-ctas">
+        <a class="btn btn--primary" href="/contact/">Get a free growth audit →</a>
+        <a class="btn btn--ghost-dark" href="/case-studies/">See case studies</a>
+      </div>
+      <div class="trust">
+        <span><span class="stars">★★★★★</span> <b>[X.X]</b> on Google</span>
+        <span><b>[XX]+</b> clients</span>
+        <span><b>[X]</b> industries</span>
+      </div>
+    </div>
+    <div class="hero-card" aria-label="Example client results">
+      <div style="font-size:13px;color:var(--ry-mist);margin-bottom:4px">Client keyword rankings</div>
+      <div class="row"><span>[keyword one]</span><span class="pos">#1</span></div>
+      <div class="row"><span>[keyword two]</span><span class="pos">#2</span></div>
+      <div class="row"><span>[keyword three]</span><span class="pos">#3</span></div>
+      <div class="big">+[XX]%</div>
+      <div class="note">Replace with a real client result before going live</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES (white section) ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">What we do</span>
+      <h2>Every channel your growth needs</h2>
+      <p class="lead">Pick one service or the full team. Every plan is measured on leads and revenue.</p>
+    </div>
+    <div class="grid grid--4">
+      <a class="card" href="/services/seo/"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 12l2-2 2 2 3-3"/></svg></div><h3>SEO</h3><p>Rank for the searches your buyers make.</p><span class="more">Learn more →</span></a>
+      <a class="card" href="/services/google-ads/"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><h3>Google Ads</h3><p>Paid search that pays for itself.</p><span class="more">Learn more →</span></a>
+      <a class="card" href="/services/social-media-marketing/"><div class="icon"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></div><h3>Social media</h3><p>Content and ads that build demand.</p><span class="more">Learn more →</span></a>
+      <a class="card" href="/services/performance-marketing/"><div class="icon"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div><h3>Performance marketing</h3><p>Meta and Google campaigns built on ROAS.</p><span class="more">Learn more →</span></a>
+      <a class="card" href="/services/website-design/"><div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div><h3>Web design</h3><p>Fast websites built to convert.</p><span class="more">Learn more →</span></a>
+      <a class="card" href="/services/local-seo/"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></div><h3>Local SEO</h3><p>Win the Google Maps results in your city.</p><span class="more">Learn more →</span></a>
+      <a class="card" href="/services/content-marketing/"><div class="icon"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><h3>Content marketing</h3><p>Articles that rank and earn trust.</p><span class="more">Learn more →</span></a>
+      <a class="card" href="/services/branding/"><div class="icon"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6L3.3 9.3l6.1-.7Z"/></svg></div><h3>Branding</h3><p>Identity that looks like the leader.</p><span class="more">Learn more →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS (night section) ============ -->
+<section class="section section--night">
+  <div class="container">
+    <div class="stats">
+      <div class="stat"><b>[XX]<span>+</span></b>Clients served</div>
+      <div class="stat"><b>[XX]<span>%</span></b>Average lead growth</div>
+      <div class="stat"><b>[X]<span>+</span></b>Years of experience</div>
+      <div class="stat"><b>[X.X]<span>★</span></b>Google rating</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS (cloud section) ============ -->
+<section class="section section--cloud">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">How we work</span><h2>From audit to #1 in four steps</h2></div>
+    <div class="grid grid--4 steps">
+      <div class="step"><h3>Audit</h3><p>Where you stand against your top competitors.</p></div>
+      <div class="step"><h3>Strategy</h3><p>A 90-day plan with targets you sign off.</p></div>
+      <div class="step"><h3>Launch</h3><p>Pages, campaigns and content go live.</p></div>
+      <div class="step"><h3>Report</h3><p>One monthly report on leads, not vanity metrics.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE STUDIES (white section) ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Results</span><h2>Businesses we launched to #1</h2></div>
+    <div class="grid grid--3">
+      <a class="card case" href="/case-studies/"><div class="thumb">+[XX]%</div><div class="body"><span class="tag">Real estate</span><h3>[Client]: [result headline]</h3><p>[One line on what changed.]</p></div></a>
+      <a class="card case" href="/case-studies/"><div class="thumb">#1</div><div class="body"><span class="tag">Healthcare</span><h3>[Client]: [result headline]</h3><p>[One line on what changed.]</p></div></a>
+      <a class="card case" href="/case-studies/"><div class="thumb">[X]x</div><div class="body"><span class="tag">Startup</span><h3>[Client]: [result headline]</h3><p>[One line on what changed.]</p></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIAL (navy section) ============ -->
+<section class="section section--navy">
+  <div class="container">
+    <span class="stars" aria-label="5 stars">★★★★★</span>
+    <p class="quote">“[A real client quote about the result they got, in their own words.]”</p>
+    <p><b style="color:#fff">[Name]</b>, [Role], [Company]</p>
+  </div>
+</section>
+
+<!-- ============ FAQ (white section) ============ -->
+<section class="section">
+  <div class="container" style="max-width:860px">
+    <div class="section-head"><span class="eyebrow">FAQ</span><h2>Questions we get asked</h2></div>
+    <div class="faq">
+      <details open><summary>How long until we see results?</summary><p>Paid campaigns bring leads in weeks. SEO usually shows clear movement in 3 to 6 months.</p></details>
+      <details><summary>Do you lock clients into long contracts?</summary><p>[Your policy.]</p></details>
+      <details><summary>What does it cost?</summary><p>Plans start from ₹[X] a month. See <a href="/pricing/">pricing</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BAND ============ -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="cta-band">
+      <div><h2>Ready to launch to #1?</h2><p>Get a free audit of your website and competitors. No obligation.</p></div>
+      <a class="btn" href="/contact/">Book my free audit →</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER (same on every page) ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="logo" href="/" aria-label="Rankyaan home" style="height:40px;margin-bottom:18px">{{LOGO_DARK}}</a>
+        <p>Your launchpad to #1. Digital marketing agency in Bangalore, India.</p>
+      </div>
+      <div><h4>Services</h4><a href="/services/seo/">SEO</a><a href="/services/google-ads/">Google Ads</a><a href="/services/social-media-marketing/">Social media</a><a href="/services/website-design/">Web design</a></div>
+      <div><h4>Company</h4><a href="/about/">About</a><a href="/case-studies/">Case studies</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a></div>
+      <div><h4>Contact</h4><p>[Street address]<br>Bengaluru, Karnataka [PIN]</p><a href="tel:+910000000000">+91 00000 00000</a><a href="mailto:hello@rankyaan.com">hello@rankyaan.com</a></div>
+    </div>
+    <div class="legal"><span>© <span id="yr">2026</span> Rankyaan. All rights reserved.</span><span><a href="/privacy/" style="display:inline">Privacy</a> · <a href="/terms/" style="display:inline">Terms</a></span></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/910000000000" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.3Z"/></svg></a>
+
+<script>
+/* Header: transparent at the top, Night once the page scrolls */
+(function(){
+  var h=document.querySelector('.site-header');
+  function onScroll(){h.classList.toggle('is-solid',window.scrollY>40)}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  var t=document.querySelector('.nav-toggle'),n=document.getElementById('nav');
+  t.addEventListener('click',function(){var o=n.classList.toggle('is-open');t.setAttribute('aria-expanded',o);h.classList.add('is-solid')});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
