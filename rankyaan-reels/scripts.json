@@ -12,14 +12,19 @@
     ]
   },
   "reply-first": {
-    "caption": "Priya replied to an enquiry 13 hours later. Another clinic had replied in 4 minutes.\n\nThe first one to reply usually gets the customer.\n\n(Priya is an example, not a real client.)\n\n#whatsappbusiness #customerenquiry #smallbusinessindia #clinicmarketing #marketingtips",
+    "caption": "Priya replied to an enquiry 13 hours later. Another clinic had replied in 4 minutes.\n\nNow WA Reach, our WhatsApp software, answers every new enquiry within a minute and follows up if they go quiet.\n\nSee it here: rankyaan.com/whatsapp-marketing-agency\n\n(Priya is an example, not a real client.)\n\n#whatsappmarketing #whatsappbusiness #leadfollowup #smallbusinessindia #clinicmarketing",
     "lines": [
-      "Priya owns a dental clinic.",
-      "At nine at night, someone messaged her, asking what braces cost.",
-      "Priya replied at ten the next morning.",
-      "By then, the patient had booked another clinic. They had answered in four minutes.",
-      "Now Priya's WhatsApp replies on its own, with the price range and a booking link.",
-      "The first one to reply usually gets the customer."
+      "Priya lost a patient while she was asleep.",
+      "At nine at night, someone messaged her dental clinic, asking what braces cost.",
+      "She replied at ten the next morning.",
+      "Too late. Another clinic had answered in four minutes.",
+      "Now she uses WA Reach, our WhatsApp software.",
+      "Every new enquiry gets a reply within a minute, and a follow-up if they go quiet.",
+      "The first one to reply usually gets the customer.",
+      {
+        "text": "See WA Reach at rankyaan.com.",
+        "say": "See W A Reach, at rank yaan dot com."
+      }
     ]
   },
   "followers-dont-pay": {

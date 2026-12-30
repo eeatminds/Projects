@@ -17,7 +17,7 @@ const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, de
 await page.goto('file://' + path.join(dir, 'template.html'));
 await page.evaluate(() => document.fonts.ready);
 page.on('pageerror', (e) => console.error('PAGE ERROR', e.message));
-const lines = JSON.parse(fs.readFileSync(path.join(dir, 'scripts.json'), 'utf8'))[id].lines;
+const lines = JSON.parse(fs.readFileSync(path.join(dir, 'scripts.json'), 'utf8'))[id].lines.map((l) => (typeof l === 'string' ? l : l.text));
 const timing = JSON.parse(fs.readFileSync(path.join(dir, 'work', id + '.vo.json'), 'utf8')); // from tts.py
 const info = await page.evaluate(([i, l, t]) => window.setup(i, l, t), [id, lines, timing]);
 fs.mkdirSync(path.join(dir, 'work'), { recursive: true });

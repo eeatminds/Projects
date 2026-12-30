@@ -61,6 +61,33 @@ body.th-orange #bg{background:var(--o)}
 .punch{font-size:158px;font-weight:800;line-height:1;letter-spacing:-6px;color:#fff}
 .punch .w{display:inline-block;white-space:pre}
 .punch .ink{color:var(--ink)}
+
+body.th-night #bg{background:#0f1428}
+body.th-night{color:#fff}
+body.th-night #cap .todo{color:rgba(255,255,255,.3)}
+body.th-night #bar i{background:rgba(255,255,255,.18)}body.th-night #bar i b{background:#fff}
+body.th-night #brand{outline:3px solid rgba(255,255,255,.35)}
+.card{color:var(--ink)}
+.star{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff}
+.moon{position:absolute;right:60px;top:10px;width:150px;height:150px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 90px rgba(255,233,168,.55)}
+.moon:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:#0f1428;left:-28px;top:-10px}
+.phone{width:440px;height:740px;margin:0 auto;border-radius:64px;background:#05070f;border:10px solid #3a4160;position:relative;overflow:hidden}
+.phone .scr{position:absolute;inset:0;background:linear-gradient(160deg,#27335e,#141a33);opacity:0}
+.phone .time{position:absolute;left:0;right:0;top:120px;text-align:center;font-size:110px;font-weight:800;color:#fff;letter-spacing:-4px}
+.phone .note{position:absolute;left:22px;right:22px;top:330px;background:#fff;color:#141414;border-radius:30px;padding:22px 26px;font-size:32px;font-weight:700;line-height:1.25}
+.phone .note b{display:block;font-size:26px;color:#11703a;margin-bottom:6px}
+.zz{position:absolute;font-size:110px;font-weight:800;color:#8fa0ff;left:60px;top:300px}
+.racerow{margin-bottom:46px}.racerow b{display:flex;justify-content:space-between;font-size:50px;font-weight:800;margin-bottom:16px}
+.track{height:86px;border:5px solid var(--ink);border-radius:24px;background:#fff;overflow:hidden;box-shadow:8px 8px 0 var(--ink)}
+.track i{display:block;height:100%;width:0}
+.wordmark{font-size:190px;font-weight:800;letter-spacing:-8px;line-height:.95}
+.wordmark span{color:var(--o)}
+.step{display:flex;align-items:center;gap:30px;margin-bottom:30px;position:relative}
+.step .n{width:92px;height:92px;border-radius:50%;border:5px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:800;flex:none;box-shadow:6px 6px 0 var(--ink);z-index:2}
+.step .n.o{background:var(--o);color:#fff}
+.step .tx{font-size:50px;font-weight:800;letter-spacing:-1px;line-height:1.1}.step .tx small{display:block;font-size:34px;font-weight:700;color:#77726a;margin-top:6px}
+.rail{position:absolute;left:43px;top:46px;width:6px;background:var(--ink);transform-origin:top}
+.url{display:inline-block;background:var(--ink);color:#fff;border-radius:70px;padding:28px 44px;font-size:50px;font-weight:800;letter-spacing:-1px;box-shadow:10px 10px 0 var(--o)}
 </style></head><body>
 <div id="cam">
 <div id="bg"></div>
@@ -86,14 +113,15 @@ window.setup=function(id,lines,timing){
     const el=document.createElement('div');el.className='scene'+(v.full?' full':'');el.innerHTML='<div class="fit">'+v.html+'</div>';stage.appendChild(el);
     // shrink a visual that is taller than its zone, so it never runs into the captions
     if(!v.full){el.style.display='flex';const fit=el.firstChild,h=fit.offsetHeight+(v.grow||0)+50;el.style.display='';if(h>800){fit.style.transformOrigin='50% 50%';fit.style.transform=`scale(${800/h})`}}
-    SC.push({el,start:t,end:t+dur,dur,up:v.up,theme:v.theme||'paper',nocap:v.nocap,caps:captions(lines[i],timing.voiced[i],timing.lead),
+    SC.push({el,start:t,end:t+dur,dur,up:v.up,theme:v.theme||'paper',themeFn:v.themeFn,nocap:v.nocap,caps:captions(lines[i],timing.voiced[i],timing.lead),
       q:s=>el.querySelector(s),qa:s=>[...el.querySelectorAll(s)]});
     t+=dur;bar.insertAdjacentHTML('beforeend','<i><b></b></i>')});
   TOTAL=t;return {total:TOTAL,starts:SC.map(s=>s.start)}};
 window.seek=function(t){
   let cur=SC[SC.length-1];SC.forEach(s=>{if(t>=s.start&&t<s.end)cur=s});
-  document.body.className='th-'+cur.theme;
   const lt=t-cur.start;
+  document.body.className='th-'+(cur.themeFn?cur.themeFn(lt,cur.dur):cur.theme);
+  document.getElementById('bg').style.background='';
   const z=1+0.045*(1-oc(P(lt,0,.4)))+0.008*Math.sin(t*1.1);
   document.getElementById('cam').style.transform=`scale(${z}) rotate(${0.25*Math.sin(t*.9)}deg)`;
   SC.forEach((s,i)=>{document.querySelectorAll('#bar i b')[i].style.width=(clamp((t-s.start)/s.dur)*100)+'%';s.el.style.display=s===cur?'flex':'none'});

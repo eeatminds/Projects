@@ -86,6 +86,45 @@ function punch(text){
     part.split(/(\s+)/).forEach(tok=>{if(!tok)return;if(/^\s+$/.test(tok)){h+=' ';return}h+=`<span class="w k${ink?' ink':''}" data-t="${(.08+i*.16).toFixed(2)}" data-fx="slam">${esc(tok)}</span>`;i++})});
   return {theme:'orange',nocap:true,full:true,html:`<div class="punch">${h}</div>`,up:()=>{}}}
 
+
+// ---------- Priya's reel: night, race, product ----------
+const STARS=(()=>{let h='';for(let i=0;i<16;i++)h+=`<div class="star" style="left:${(i*197)%900}px;top:${(i*113)%700}px;opacity:${.3+((i*37)%60)/100};transform:scale(${.6+((i*53)%10)/10})"></div>`;return h})();
+function nightPhone(){
+  return {theme:'night',html:`<div style="position:relative;height:760px">${STARS}<div class="moon"></div><div class="zz">z</div><div class="zz">z</div><div class="zz">z</div>
+    <div class="phone"><div class="scr"></div><div class="time" style="opacity:0">9:02</div><div class="note" style="opacity:0"><b>WhatsApp · now</b>Hi, how much do braces cost?</div></div></div>`,
+    up:(lt,q,qa,dur)=>{const t0=dur*.42,on=P(lt,t0,.14),n=P(lt,t0+.12,.3);q('.scr').style.opacity=on;q('.time').style.opacity=on;
+      const nt=q('.note');nt.style.opacity=clamp(n*3);nt.style.transform=`translateY(${(1-ob(clamp(n,.001,1)))*-80}px)`;
+      const buzz=lt>t0&&lt<t0+.7?1:0;q('.phone').style.transform=`translateX(${Math.sin(lt*85)*9*buzz}px) rotate(${Math.sin(lt*70)*1.2*buzz}deg)`;
+      qa('.zz').forEach((z,i)=>{const c=((lt*.7+i*.33)%1);z.style.opacity=(1-on)*Math.sin(c*Math.PI);z.style.transform=`translate(${c*70+i*10}px,${-c*220}px) scale(${.5+c*.8})`})}}}
+function dawn(){
+  return {themeFn:(lt,dur)=>io(P(lt,.2,dur*.6))<.5?'night':'paper',
+    html:`<div style="position:relative;height:700px"><div class="moon mn" style="left:120px;right:auto"></div><div class="sun" style="position:absolute;right:110px;top:0;width:190px;height:190px;border-radius:50%;background:#ff5a1f;border:6px solid #141414"></div>
+      <div class="card" style="position:absolute;left:60px;right:60px;top:250px;padding:50px 20px;text-align:center"><div class="clk" style="font-size:170px;font-weight:800;letter-spacing:-7px;line-height:1">9:02 PM</div></div>`+
+      KF(.8,'slam','13 hours later','tag o sticker','font-size:54px;padding:20px 40px;right:20px;top:560px;box-shadow:8px 8px 0 #141414','data-rot="-5"')+`</div>`,
+    up:(lt,q,qa,dur)=>{const g=io(P(lt,.2,dur*.6)),mins=(21*60+2)+g*(13*60+2),m=Math.floor(mins)%1440,h24=Math.floor(m/60),mm=m%60;
+      q('.clk').textContent=`${((h24+11)%12)+1}:${String(mm).padStart(2,'0')} ${h24<12?'AM':'PM'}`;
+      const c=(a,b)=>Math.round(lerp(a,b,g));document.getElementById('bg').style.background=`rgb(${c(15,242)},${c(20,237)},${c(40,228)})`;
+      q('.mn').style.opacity=1-g;q('.mn').style.transform=`translateY(${-260*g}px)`;q('.mn').style.boxShadow='none';
+      q('.sun').style.opacity=g;q('.sun').style.transform=`translateY(${260*(1-g)}px) scale(${1+.04*Math.sin(lt*5)})`}}}
+function race(){
+  return {html:`<div style="position:relative"><div class="racerow"><b>Another clinic <span class="la">0 min</span></b><div class="track"><i class="fa" style="background:#11a04f"></i></div></div>
+      <div class="racerow"><b>Priya <span class="lb">0 min</span></b><div class="track"><i class="fb" style="background:#e5484d"></i></div></div>`+
+      KF(.72,'slam','Patient booked elsewhere','tag o sticker','font-size:52px;padding:22px 38px;left:120px;top:400px;box-shadow:8px 8px 0 #141414','data-rot="-4"')+`<div style="height:120px"></div></div>`,
+    up:(lt,q,qa,dur)=>{const a=oc(P(lt,dur*.12,dur*.12)),b=P(lt,dur*.2,dur*.5);q('.fa').style.width=(7*a)+'%';q('.la').textContent=Math.round(4*a)+' min';q('.la').style.color=a>=1?'#11703a':'#141414';
+      q('.fb').style.width=(100*b)+'%';const mins=4+b*(13*60-4);q('.lb').textContent=mins<60?Math.round(mins)+' min':Math.round(mins/60)+' hours';q('.lb').style.color=b>.3?'#b42318':'#141414'}}}
+function product(){
+  const row=(i,n,tag,cls,msg)=>`<div class="av" style="display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#77726a">${i}</div><div style="flex:1"><div style="font-size:40px;font-weight:800">${n}</div><div style="font-size:30px;font-weight:700;color:#77726a">${msg}</div></div><span class="tag ${cls}">${tag}</span>`;
+  return {html:`<div class="center">`+KF(.3,'slam','WA <span>Reach</span>','wordmark')+KF(.58,'rise','WhatsApp software by Rankyaan','tag grey','font-size:40px;padding:14px 32px;margin:26px 0 40px')+`</div>
+    <div class="card"><div class="hd">Shared inbox</div>`+KF(.5,'right',row('PS','Priya S.','New','o','Website form · just now'),'rowc')+KF(.62,'right',row('RK','Rahul K.','Follow-up','grey','Shall we book a visit?'),'rowc')+KF(.74,'right',row('AN','Anita N.','Campaign','g','Festival offer'),'rowc')+`</div>`,up:()=>{}}}
+function timeline(){
+  const st=[[.04,'1','','New enquiry comes in',''],[.2,'2','o','Reply sent on WhatsApp','within a minute'],[.55,'3','','Follow-up','day 1'],[.68,'4','','Follow-up','day 3'],[.82,'5','o','Stops when they reply','']];
+  let h='';st.forEach(s=>h+=KF(s[0],'left',`<div class="n ${s[2]}">${s[1]}</div><div class="tx">${s[3]}${s[4]?`<small>${s[4]}</small>`:''}</div>`,'step'));
+  return {html:`<div style="position:relative;padding-left:40px"><div class="rail" style="left:83px;height:${(st.length-1)*132}px"></div>${h}</div>`,
+    up:(lt,q,qa,dur)=>{q('.rail').style.transform=`scaleY(${P(lt,dur*.04,dur*.8)})`}}}
+function endcard(){
+  return {nocap:true,full:true,html:`<div>`+K(.1,'slam','WA <span>Reach</span>','wordmark','font-size:230px')+K(.5,'rise','WhatsApp software that replies to every new enquiry and follows up.','','font-size:60px;font-weight:800;line-height:1.15;letter-spacing:-1.5px;margin:40px 0 60px')+
+    K(.9,'pop','rankyaan.com/whatsapp-marketing-agency','url','font-size:37px;padding:26px 34px;white-space:nowrap;transform-origin:left')+K(1.3,'rise','From ₹999 a month + GST','tag grey','font-size:40px;padding:14px 32px;margin-top:50px')+`</div>`,up:()=>{}}}
+
 // ---------- the three reels ----------
 window.VIS={
   'leads-not-customers':[
@@ -97,12 +136,14 @@ window.VIS={
     dots(60,14,12,50,'leads','customers'),
     punch('Count *customers,* not leads.')],
   'reply-first':[
-    person('P','Priya','Dental clinic'),
-    chat("Priya's Dental Clinic",[['in','Hi, how much do braces cost?','9:02 PM',.3]]),
-    clockChat("Priya's Dental Clinic",[['in','Hi, how much do braces cost?','9:02 PM',-1],['out','Hello! Braces start from ₹35,000.','10:04 AM',.72]]),
-    chat("Priya's Dental Clinic",[['in','Hi, how much do braces cost?','9:02 PM',-1],['out','Hello! Braces start from ₹35,000.','10:04 AM',-1],['in','Thanks, I have already booked with another clinic.','10:06 AM',.12]],['They replied in 4 minutes',.6]),
-    chat("Priya's Dental Clinic",[['in','Hi, how much do braces cost?','9:02 PM',.05],['out','Hi! Braces start from ₹35,000.<br><u>Book a free check-up</u>','9:02 PM',.3,'Auto-reply'],['in','Booked for Saturday. Thank you!','9:05 PM',.78]]),
-    punch('The first one to reply usually *gets the customer.*')],
+    nightPhone(),
+    Object.assign(chat("Priya's Dental Clinic",[['in','Hi, how much do braces cost?','9:02 PM',.3]]),{theme:'night'}),
+    dawn(),
+    race(),
+    product(),
+    timeline(),
+    punch('The first one to reply usually *gets the customer.*'),
+    endcard()],
   'followers-dont-pay':[
     person('A','Arjun','Modular kitchens'),
     metrics(['Followers',0,18000,.08,'#141414'],['Reel views',0,240000,.5,'#141414']),

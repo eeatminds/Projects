@@ -15,7 +15,8 @@ k = Kokoro(f"{MODEL_DIR}/kokoro-v1.0.onnx", f"{MODEL_DIR}/voices-v1.0.bin")
 GAP = 0.30  # silence after each line
 parts, durs, voiced = [], [], []
 for line in lines:
-    x, sr = k.create(line, voice=voice, speed=1.04, lang="en-us")
+    say = line["say"] if isinstance(line, dict) else line  # "say" spells out how to pronounce it
+    x, sr = k.create(say, voice=voice, speed=1.04, lang="en-us")
     loud = np.where(np.abs(x) > 0.01)[0]
     x = x[max(0, loud[0] - int(0.05 * sr)): loud[-1] + int(0.08 * sr)]
     x = np.concatenate([np.zeros(int(0.10 * sr)), x, np.zeros(int(GAP * sr))])
