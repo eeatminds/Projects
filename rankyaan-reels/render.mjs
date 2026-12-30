@@ -1,4 +1,4 @@
-// Renders one reel from reels.json: node render.mjs <reel-id> [--stills]
+// Renders one reel from scenes.js: node render.mjs <reel-id> [--stills]
 // Frames are captured deterministically (seek(t) per frame) and piped to ffmpeg.
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright'); // resolved through NODE_PATH when installed globally
@@ -10,24 +10,25 @@ import { fileURLToPath } from 'node:url';
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const id = process.argv[2];
 const stills = process.argv.includes('--stills');
-const reel = JSON.parse(fs.readFileSync(path.join(dir, 'reels.json'), 'utf8'))[id];
-if (!reel) throw new Error('unknown reel ' + id);
 const FPS = 30;
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
 await page.goto('file://' + path.join(dir, 'template.html'));
 await page.evaluate(() => document.fonts.ready);
-const info = await page.evaluate((s) => window.setup(s), reel.scenes);
+page.on('pageerror', (e) => console.error('PAGE ERROR', e.message));
+const info = await page.evaluate((i) => window.setup(i), id);
 fs.mkdirSync(path.join(dir, 'work'), { recursive: true });
 fs.writeFileSync(path.join(dir, 'work', id + '.timing.json'), JSON.stringify(info));
 
 if (stills) {
-  // One frame near the end of each scene, for review.
+  // Three frames per scene (early, middle, late), for review.
   for (let i = 0; i < info.starts.length; i++) {
     const end = i + 1 < info.starts.length ? info.starts[i + 1] : info.total;
-    await page.evaluate((t) => window.seek(t), end - 0.35);
-    await page.screenshot({ path: path.join(dir, 'work', `${id}-s${i + 1}.jpg`), type: 'jpeg', quality: 80 });
+    for (const [k, f] of [0.3, 0.62, 0.93].entries()) {
+      await page.evaluate((t) => window.seek(t), info.starts[i] + (end - info.starts[i]) * f);
+      await page.screenshot({ path: path.join(dir, 'work', `${id}-s${String(i + 1).padStart(2, '0')}${'abc'[k]}.jpg`), type: 'jpeg', quality: 80 });
+    }
   }
 } else {
   const silent = path.join(dir, 'work', id + '.silent.mp4');

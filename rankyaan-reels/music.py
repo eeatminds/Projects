@@ -40,6 +40,18 @@ def hat():
     return x * np.exp(-np.arange(len(x)) / SR / 0.012)
 
 
+def clap():
+    x = rng.standard_normal(int(0.16 * SR))
+    x = np.diff(x, prepend=0)
+    t = np.arange(len(x)) / SR
+    return x * (np.exp(-t / 0.05) + 0.6 * np.exp(-np.abs(t - 0.012) / 0.004))
+
+
+def impact():
+    t = np.arange(int(0.5 * SR)) / SR
+    return np.sin(2 * np.pi * (38 + 70 * np.exp(-t / 0.05)) * t) * np.exp(-t / 0.16)
+
+
 def note(freq, length, bright=0.25):
     t = np.arange(int(length * SR)) / SR
     s = np.sin(2 * np.pi * freq * t) + bright * np.sin(4 * np.pi * freq * t) + 0.5 * bright * np.sin(6 * np.pi * freq * t)
@@ -60,7 +72,7 @@ def pop():
     return np.sin(2 * np.pi * (900 - 3500 * t) * t) * np.exp(-t / 0.018)
 
 
-BPM = 112
+BPM = 124
 beat = 60 / BPM
 bar = beat * 4
 # A minor: A, F, C, G (roots), one bar each.
@@ -75,6 +87,9 @@ while b * beat < total:
     if not intro:
         add(k, t0, 0.9)
         add(h, t0 + beat / 2, 0.16)
+        add(h, t0 + beat / 4, 0.07)
+        if b % 2 == 1:  # clap on beats 2 and 4
+            add(clap(), t0, 0.32)
     add(note(root, beat * 0.95, 0.5), t0, 0.42)
     for e in range(2):
         semi = arp[(b * 2 + e) % len(arp)]
@@ -84,6 +99,7 @@ while b * beat < total:
 for s in starts[1:]:
     add(whoosh(), s - 0.42, 0.5)
     add(pop(), s + 0.02, 0.35)
+    add(impact(), s + 0.03, 0.55)
 # Lift into the call to action.
 add(whoosh(1.1), starts[-1] - 1.05, 0.7)
 
