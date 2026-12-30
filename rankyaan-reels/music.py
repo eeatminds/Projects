@@ -8,7 +8,7 @@ import numpy as np
 
 SR = 44100
 rid = sys.argv[1]
-info = json.load(open(f"work/{rid}.timing.json"))
+info = json.load(open(f"work/{rid}.timing.json"))  # written by render.mjs
 total, starts = info["total"], info["starts"]
 n = int(total * SR)
 out = np.zeros(n + SR)
