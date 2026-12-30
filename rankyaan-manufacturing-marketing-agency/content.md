@@ -59,16 +59,17 @@ Google suggested all of these when we typed the topic in, set to India, on 30 De
 | Phrase people type | Where the page answers it |
 |---|---|
 | digital marketing agency manufacturing (main keyword) | Title, H1, URL |
-| digital marketing agency for manufacturing | Title, URL, section 11 heading |
+| digital marketing agency for manufacturing, manufacturing digital marketing agency | Title, URL, section 11 heading |
 | digital marketing agency for manufacturing companies | H1 |
 | digital marketing agency for manufacturers | Meta description, first sentence of the page, first sentence of section 6 |
-| digital marketing agency for manufacturing industry | Section 13 heading, in a natural form |
-| b2b marketing agency for manufacturers in india, digital marketing for industrial companies | Section 6, first paragraph |
+| digital marketing agency for manufacturing industry, marketing agency for manufacturing industry | Headings of sections 5 and 13, in a natural form |
+| b2b marketing agency for manufacturers in india, industrial digital marketing agency, digital marketing for industrial companies | Section 6, first paragraph |
 | digital marketing services for manufacturers | Section 6 heading |
 | seo agency for manufacturers, seo services for manufacturing companies | Section 6, SEO |
 | google ads for manufacturers | Section 6, Google Ads |
-| social media marketing for manufacturers | Section 6, factory videos and social media |
+| social media marketing for manufacturers | Section 6, LinkedIn, and factory videos and social media |
 | lead generation for manufacturing company, b2b lead generation for manufacturers | Section 3, and the first paragraph of section 6 |
+| how to generate leads for manufacturing company | Sections 3 and 8 |
 | how to market a manufacturing company, marketing strategy for manufacturing company | Section 8 |
 | best digital marketing agency for manufacturers | Section 11, how to choose |
 
@@ -80,11 +81,11 @@ Google suggested all of these when we typed the topic in, set to India, on 30 De
 
 **Line under the H1:** Whatever you make, we get you qualified leads.
 
-Rankyaan is a digital marketing agency for manufacturers, based in Bengaluru. We use SEO, Google Ads, LinkedIn and a website that works as your catalogue to bring you enquiries worth quoting for, from India and abroad. They come through your own website and ads, and no other supplier is sent a copy.
+Rankyaan is a digital marketing agency for manufacturers, based in Bengaluru. We use SEO, Google Ads, LinkedIn and a website that works as your catalogue to bring you enquiries worth quoting for, from India and abroad. We block the searches that bring job seekers and scrap dealers, and your sales team decides which enquiries count as qualified. Every enquiry comes through your own website or ads and goes only to you.
 
 Search "top tiles company in india" on Google and look for Naveen Tile's guide to tile makers. We wrote it, and on 23 November 2026 it was the first result in India, just below Google's AI answer. We also run Google Ads for Recmann, which makes cranes and hoists in Thane. Its managing director says almost every enquiry is a genuine industrial buyer.
 
-Google Ads management starts at ₹7,000 a month and SEO for a factory usually at ₹29,999, both plus GST. You can leave with 30 days' notice.
+Google Ads management starts at ₹7,000 a month and SEO is ₹29,999 a month on our Growth plan, both plus GST. You pay Google for the ads separately, and you can leave with 30 days' notice.
 
 Buttons: [Get a free audit](https://rankyaan.com/contact/) | [Chat on WhatsApp](https://wa.me/917483175339?text=Hi%20Rankyaan%2C%20we%20are%20a%20manufacturer%20and%20would%20like%20a%20free%20audit.%20We%20make%3A%20)
 
@@ -92,9 +93,9 @@ Buttons: [Get a free audit](https://rankyaan.com/contact/) | [Chat on WhatsApp](
 
 **H2:** Why manufacturers get so many junk leads
 
-Job seekers, students, scrap dealers and, if you make valves, heart patients all type your product's name into Google. If one of them clicks your ad, you pay for it, and your sales desk may get the call as well.
+Job seekers, students, scrap dealers and, if you make valves, heart patients all type your product's name into Google. If one of them clicks your ad, you pay for it, and your sales team may get the call as well.
 
-On 30 December 2026 we typed product names into Google, set to India, often with a word like "price" or "suppliers" after them. These are some of its suggestions, with our guess at who is asking in brackets.
+On 30 December 2026 we typed product names into Google, set to India, often with a word like "price" or "suppliers" after them. These are some of its suggestions, with our guess, in brackets, at who is asking.
 
 | You make | Your buyer types | Someone else types |
 |---|---|---|
@@ -106,15 +107,15 @@ On 30 December 2026 we typed product names into Google, set to India, often with
 | Copper wire | "bare copper wire manufacturers in india" | "copper wire scrap rate today" (has scrap to sell) |
 | Pipes | "hdpe pipe suppliers in chennai" | "pvc pipe manufacturing business profit margin" (wants to open the same factory) |
 
-Type your own product into Google and read the suggestions before you press search. We plan your pages and ads around the buyers' searches and block the others in Google Ads, where they're called negative keywords. Every week we read the searches your ads appeared for and block whatever got through.
+Type your product into Google and read the suggestions before you press search. We plan your pages and ads around the buyers' searches and block the others in Google Ads, where they're called negative keywords. Every week we read the searches your ads appeared for and block whatever got through.
 
-Someone who wants two pieces can type exactly what a bulk buyer types, so we put your smallest order on the product page and ask for the quantity on the form.
+Someone who wants two pieces can type exactly what a bulk buyer types, so we put your minimum order on the product page and ask for the quantity on the form.
 
 ### 3. Qualified leads
 
 **H2:** What is a qualified lead for a manufacturer?
 
-For a manufacturer, a qualified lead is an enquiry your sales team can quote for without ringing back to ask what is needed. It names something you make, with the grade or size, in a quantity at or above your smallest order, and you can deliver to the place. You tell us the smallest order and the places, and we write both into your plan in week 1.
+For a manufacturer, a qualified lead is an enquiry your sales team would send a quotation for. The buyer wants a product you make, in a grade or size you can supply and a quantity at or above your minimum order, delivered to a place you serve. You tell us the minimum order and the places, and we write both into your plan in week 1.
 
 Both enquiries below are examples we made up, though you've probably had the first one this week.
 
@@ -126,9 +127,9 @@ A first name and a mobile number
 
 Purchase manager, water supply contractor
 
-A lead generation report can count both of these, but only the second is a qualified lead. The first person needs a pipe shop, and your form can say so.
+A lead generation report can count both of these, but only the second is a qualified lead. The first person needs a pipe shop, and they'd know that if your form stated your minimum order.
 
-Your sales team marks which enquiries were worth a quotation, and we report that count to you as your qualified leads. We can send those marks back to Google Ads, which has a [goal for qualified leads](https://support.google.com/google-ads/answer/11459091?hl=en). Its bidding can then look for more enquiries like the ones you quoted for.
+Some good buyers send only one line and expect a call, so your sales team has the final say. It marks the enquiries that were worth a quotation, and we report that count to you as your qualified leads. We can send that information to Google Ads, which has a [goal for qualified leads](https://support.google.com/google-ads/answer/11459091?hl=en). Its bidding can then look for more enquiries like the ones you quoted for.
 
 ### 4. Naveen Tile and Recmann
 
@@ -138,9 +139,9 @@ Your sales team marks which enquiries were worth a quotation, and we report that
 
 When we started, Naveen Tile didn't show up on Google for any of the searches a tile buyer makes. It's the brand of Murudeshwar Ceramics, a listed company with plants in Sira and Karaikal. We repaired the technical faults on its site, wrote pages around those searches and built the website it has today.
 
-People choosing a tile maker compare a few names first, so one of those pages is [a guide to the top ten tile companies in India](https://naveentile.com/blog/top-10-tiles-company-in-india/). Naveen is first in it, as you'd expect, and Kajaria, Somany and other rivals are there too. When we searched ["top tiles company"](https://www.google.com/search?q=top+tiles+company) from Bengaluru on 3 December 2026, this guide was the first result. For India as a whole, it was on the first page on 25 December. Google changes the order by place and day, so look on your own phone.
+People choosing a tile maker compare a few names first, so one of those pages is [a guide to the top ten tile companies in India](https://naveentile.com/blog/top-10-tiles-company-in-india/). Naveen is first in it, as you'd expect, and Kajaria, Somany and other rivals are there too. This is the guide that came first for "top tiles company in india" in November. It also comes up for a shorter search, ["top tiles company"](https://www.google.com/search?q=top+tiles+company). For that one it was the first result from Bengaluru on 3 December 2026, and on the first page for India as a whole on 25 December. Google changes the order by place and day, so look on your phone.
 
-The catalogue lists 145 tiles by room, size and type. Open [4119 Volga Blue](https://naveentile.com/product/4119-volga-blue/), choose 80 boxes, and the page shows 1,240 sq ft and an estimated ₹93,000 before anyone picks up the phone. The Google Ads we added later bring in enquiries from outside India.
+The catalogue lists 145 tiles by room, size and type. Open [4119 Volga Blue](https://naveentile.com/product/4119-volga-blue/), choose 80 boxes, and the page shows 1,240 sq ft and an estimated price of ₹93,000. The Google Ads we added later bring in enquiries from outside India.
 
 **H3:** Google Ads for Recmann
 
@@ -152,42 +153,49 @@ Samuel Arulraj Leslie, Managing Director, Recmann Hoists & Cranes Pvt Ltd
 
 ### 5. Any material
 
-**H2:** What buyers check first, whatever you make
+**H2:** Manufacturing industries we take on, and what their buyers check first
 
-We take on factories in any manufacturing industry. If the details below are inside a PDF today, we move them onto the page, one product at a time.
+We'll take on a factory in any industry, and the 17 below are examples. Most buyers check the type or grade and the size first, and often a standard or certificate as well. If those are inside a PDF today, we move them onto the page, one product at a time.
 
 | You make | What a buyer checks first |
 |---|---|
 | Tiles | Type (glazed vitrified, double charge or ceramic), size, finish, pieces in a box, price per square foot |
-| Granite and marble | Colour, finish (polished, flamed or leathered), thickness, slab size |
-| Steel plate | Grade and quality under IS 2062 (E250 BR, for example), thickness, width, mill test certificate |
-| Castings | Metal and grade (FG 260 under IS 210, for example), weight of one piece, rough or machined |
-| Machined parts | Machines, largest part size, materials, tolerance, smallest batch |
-| Valves | Type (ball, gate or globe), size, pressure class, body material, end connection |
-| Pumps | Type, flow, head, motor HP, suction and delivery size |
-| HDPE water pipe | Diameter, PE 80 or PE 100, pressure rating, IS 4984 |
-| Corrugated boxes | Number of plies, GSM, burst factor, inside size |
-| Cotton yarn | Count, combed or carded, strength |
-| EOT cranes | Safe working load, span, height of lift, duty class |
+| Granite and marble | Colour, finish (polished, honed or leathered), thickness, slab size |
 | Plywood | Grade (MR, BWR or BWP), thickness |
+| Steel plate | Grade and quality under IS 2062 (E250 BR, for example), thickness, width, mill test certificate |
+| Castings | Metal and grade (FG 260 under IS 210, for example), lightest and heaviest piece you pour, rough or machined, who pays for the pattern |
+| Machined parts | Machines, largest part size, materials, tolerance, smallest batch |
+| Auto components | Part number or drawing, material, IATF 16949 certificate, monthly volume |
+| Valves | Type (ball, gate or globe), size, pressure class, body and seat material, end connection, IBR certificate for steam |
+| Pumps | Type, the liquid, flow, head, motor HP, body material, suction and delivery size |
+| HDPE water pipe | Diameter, PE 80 or PE 100, pressure rating, IS 4984 |
+| Power cables | Copper or aluminium, number of cores, size in sq mm, voltage grade, PVC (IS 1554) or XLPE (IS 7098) insulation, armoured or not |
+| Moulded plastic parts | Material (PP, ABS or nylon), weight of one piece, machine tonnage, who pays for the mould |
+| Corrugated boxes | Number of plies, GSM, burst factor, inside size |
+| Cotton yarn | Count, combed or carded, ring-spun or open-end, strength |
+| Chemicals | CAS number, purity, grade, pack size, certificate of analysis |
+| Packaged food | FSSAI licence, pack size, shelf life, whether you pack under the buyer's brand |
+| EOT cranes | Safe working load, span, height of lift, duty class, single or double girder |
 
-If yours isn't here, we ask your sales team in the first week what the trade calls it, which grades and sizes sell, and who asks about it without ever buying. A wrong grade or tolerance can cost you an order, so someone on your side reads each page before it goes live.
+Whatever you make, we ask your sales team in the first week what the trade calls it, which grades and sizes sell, and who asks about it without ever buying.
 
 ### 6. Services
 
 **H2:** Digital marketing services for manufacturers
 
-A digital marketing agency for manufacturers helps buyers find a factory's products online and send an enquiry the sales team can quote for. Some people call this industrial marketing or B2B marketing. For most factories the main job is lead generation. In a [2025 survey by RH Blake and Industrial Equipment News](https://cdn.base.parameter1.com/mindful/im/workspaces/default/uploads/2025/08/ien-rh-blake-buying-journey-ebook.69ncyPwMV0.pdf), 45% of manufacturing executives and managers said they begin a complex purchase with a search engine.
+A digital marketing agency for manufacturers should help buyers find your products online and send an enquiry your sales team can quote for. Some people call this industrial marketing or B2B marketing, and for most factories the main job is lead generation. In a [2025 survey by the American agency RH Blake and Industrial Equipment News](https://cdn.base.parameter1.com/mindful/im/workspaces/default/uploads/2025/08/ien-rh-blake-buying-journey-ebook.69ncyPwMV0.pdf), 45% of manufacturing executives and managers said they begin a complex purchase with a search engine.
 
-You can start with one of these.
+Our services are catalogue websites, SEO, Google Ads, LinkedIn ads, WhatsApp follow-up, factory videos, social media and AI search. You don't have to take all of them.
 
 **H3:** Catalogue websites
 
-If your website today is five pages and a PDF, start here. We [build websites](https://rankyaan.com/web-development-company-bangalore/) where each product has its own page, with the full specification, a sheet to download and an enquiry form. If you sell through dealers, an enquiry button takes the place of the shopping cart. You can keep your present site if it loads fast and we can add product pages to it.
+If your website today is five pages and a PDF, start here. We [build websites](https://rankyaan.com/web-development-company-bangalore/) where each product has its own page, with the full specification, a sheet to download and an enquiry form. If you sell through dealers, an enquiry button takes the place of the shopping cart. You can keep your present site if it loads fast and lets us add product pages.
 
-**H3:** SEO for manufacturers
+**H3:** SEO and content marketing for manufacturers
 
-Our [SEO services](https://rankyaan.com/seo-agency-bangalore/) get those pages found for searches like "pump manufacturers in rajkot". We fix whatever stops Google reading the site, and we write articles for buyers who are still comparing suppliers, which is most of the content marketing a factory needs. We don't buy links, and you can see who links to you in Search Console, which stays in your name.
+Our [SEO services](https://rankyaan.com/seo-agency-bangalore/) get your product pages found for searches like "pump manufacturers in rajkot". We fix whatever stops Google reading the site. For buyers who are still comparing, we write articles, which is most of the content marketing a factory needs. Naveen Tile's guide to tile makers is one of ours. A pipe maker's first one could explain when to choose PE 100 over PE 80. We don't buy links, and you can see who links to you in Search Console, which stays in your name.
+
+If buyers can visit your factory, the SEO plan also covers your Google Business Profile. A search that names a city can bring up a map of suppliers above the websites, and our [local SEO page](https://rankyaan.com/local-seo-agency/) explains how a business gets onto it.
 
 **H3:** Google Ads for manufacturers
 
@@ -201,11 +209,11 @@ LinkedIn suits a factory that knows what kind of company it wants to supply. Its
 
 **H3:** WhatsApp follow-up
 
-With [WA Reach](https://rankyaan.com/whatsapp-marketing-agency/), our own WhatsApp CRM, whoever enquires gets your catalogue within a minute, and the enquiry goes to one of your salespeople automatically. Your price list goes with it only if you want it to.
+With [WA Reach](https://rankyaan.com/whatsapp-marketing-agency/), our own WhatsApp CRM, whoever enquires gets your catalogue within a minute, and the enquiry goes to one of your salespeople automatically. Your price list goes with the catalogue only if you want it to.
 
 **H3:** Factory videos and social media marketing
 
-A [factory video](https://rankyaan.com/video-ad-agency/) shows your plant to a buyer who can't visit. The Reel we made for Naveen Tile goes from raw material to dispatch in 14 steps and 78 seconds, with the press tonnage and kiln length on screen. We can also [run your LinkedIn and Instagram pages](https://rankyaan.com/social-media-marketing-agency-bangalore/).
+A [factory video](https://rankyaan.com/video-ad-agency/) shows your plant to a buyer who can't visit. The Reel we made for Naveen Tile goes from raw material to dispatch in 14 steps and 78 seconds, with the press tonnage and kiln length on screen. We can also [run your LinkedIn and Instagram pages](https://rankyaan.com/social-media-marketing-agency-bangalore/), which covers the plan for each month, the designs, the captions and the replies to comments. For Reels we send your team a shot list, and a phone camera is good enough.
 
 **H3:** AI search
 
@@ -217,23 +225,33 @@ Some buyers now ask ChatGPT or Google's AI for supplier names. In December 2026 
 
 Google suggests "tiles dealership cost" and "plywood dealership profit margin", typed by people who may want to sell for you. They get a separate page with the investment and the open territories, and a form that asks for their city. Keep the margin for the call, where your competitors can't read it. The buyers' form asks where they are too, so an enquiry from Nagpur can go to your Nagpur dealer.
 
-An export page needs a form that takes overseas phone numbers, and sometimes a version in the buyer's language. Then somebody has to quote. Chandru Rajendran of the sourcing company Procurio [told Swarajya](https://swarajyamag.com/business/indian-stretchable-time-why-foreign-buyers-give-up-on-indias-small-factories) in October 2026 that suppliers in China, Taiwan and Europe usually quote in a day or two. The Indian factories in its network take seven to ten days. Decide who prepares your export quotations before you pay for ads abroad.
+An export page needs an enquiry form that takes overseas phone numbers, and sometimes a version in the buyer's language. You also have to quote quickly. Chandru Rajendran of the sourcing company Procurio [told Swarajya](https://swarajyamag.com/business/indian-stretchable-time-why-foreign-buyers-give-up-on-indias-small-factories) in October 2026 that suppliers in China, Taiwan and Europe usually quote in a day or two. The Indian factories in Procurio's network take seven to ten days. Decide who prepares your export quotations before you pay for ads abroad.
 
 ### 8. Where to start
 
 **H2:** How to market a manufacturing company in India
 
-For most factories, the marketing strategy we suggest starts with the website. Then we run Google Ads on two or three main products, with SEO alongside. If you can only pay for one of the two, choose Google Ads when you need enquiries this quarter, and SEO when you can wait six months or more.
+For most factories, the marketing strategy we suggest starts with the website, because every ad and search result sends people there. Then we run Google Ads on two or three main products, with SEO alongside.
 
-Keep IndiaMART if it pays. [Up to six suppliers](https://help.indiamart.com/knowledge-base/buy-lead-expiry-on-seller-portal/) can buy the same BuyLead, so call back at once. An enquiry from your own website or ads comes to you alone, though the buyer is free to ask around.
+If you can't pay for everything at once, choose by how soon you need enquiries and who else gets them.
 
-If you take a stall at a trade fair, put those products on your website before the fair opens. Some visitors will keep your card and look you up later.
+| Source | Who else gets the enquiry | Choose it when |
+|---|---|---|
+| Google Ads to your own website | Nobody | You need enquiries this quarter |
+| Your own website, found through SEO | Nobody | You can wait six months or more |
+| LinkedIn ads | Nobody | You know which companies and job titles you want to reach |
+| IndiaMART | [Up to six suppliers](https://help.indiamart.com/knowledge-base/buy-lead-expiry-on-seller-portal/) can buy the same BuyLead | You can call back within minutes |
+| Trade fairs | Every stall the visitor stops at | Buyers want to handle the product before they order |
+
+Keep IndiaMART if it pays, and call back at once. [Its own figures](https://investor.indiamart.com/files/IndiaMART_InvestorPresentationQ2FY2026.pdf) for the year to March 2026 work out to about three suppliers for each buyer who enquired. A buyer who finds your website can still ask other suppliers, but that enquiry isn't sold to them.
+
+If you take a stall at a trade fair, put the products you'll show there on your website before it opens. Some visitors will keep your card and look you up later.
 
 ### 9. Prices
 
 **H2:** How much does digital marketing cost for a manufacturing company?
 
-At Rankyaan, ₹36,999 a month plus GST covers SEO on the Growth plan and management of up to ₹35,000 of Google Ads. The ads themselves are extra. Google charges your own card for them, and we add no markup.
+At Rankyaan, ₹36,999 a month plus GST covers SEO on the Growth plan and management of up to ₹35,000 of Google Ads. The ads themselves are extra. Google charges your card for them directly, and we charge only the fee in this table.
 
 | What you need | Our fee, plus GST |
 |---|---|
@@ -248,7 +266,7 @@ At Rankyaan, ₹36,999 a month plus GST covers SEO on the Growth plan and manage
 | LinkedIn and Instagram pages | From ₹18,000 a month for 12 posts. Reels and ads are extra |
 | Factory video | From ₹10,000 a video. A professional shoot is quoted separately |
 
-If you spend ₹50,000 on ads in a month, our fee is ₹10,000, and Google adds 18% GST to the ad spend on its own invoice. We suggest a starting budget after the free audit, once we've seen what clicks cost for your products.
+If you spend ₹50,000 on ads in a month, our fee is ₹10,000, and Google adds 18% GST to the ad spend on its invoice. We suggest a starting budget after the free audit, once we've seen what clicks cost for your products.
 
 Judge a campaign by what you paid for each enquiry you could quote for. Suppose a badly run campaign spends ₹50,000 and brings 100 enquiries, but you can quote for only four. The report could say ₹500 an enquiry, while each one you could use cost ₹12,500 in ads.
 
@@ -256,28 +274,30 @@ You pay month to month and can stop with 30 days' notice. The ad accounts, the w
 
 ### 10. How long it takes
 
-**H2:** How long does it take to get enquiries?
+**H2:** How long does digital marketing take to work for a manufacturer?
 
-Google Ads can bring enquiries within days of going live, and campaigns usually go live in week 2 if your website is ready. If you need a new one first, the time depends on the number of pages and how quickly you send us the content, and we agree it with you before work begins.
+Google Ads can bring enquiries within days of going live, and campaigns usually go live in week 2 if your website is ready. If you need a new one first, the time depends on the number of pages and how quickly you send us the content, and we agree on a date with you before work begins.
 
-SEO takes longer. By [Google's own estimate](https://www.youtube.com/watch?v=piSvFxV_M04), it takes four months to a year in most cases to make the improvements and then see a benefit.
+SEO takes longer. In [a 2017 video on hiring SEO help](https://www.youtube.com/watch?v=piSvFxV_M04), Google said it takes four months to a year in most cases to make the improvements and then see a benefit.
 
 | When | Google Ads | SEO |
 |---|---|---|
 | Week 1 | Audit, and tracking for forms, calls and WhatsApp | Audit and a written plan |
 | Week 2 | Campaigns go live once you approve them | Repairs to the site and better text on your main pages |
-| Weeks 3 to 6 | Google's bidding learns while we block wrong searches | The page work finishes in week 3. From week 4 we work on getting other websites to link to yours |
+| Weeks 3 to 6 | Google's bidding learns while we block wrong searches | The repairs and the main pages are finished in week 3. From week 4 we work on getting other websites to link to yours |
 | Months 2 and 3 | Budget moves to what brought good enquiries | New product pages and the first articles |
 
-You get an email every week, and a report and a call every month. The report shows what you spent, the calls, forms and WhatsApp clicks it brought, and how many of them your sales team marked as qualified. It also lists the searches your ads appeared for and the ones we blocked. There's a dashboard too, which you can open at any time.
+You get an email every week, and a report and a call every month. The report shows what you spent, how many calls, forms and WhatsApp clicks came from it, and how many of those your sales team marked as qualified. It also lists the searches your ads appeared for and the ones we blocked. There's a dashboard too, which you can open at any time.
 
-From you, we need one person who knows the product and can read each page before it goes live. Somebody also has to call each enquiry back the same day and mark whether it was worth a quotation. Price lists, spec sheets and photos help too, even if they're phone photos.
+If your buyers ask for samples or inspect the factory before they order, the order can come months after the enquiry. Until then, count the enquiries you could quote for. If you record sales in a CRM, we can also tell Google Ads which of those became orders, though it accepts that only within [90 days of the click](https://support.google.com/google-ads/answer/15081888?hl=en).
+
+From you, we need one person who knows the product and can read each page before it goes live, because a wrong grade or tolerance can cost you an order. Somebody also has to call each enquiry back the same day and mark whether it was worth a quotation. Price lists, spec sheets and photos help too, even if they're phone photos.
 
 ### 11. Choosing an agency
 
 **H2:** How to choose a digital marketing agency for manufacturing
 
-Get the fee and the notice period in writing first. In December 2026 we read 15 pages that Indian agencies have written for manufacturers, and only one gave a price on the page. Then ask these four questions, and ask us too.
+Get the fee and the notice period in writing first. In December 2026 we read 16 pages that Indian agencies have written for manufacturers, and only one listed its fees. Then ask these four questions, and ask us too.
 
 1. What do you count as a lead? If the answer is every form and phone call, the report will look good and your sales team won't agree with it.
 2. Which of your manufacturing clients can I look up on Google, and what should I type?
@@ -288,41 +308,47 @@ Get the fee and the notice period in writing first. In December 2026 we read 15 
 
 **H2:** Our team in Bengaluru
 
-Shreyas V Patil founded Rankyaan in 2015 and oversees every account. Our own team of more than 25 specialists in Kalyan Nagar does the work, and nothing is outsourced. Ask to meet the person who will run your account.
+Shreyas V Patil founded Rankyaan in 2015, runs Recmann's Google Ads and takes your first call. Our team of more than 25 specialists in Kalyan Nagar does the work, and nothing is outsourced. Ask to meet the person who will run your account.
 
-We've done 380+ projects for 66+ brands and managed more than ₹20 crore of ad spend. 94% of our SEO clients stay with us, for more than two years on average. Your factory doesn't have to be in Bengaluru. Recmann is in Thane, next to Mumbai.
+We've done 380+ projects for 66+ brands and managed more than ₹20 crore of ad spend. 94% of our SEO clients stay with us, for more than two years on average. If your plant is in Peenya or Bommasandra, you're welcome to come and meet us. It can be anywhere in India, though. Recmann's is in Thane.
 
 ### 13. Questions and answers
 
 **H2:** Questions about digital marketing for the manufacturing industry
 
-**H3:** Our orders come through references. Do we need this?
+**H3:** Do manufacturers need digital marketing if orders come through references?
 
-You don't if your regular buyers already take everything you can make. Hold off as well if nobody has time to call an enquiry back, and sort that out first. If you have capacity to spare, or one buyer gives you most of your orders, it's worth starting. Ads take weeks to settle, so don't count on them for this month's salaries.
+Digital marketing is worth starting if you have capacity to spare, or if one buyer gives you most of your orders. References reach only the people your customers know. When [SIDBI asked MSMEs](https://www.sidbi.in/uploads/publicationreport/SIDBI_Annual_MSME_Report_2025_26_Final.pdf) in March and April 2026 which marketing channels they use, manufacturers named digital more often than references or trade fairs.
+
+Hold off if your regular buyers already take everything you can make, or if nobody has time to call an enquiry back. Ads also take weeks to settle, so don't count on them for this month's salaries.
 
 **H3:** Do you guarantee a number of leads?
 
-No. Nobody can know the number before the ads have run for your product, and some junk will still get through. We don't guarantee rankings either. Google itself says [no one can guarantee a #1 ranking](https://developers.google.com/search/docs/fundamentals/do-i-need-seo).
+No. Nobody can know the number before the ads have run for your product, and some junk will still get through. We don't guarantee rankings either. Google itself says [no one can guarantee a #1 ranking](https://developers.google.com/search/docs/fundamentals/do-i-need-seo). If an agency does offer you a guarantee, ask what it counts as a result and what you get back if the result doesn't come.
+
+**H3:** How much will I spend on ads before I know if they work?
+
+Plan for about a month of ad spend. Campaigns usually go live in week 2, and Google's bidding is still learning until about week 6. After that, the budget goes to the searches that brought enquiries your sales team could quote for. The cost of each enquiry usually comes down over the first two to three months. The account is in your name, so you can look at those searches on any day and pause the ads yourself.
 
 **H3:** We tried Google Ads and got junk. How do we find out why?
 
-Open the search terms report in the old Google Ads account and read what people typed. Check whether the location setting includes people who are only interested in your area. Then fill in your own enquiry form. If it asks only for a name and a number, that's all your sales team had to go on. We go through all three in the free audit.
+Open the search terms report in the old Google Ads account and read what people typed. If your old agency kept that account in its own name, ask it for the report, because you paid for the clicks. Check whether the location setting includes people who are only interested in your area. Then fill in the enquiry form on your website. If it asks only for a name and a number, that's all your sales team had to go on. We go through all three in the free audit.
 
-**H3:** We make parts to drawing. What would a buyer search for?
+**H3:** We make parts as per drawing. What would a buyer search for?
 
-Buyers type the process and the place. Google suggests "vmc job work in pune", "cnc machining services india" and "casting suppliers in kolhapur". Your pages should give your machines, the largest part you can take, the materials you work in and the tolerances you hold. Put your certificates and monthly capacity there too.
+Buyers type the process and the place. Google suggests "vmc job work in pune", "cnc machining services india" and "casting suppliers in kolhapur". Your pages should list your machines, the largest part you can take, the materials you work in and the tolerances you hold. Put your certificates and monthly capacity there too.
 
 **H3:** Have you worked with a factory like ours?
 
-We may not have. The two manufacturers we name on this page are a tile maker and a crane and hoist maker. The way we choose searches and filter enquiries carries over to other products, but the knowledge of the product has to come from you.
+Perhaps not. The two manufacturers we name on this page are a tile maker and a crane and hoist maker. We choose searches and filter enquiries the same way for other products, but you'll have to teach us about yours.
 
 ### 14. Last section
 
 **H2:** Tell us what you make
 
-Send us your website, the two or three products you most want to sell and the smallest order you'd take. We'll look up what those buyers type into Google and what they find, then call and tell you what to fix first. If you've run ads, we'll also go through the searches you paid for. Your first call will be with Shreyas, our founder. The audit is free, and you're welcome to do the fixes yourself.
+Send us your website, the two or three products you most want to sell and your minimum order. We'll look up what buyers of those products type into Google and what they find, then call and tell you what to fix first. If you've run ads, we'll also go through the searches you paid for. Your first call will be with Shreyas, our founder. The audit is free, and you're welcome to do the fixes yourself.
 
-Form fields: What do you make? | Smallest order you take | Where do you supply? | Website, if you have one | Your name and company | Phone or WhatsApp number
+Form fields: What do you make? | Your minimum order | Where do you supply? | Website, if you have one | Your name and company | Phone or WhatsApp number
 
 Buttons: [Get a free audit](https://rankyaan.com/contact/) | [Chat on WhatsApp](https://wa.me/917483175339?text=Hi%20Rankyaan%2C%20we%20are%20a%20manufacturer%20and%20would%20like%20a%20free%20audit.%20We%20make%3A%20)
 
