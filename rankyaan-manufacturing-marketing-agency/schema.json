@@ -1,0 +1,272 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://rankyaan.com/digital-marketing-agency-for-manufacturing/#webpage",
+      "url": "https://rankyaan.com/digital-marketing-agency-for-manufacturing/",
+      "name": "Digital Marketing Agency for Manufacturing in India | Rankyaan",
+      "description": "Digital marketing agency for manufacturers in India. Whatever you make, we get you qualified leads. Ads management from ₹7,000 a month + GST.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@id": "https://rankyaan.com/#website"
+      },
+      "about": {
+        "@id": "https://rankyaan.com/digital-marketing-agency-for-manufacturing/#service"
+      },
+      "mainEntity": {
+        "@id": "https://rankyaan.com/digital-marketing-agency-for-manufacturing/#service"
+      },
+      "breadcrumb": {
+        "@id": "https://rankyaan.com/digital-marketing-agency-for-manufacturing/#breadcrumb"
+      },
+      "publisher": {
+        "@id": "https://rankyaan.com/#organization"
+      },
+      "reviewedBy": {
+        "@id": "https://rankyaan.com/#founder"
+      },
+      "lastReviewed": "2026-12-30",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://rankyaan.com/digital-marketing-agency-for-manufacturing/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://rankyaan.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Digital marketing for manufacturing",
+          "item": "https://rankyaan.com/digital-marketing-agency-for-manufacturing/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://rankyaan.com/digital-marketing-agency-for-manufacturing/#service",
+      "name": "Digital marketing for manufacturing companies",
+      "serviceType": "Digital marketing for manufacturers",
+      "url": "https://rankyaan.com/digital-marketing-agency-for-manufacturing/",
+      "description": "SEO, Google Ads, LinkedIn and catalogue websites that bring manufacturers enquiries worth quoting for, from India and abroad.",
+      "provider": {
+        "@id": "https://rankyaan.com/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Manufacturing companies"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Digital marketing services for manufacturers",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "SEO, Growth plan",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "SEO for manufacturers",
+              "url": "https://rankyaan.com/seo-agency-bangalore/",
+              "provider": {
+                "@id": "https://rankyaan.com/#organization"
+              }
+            },
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 29999,
+              "priceCurrency": "INR",
+              "unitCode": "MON",
+              "valueAddedTaxIncluded": false
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "SEO, Enterprise plan",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "SEO for manufacturers",
+              "url": "https://rankyaan.com/seo-agency-bangalore/",
+              "provider": {
+                "@id": "https://rankyaan.com/#organization"
+              }
+            },
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 59999,
+              "priceCurrency": "INR",
+              "unitCode": "MON",
+              "valueAddedTaxIncluded": false
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Google Ads or LinkedIn ads management",
+            "description": "The fee depends on what you spend on ads. The ad spend itself is paid to Google or LinkedIn.",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Google Ads and LinkedIn ads for manufacturers",
+              "url": "https://rankyaan.com/google-ads-agency/",
+              "provider": {
+                "@id": "https://rankyaan.com/#organization"
+              }
+            },
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "minPrice": 7000,
+              "priceCurrency": "INR",
+              "unitCode": "MON",
+              "valueAddedTaxIncluded": false
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Website with product pages",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Catalogue websites",
+              "url": "https://rankyaan.com/web-development-company-bangalore/",
+              "provider": {
+                "@id": "https://rankyaan.com/#organization"
+              }
+            },
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "minPrice": 20000,
+              "priceCurrency": "INR",
+              "valueAddedTaxIncluded": false
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "WhatsApp follow-up with WA Reach",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "WhatsApp follow-up",
+              "url": "https://rankyaan.com/whatsapp-marketing-agency/",
+              "provider": {
+                "@id": "https://rankyaan.com/#organization"
+              }
+            },
+            "priceSpecification": [
+              {
+                "@type": "UnitPriceSpecification",
+                "name": "Monthly fee",
+                "price": 999,
+                "priceCurrency": "INR",
+                "unitCode": "MON",
+                "valueAddedTaxIncluded": false
+              },
+              {
+                "@type": "UnitPriceSpecification",
+                "name": "Set-up fee",
+                "price": 3999,
+                "priceCurrency": "INR",
+                "valueAddedTaxIncluded": false
+              }
+            ]
+          },
+          {
+            "@type": "Offer",
+            "name": "LinkedIn and Instagram pages",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Social media marketing for manufacturers",
+              "url": "https://rankyaan.com/social-media-marketing-agency-bangalore/",
+              "provider": {
+                "@id": "https://rankyaan.com/#organization"
+              }
+            },
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "minPrice": 18000,
+              "priceCurrency": "INR",
+              "unitCode": "MON",
+              "valueAddedTaxIncluded": false
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Factory video",
+            "description": "A professional shoot, if one is needed, is quoted separately.",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Factory videos",
+              "url": "https://rankyaan.com/video-ad-agency/",
+              "provider": {
+                "@id": "https://rankyaan.com/#organization"
+              }
+            },
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "minPrice": 10000,
+              "priceCurrency": "INR",
+              "unitText": "video",
+              "valueAddedTaxIncluded": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://rankyaan.com/#website",
+      "url": "https://rankyaan.com/",
+      "name": "Rankyaan",
+      "publisher": {
+        "@id": "https://rankyaan.com/#organization"
+      }
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://rankyaan.com/#organization",
+      "name": "Rankyaan",
+      "url": "https://rankyaan.com/",
+      "telephone": "+917483175339",
+      "email": "info@rankyaan.com",
+      "foundingDate": "2015",
+      "founder": {
+        "@id": "https://rankyaan.com/#founder"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "837, 4th B Cross, 9th Main, HRBR 1st Block, Kalyan Nagar",
+        "addressLocality": "Bengaluru",
+        "addressRegion": "Karnataka",
+        "postalCode": "560043",
+        "addressCountry": "IN"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "10:00",
+        "closes": "18:30"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://rankyaan.com/#founder",
+      "name": "Shreyas V Patil",
+      "jobTitle": "Founder & CEO",
+      "worksFor": {
+        "@id": "https://rankyaan.com/#organization"
+      }
+    }
+  ]
+}
