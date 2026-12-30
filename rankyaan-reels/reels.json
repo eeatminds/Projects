@@ -1,0 +1,42 @@
+{
+  "naveen-tile-rank-1": {
+    "caption": "This tile company had no visibility on Google when we started. Today it ranks #1 for \"top tiles company\".\n\nThree things changed:\n1. We went after the searches buyers make when they're ready to order.\n2. We made the website the best answer for those searches.\n3. We added Google Ads to bring in international leads.\n\nComment AUDIT and we'll send you a free audit of your website.\n\n#seo #digitalmarketing #bangalorebusiness #googleranking #smallbusinessmarketing",
+    "scenes": [
+      {"type": "hook", "dur": 2.8, "kicker": "Tile manufacturer · Bengaluru", "text": "This tile company was *invisible* on Google."},
+      {"type": "serp", "dur": 3.6, "text": "Today, it ranks *#1.*", "query": "top tiles company", "site": "Naveen Tile", "url": "naveentile.com › blog", "title": "Top 10 Tiles Company in India 2026", "snippet": "1. Naveen Tile – Premium Quality and Innovation Leader · 2. …"},
+      {"type": "bridge", "dur": 1.6, "text": "Here's what *changed.*"},
+      {"type": "step", "dur": 4.2, "n": "01", "text": "We stopped chasing every keyword and went after the searches buyers make when they're *ready to order.*"},
+      {"type": "step", "dur": 3.4, "n": "02", "text": "We made their website the *best answer* for those searches."},
+      {"type": "step", "dur": 3.4, "n": "03", "text": "We added Google Ads to bring in *international leads.*"},
+      {"type": "bridge", "dur": 2.4, "text": "Where does *your* business rank?"},
+      {"type": "cta", "dur": 4.0, "sub": "We'll send you a free audit of your website."}
+    ]
+  },
+  "tasa-106-leads": {
+    "caption": "106% more leads for a home interiors brand, without any increase in ad spend.\n\nMore leads doesn't always need a bigger budget. Check these three things first:\n1. Who sees your ad.\n2. What your ad says in the first three seconds.\n3. Where the click lands.\n\nComment AUDIT and we'll send you a free audit of your ads.\n\n#metaads #leadgeneration #digitalmarketing #performancemarketing #bangalorebusiness",
+    "scenes": [
+      {"type": "stat", "dur": 3.4, "kicker": "TASA · Home interiors", "value": 106, "suffix": "%", "text": "more leads for this interiors brand."},
+      {"type": "hook", "dur": 2.8, "text": "Without spending *one extra rupee* on ads."},
+      {"type": "bridge", "dur": 2.8, "text": "More leads doesn't always need a *bigger budget.*"},
+      {"type": "bridge", "dur": 1.8, "text": "Fix these *three things* first."},
+      {"type": "step", "dur": 3.6, "n": "01", "text": "*Who* sees your ad.", "sub": "Show it to people who are ready to buy, not to everyone."},
+      {"type": "step", "dur": 3.8, "n": "02", "text": "What your ad says in the *first three seconds.*", "sub": "If the opening doesn't stop the scroll, the rest is never seen."},
+      {"type": "step", "dur": 3.6, "n": "03", "text": "*Where* the click lands.", "sub": "Send people to a page that is built to get the enquiry."},
+      {"type": "bridge", "dur": 2.8, "text": "Get these right, and your *cost per lead* comes down."},
+      {"type": "cta", "dur": 4.0, "sub": "We'll send you a free audit of your ads."}
+    ]
+  },
+  "ai-search-mentions": {
+    "caption": "Your customers aren't just Googling anymore. They're asking AI who to hire.\n\nThree ways to get mentioned:\n1. Answer real customer questions clearly on your website.\n2. Keep your business details the same everywhere online.\n3. Earn reviews and mentions on sites people trust.\n\nComment AUDIT and we'll check whether AI recommends your business.\n\n#aisearch #geo #seo #digitalmarketing #bangalorebusiness",
+    "scenes": [
+      {"type": "hook", "dur": 2.8, "text": "Your customers aren't just *Googling* anymore."},
+      {"type": "chat", "dur": 5.0, "text": "They're asking *AI* who to hire.", "question": "Who is the best interior designer in Bangalore?", "answer": ["Here are three I'd recommend:", "1. Your competitor", "2. Your other competitor", "3. Still not you"]},
+      {"type": "bridge", "dur": 3.2, "text": "If AI doesn't mention your business, you're *not in that answer.*"},
+      {"type": "bridge", "dur": 1.8, "text": "Here's how to get *mentioned.*"},
+      {"type": "step", "dur": 3.4, "n": "01", "text": "Answer *real customer questions* clearly on your website."},
+      {"type": "step", "dur": 3.4, "n": "02", "text": "Keep your business details *the same* everywhere online."},
+      {"type": "step", "dur": 3.4, "n": "03", "text": "Earn *reviews and mentions* on sites people trust."},
+      {"type": "cta", "dur": 4.0, "sub": "We'll check whether AI recommends your business."}
+    ]
+  }
+}
