@@ -266,7 +266,11 @@
       "jobTitle": "Founder & CEO",
       "worksFor": {
         "@id": "https://rankyaan.com/#organization"
-      }
+      },
+      "sameAs": [
+        "https://in.linkedin.com/in/best-digital-marketing-freelancer",
+        "https://www.eeatminds.in/"
+      ]
     }
   ]
 }

@@ -26,7 +26,7 @@ Digital marketing agency for manufacturers in India. Whatever you make, we get y
 | Share title (WhatsApp, LinkedIn, X) | Whatever you make, we get you qualified leads |
 | Share description | SEO, Google Ads and catalogue websites for manufacturers. See how Naveen Tile gets found by tile buyers, and what we charge. |
 | Share image | Your existing default, `/images/og-rankyaan.png` |
-| Schema | WebPage, BreadcrumbList, Service with seven prices, WebSite, LocalBusiness and Person |
+| Schema | WebPage, BreadcrumbList, Service with seven offers, WebSite, LocalBusiness and Person |
 
 If your page template already prints these tags, change the values there. Otherwise paste this into the page's `<head>`. Each tag should appear only once:
 
@@ -82,11 +82,11 @@ Google suggested all of these when we typed the topic in, set to India, on 30 De
 
 Rankyaan is a digital marketing agency for manufacturers, based in Bengaluru. We use SEO, Google Ads, LinkedIn and a website that works as your catalogue to bring you enquiries worth quoting for, from India and abroad. They come through your own website and ads, and no other supplier is sent a copy.
 
-Search "top tiles company" on Google and look for Naveen Tile's guide to tile makers. We wrote it, and it was the first result when we checked from Bengaluru on 3 December 2026. We also run Google Ads for Recmann, which makes cranes and hoists in Thane. Its managing director says almost every enquiry is a genuine industrial buyer.
+Search "top tiles company in india" on Google and look for Naveen Tile's guide to tile makers. We wrote it, and on 23 November 2026 it was the first result in India, just below Google's AI answer. We also run Google Ads for Recmann, which makes cranes and hoists in Thane. Its managing director says almost every enquiry is a genuine industrial buyer.
 
 Google Ads management starts at ₹7,000 a month and SEO for a factory usually at ₹29,999, both plus GST. You can leave with 30 days' notice.
 
-Buttons: [Get a free audit](https://rankyaan.com/contact/) | [Chat on WhatsApp](https://wa.me/917483175339?text=Hi%20Rankyaan%2C%20we%20are%20a%20manufacturer%20and%20would%20like%20a%20free%20audit.)
+Buttons: [Get a free audit](https://rankyaan.com/contact/) | [Chat on WhatsApp](https://wa.me/917483175339?text=Hi%20Rankyaan%2C%20we%20are%20a%20manufacturer%20and%20would%20like%20a%20free%20audit.%20We%20make%3A%20)
 
 ### 2. Junk leads
 
@@ -106,11 +106,9 @@ On 30 December 2026 we typed product names into Google, set to India, often with
 | Copper wire | "bare copper wire manufacturers in india" | "copper wire scrap rate today" (has scrap to sell) |
 | Pipes | "hdpe pipe suppliers in chennai" | "pvc pipe manufacturing business profit margin" (wants to open the same factory) |
 
-If you make wood veneer and your ads run on that one word, part of your budget can go to people pricing their teeth. Type your own product into Google and read the suggestions before you press search.
+Type your own product into Google and read the suggestions before you press search. We plan your pages and ads around the buyers' searches and block the others in Google Ads, where they're called negative keywords. Every week we read the searches your ads appeared for and block whatever got through.
 
-We plan your pages and ads around the buyers' searches and block the others in Google Ads, where they're called negative keywords. Every week we read the searches your ads appeared for and block whatever got through.
-
-Someone who wants two pieces can type exactly what your dealer types. If the product page states your smallest order and the form asks for the quantity, both sides are spared a phone call.
+Someone who wants two pieces can type exactly what a bulk buyer types, so we put your smallest order on the product page and ask for the quantity on the form.
 
 ### 3. Qualified leads
 
@@ -128,9 +126,9 @@ A first name and a mobile number
 
 Purchase manager, water supply contractor
 
-A lead generation report can count both of these. We'd count the second. The first sender is a genuine buyer too, but should go to a shop, and your form can say so.
+A lead generation report can count both of these, but only the second is a qualified lead. The first person needs a pipe shop, and your form can say so.
 
-Your sales team marks which enquiries were worth a quotation, and the number of qualified leads in your report is their number. We can send those marks back to Google Ads, which has a [goal for qualified leads](https://support.google.com/google-ads/answer/11459091?hl=en). Its bidding can then look for more enquiries like the ones you quoted for.
+Your sales team marks which enquiries were worth a quotation, and we report that count to you as your qualified leads. We can send those marks back to Google Ads, which has a [goal for qualified leads](https://support.google.com/google-ads/answer/11459091?hl=en). Its bidding can then look for more enquiries like the ones you quoted for.
 
 ### 4. Naveen Tile and Recmann
 
@@ -140,25 +138,23 @@ Your sales team marks which enquiries were worth a quotation, and the number of 
 
 When we started, Naveen Tile didn't show up on Google for any of the searches a tile buyer makes. It's the brand of Murudeshwar Ceramics, a listed company with plants in Sira and Karaikal. We repaired the technical faults on its site, wrote pages around those searches and built the website it has today.
 
-People choosing a tile maker compare a few names first, so one of those pages is [a guide to the top ten tile companies in India](https://naveentile.com/blog/top-10-tiles-company-in-india/). Naveen is first in it, as you'd expect, and Kajaria, Somany and other rivals are there too. It's the guide to look for when you search ["top tiles company"](https://www.google.com/search?q=top+tiles+company). Google changes the order by place and day, so check it on your own phone.
+People choosing a tile maker compare a few names first, so one of those pages is [a guide to the top ten tile companies in India](https://naveentile.com/blog/top-10-tiles-company-in-india/). Naveen is first in it, as you'd expect, and Kajaria, Somany and other rivals are there too. When we searched ["top tiles company"](https://www.google.com/search?q=top+tiles+company) from Bengaluru on 3 December 2026, this guide was the first result. For India as a whole, it was on the first page on 25 December. Google changes the order by place and day, so look on your own phone.
 
 The catalogue lists 145 tiles by room, size and type. Open [4119 Volga Blue](https://naveentile.com/product/4119-volga-blue/), choose 80 boxes, and the page shows 1,240 sq ft and an estimated ₹93,000 before anyone picks up the phone. The Google Ads we added later bring in enquiries from outside India.
 
 **H3:** Google Ads for Recmann
 
-Recmann makes wire rope hoists and cranes in Thane and sells by quotation. We run its Google Ads on product and specification searches, and block the words that bring in people who would never buy a crane.
+Recmann makes wire rope hoists and cranes in Thane and sells by quotation. Our founder, Shreyas V Patil, runs its Google Ads on product and specification searches, and blocks the words that bring in people who would never buy a crane.
 
 > "Cranes and hoists aren't impulse purchases. Shreyas runs our Google Ads so tightly that almost every enquiry is a genuine industrial buyer, not a junk click. Wasted spend is down, enquiry quality is up, and he accounts for every rupee."
 
 Samuel Arulraj Leslie, Managing Director, Recmann Hoists & Cranes Pvt Ltd
 
-The Shreyas in the quote is Shreyas V Patil, our founder.
-
 ### 5. Any material
 
 **H2:** What buyers check first, whatever you make
 
-We take on factories in any manufacturing industry. A buyer checks different things for each product before calling. If those details are inside a PDF today, we move them onto the page, one product at a time.
+We take on factories in any manufacturing industry. If the details below are inside a PDF today, we move them onto the page, one product at a time.
 
 | You make | What a buyer checks first |
 |---|---|
@@ -181,7 +177,7 @@ If yours isn't here, we ask your sales team in the first week what the trade cal
 
 **H2:** Digital marketing services for manufacturers
 
-A digital marketing agency for manufacturers gets a factory's products found by the people who buy them, and gets those people to send an enquiry the sales team can quote for. It's B2B marketing, or industrial marketing as some call it, and for most factories the main job is lead generation. In a [2025 survey by RH Blake and Industrial Equipment News](https://cdn.base.parameter1.com/mindful/im/workspaces/default/uploads/2025/08/ien-rh-blake-buying-journey-ebook.69ncyPwMV0.pdf), 45% of manufacturing executives and managers said they begin a complex purchase with a search engine.
+A digital marketing agency for manufacturers helps buyers find a factory's products online and send an enquiry the sales team can quote for. Some people call this industrial marketing or B2B marketing. For most factories the main job is lead generation. In a [2025 survey by RH Blake and Industrial Equipment News](https://cdn.base.parameter1.com/mindful/im/workspaces/default/uploads/2025/08/ien-rh-blake-buying-journey-ebook.69ncyPwMV0.pdf), 45% of manufacturing executives and managers said they begin a complex purchase with a search engine.
 
 You can start with one of these.
 
@@ -195,13 +191,13 @@ Our [SEO services](https://rankyaan.com/seo-agency-bangalore/) get those pages f
 
 **H3:** Google Ads for manufacturers
 
-[Google Ads](https://rankyaan.com/google-ads-agency/) is the quickest of these to bring enquiries. We bid on searches that name a product, a grade or a size, and only where you deliver. The account is in your name, so open the list of blocked words whenever you like and see whether it has grown.
+[Google Ads](https://rankyaan.com/google-ads-agency/) is the quickest of these to bring enquiries. We bid on searches that name a product, a grade or a size, and only where you deliver. The account is in your name, so you can check the list of blocked words at any time.
 
-By default, Google can also show your ad to [people who are only interested in a place](https://support.google.com/google-ads/answer/1722038?hl=en), so an ad meant for Dubai can reach a crane operator in India who wants to work there. We limit it to people who are in Dubai or there regularly.
+By default, Google can also show your ad to [people who are only interested in a place](https://support.google.com/google-ads/answer/1722038?hl=en). An ad meant for Dubai can then reach a crane operator in India who wants to work there. We limit it to people who are in Dubai or there regularly.
 
 **H3:** LinkedIn for B2B manufacturers
 
-LinkedIn suits a factory that knows what kind of company it wants to supply. Its ads can be aimed by job title, industry and company size, so a foundry could reach purchase managers at pump makers. An ad won't run to [fewer than 300 members](https://www.linkedin.com/help/lms/answer/a424655), which rules out a very short list.
+LinkedIn suits a factory that knows what kind of company it wants to supply. Its ads can be aimed by job title, industry and company size, so a foundry could reach purchase managers at pump makers. LinkedIn won't run an ad to a group of [fewer than 300 members](https://www.linkedin.com/help/lms/answer/a424655), so you can't use it to reach only a handful of people.
 
 **H3:** WhatsApp follow-up
 
@@ -221,7 +217,7 @@ Some buyers now ask ChatGPT or Google's AI for supplier names. In December 2026 
 
 Google suggests "tiles dealership cost" and "plywood dealership profit margin", typed by people who may want to sell for you. They get a separate page with the investment and the open territories, and a form that asks for their city. Keep the margin for the call, where your competitors can't read it. The buyers' form asks where they are too, so an enquiry from Nagpur can go to your Nagpur dealer.
 
-An export page needs a form that takes overseas phone numbers, and sometimes a version in the buyer's language. Then somebody has to quote. Chandru Rajendran of the sourcing company Procurio [told Swarajya](https://swarajyamag.com/business/indian-stretchable-time-why-foreign-buyers-give-up-on-indias-small-factories) in October 2026 that suppliers in China, Taiwan and Europe usually quote in a day or two, while the Indian factories in its network take seven to ten days. Decide who prepares your export quotations before you pay for ads abroad.
+An export page needs a form that takes overseas phone numbers, and sometimes a version in the buyer's language. Then somebody has to quote. Chandru Rajendran of the sourcing company Procurio [told Swarajya](https://swarajyamag.com/business/indian-stretchable-time-why-foreign-buyers-give-up-on-indias-small-factories) in October 2026 that suppliers in China, Taiwan and Europe usually quote in a day or two. The Indian factories in its network take seven to ten days. Decide who prepares your export quotations before you pay for ads abroad.
 
 ### 8. Where to start
 
@@ -231,13 +227,13 @@ For most factories, the marketing strategy we suggest starts with the website. T
 
 Keep IndiaMART if it pays. [Up to six suppliers](https://help.indiamart.com/knowledge-base/buy-lead-expiry-on-seller-portal/) can buy the same BuyLead, so call back at once. An enquiry from your own website or ads comes to you alone, though the buyer is free to ask around.
 
-Trade fairs are for buyers who want to touch the product. Put the products from your stall on your website before the fair opens, for the visitor who keeps your card and looks you up later.
+If you take a stall at a trade fair, put those products on your website before the fair opens. Some visitors will keep your card and look you up later.
 
 ### 9. Prices
 
 **H2:** How much does digital marketing cost for a manufacturing company?
 
-At Rankyaan, ₹36,999 a month plus GST covers SEO on the Growth plan and management of up to ₹35,000 of Google Ads. The ads themselves are extra. Google charges your own card for them, and we add no markup. An MSME can start with ads management alone, at ₹7,000 a month.
+At Rankyaan, ₹36,999 a month plus GST covers SEO on the Growth plan and management of up to ₹35,000 of Google Ads. The ads themselves are extra. Google charges your own card for them, and we add no markup.
 
 | What you need | Our fee, plus GST |
 |---|---|
@@ -254,7 +250,7 @@ At Rankyaan, ₹36,999 a month plus GST covers SEO on the Growth plan and manage
 
 If you spend ₹50,000 on ads in a month, our fee is ₹10,000, and Google adds 18% GST to the ad spend on its own invoice. We suggest a starting budget after the free audit, once we've seen what clicks cost for your products.
 
-Judge a campaign by what you paid for each enquiry you could quote for. If that ₹50,000 brings 100 enquiries and you can quote for four, those four cost you ₹12,500 each in ads, even though a report could say ₹500 an enquiry.
+Judge a campaign by what you paid for each enquiry you could quote for. Suppose a badly run campaign spends ₹50,000 and brings 100 enquiries, but you can quote for only four. The report could say ₹500 an enquiry, while each one you could use cost ₹12,500 in ads.
 
 You pay month to month and can stop with 30 days' notice. The ad accounts, the website and everything we write for it stay yours.
 
@@ -262,24 +258,26 @@ You pay month to month and can stop with 30 days' notice. The ad accounts, the w
 
 **H2:** How long does it take to get enquiries?
 
-Google Ads can bring enquiries within days of going live, and campaigns usually go live in week 2. SEO takes longer. By [Google's own estimate](https://www.youtube.com/watch?v=piSvFxV_M04), it takes four months to a year in most cases to make the improvements and then see a benefit.
+Google Ads can bring enquiries within days of going live, and campaigns usually go live in week 2 if your website is ready. If you need a new one first, the time depends on the number of pages and how quickly you send us the content, and we agree it with you before work begins.
+
+SEO takes longer. By [Google's own estimate](https://www.youtube.com/watch?v=piSvFxV_M04), it takes four months to a year in most cases to make the improvements and then see a benefit.
 
 | When | Google Ads | SEO |
 |---|---|---|
 | Week 1 | Audit, and tracking for forms, calls and WhatsApp | Audit and a written plan |
 | Week 2 | Campaigns go live once you approve them | Repairs to the site and better text on your main pages |
-| Weeks 3 to 6 | Google's bidding learns while we block wrong searches | The page work finishes in week 3, and links start in week 4 |
+| Weeks 3 to 6 | Google's bidding learns while we block wrong searches | The page work finishes in week 3. From week 4 we work on getting other websites to link to yours |
 | Months 2 and 3 | Budget moves to what brought good enquiries | New product pages and the first articles |
 
-You get an email every week, and a report and a call every month. If a week passes without the email, ask us why. The report shows what you spent, the calls and forms it brought, the searches your ads appeared for and the ones we blocked. The same numbers are in a dashboard you can open whenever you like.
+You get an email every week, and a report and a call every month. The report shows what you spent, the calls, forms and WhatsApp clicks it brought, and how many of them your sales team marked as qualified. It also lists the searches your ads appeared for and the ones we blocked. There's a dashboard too, which you can open at any time.
 
-From you, we need one person who knows the product, and somebody to call each enquiry back the same day. Price lists, spec sheets and photos help too, even if they're phone photos.
+From you, we need one person who knows the product and can read each page before it goes live. Somebody also has to call each enquiry back the same day and mark whether it was worth a quotation. Price lists, spec sheets and photos help too, even if they're phone photos.
 
 ### 11. Choosing an agency
 
 **H2:** How to choose a digital marketing agency for manufacturing
 
-In December 2026 we read 15 pages that Indian agencies have written for manufacturers, and only one gave a price on the page. Get the fee and the notice period in writing from whoever you hire. Then ask these four questions, and ask us too.
+Get the fee and the notice period in writing first. In December 2026 we read 15 pages that Indian agencies have written for manufacturers, and only one gave a price on the page. Then ask these four questions, and ask us too.
 
 1. What do you count as a lead? If the answer is every form and phone call, the report will look good and your sales team won't agree with it.
 2. Which of your manufacturing clients can I look up on Google, and what should I type?
@@ -304,7 +302,7 @@ You don't if your regular buyers already take everything you can make. Hold off 
 
 **H3:** Do you guarantee a number of leads?
 
-No. Nobody can know that before the ads have run for your product, and Google itself says [no one can guarantee a #1 ranking](https://developers.google.com/search/docs/fundamentals/do-i-need-seo). Some junk will still get through too.
+No. Nobody can know the number before the ads have run for your product, and some junk will still get through. We don't guarantee rankings either. Google itself says [no one can guarantee a #1 ranking](https://developers.google.com/search/docs/fundamentals/do-i-need-seo).
 
 **H3:** We tried Google Ads and got junk. How do we find out why?
 
@@ -324,9 +322,9 @@ We may not have. The two manufacturers we name on this page are a tile maker and
 
 Send us your website, the two or three products you most want to sell and the smallest order you'd take. We'll look up what those buyers type into Google and what they find, then call and tell you what to fix first. If you've run ads, we'll also go through the searches you paid for. Your first call will be with Shreyas, our founder. The audit is free, and you're welcome to do the fixes yourself.
 
-Form fields: What do you make? | Smallest order you take | Where do you supply? | Company name | Phone or WhatsApp number
+Form fields: What do you make? | Smallest order you take | Where do you supply? | Website, if you have one | Your name and company | Phone or WhatsApp number
 
-Buttons: [Get a free audit](https://rankyaan.com/contact/) | [Chat on WhatsApp](https://wa.me/917483175339?text=Hi%20Rankyaan%2C%20we%20are%20a%20manufacturer%20and%20would%20like%20a%20free%20audit.)
+Buttons: [Get a free audit](https://rankyaan.com/contact/) | [Chat on WhatsApp](https://wa.me/917483175339?text=Hi%20Rankyaan%2C%20we%20are%20a%20manufacturer%20and%20would%20like%20a%20free%20audit.%20We%20make%3A%20)
 
 Rankyaan, 837, 4th B Cross, 9th Main, HRBR 1st Block, Kalyan Nagar, Bengaluru, Karnataka 560043. [+91 74831 75339](tel:+917483175339). [info@rankyaan.com](mailto:info@rankyaan.com). Monday to Saturday, 10:00 am to 6:30 pm.
 
@@ -334,7 +332,7 @@ Reviewed by Shreyas V Patil. Last updated: 30 December 2026
 
 ## Schema
 
-Paste this once, anywhere in the page's HTML. If you make the page by copying an existing one, delete that page's schema block first, so that this is the only one. Change both dates to the day you publish, and keep them the same as the "Last updated" line on the page.
+Paste this once, anywhere in the page's HTML. If you make the page by copying an existing one, delete that page's schema block first, so that this is the only one. Change `datePublished` and `dateModified` to the day you publish, and keep them the same as the "Last updated" line on the page. Change `lastReviewed` to the day Shreyas reads the page.
 
 ```html
 <script type="application/ld+json">
@@ -606,7 +604,11 @@ Paste this once, anywhere in the page's HTML. If you make the page by copying an
       "jobTitle": "Founder & CEO",
       "worksFor": {
         "@id": "https://rankyaan.com/#organization"
-      }
+      },
+      "sameAs": [
+        "https://in.linkedin.com/in/best-digital-marketing-freelancer",
+        "https://www.eeatminds.in/"
+      ]
     }
   ]
 }
@@ -630,7 +632,7 @@ Add each sentence at the end of the card it names. The link text is different on
 
 ## Before you publish
 
-1. Search "top tiles company" from Bengaluru in a private window, signed out of Google. If Naveen Tile's guide is still the first result, put that day's date in section 1. If it has moved, write the position you see. If it isn't on the first page any more, delete the sentences about that search in sections 1 and 4.
+1. In a private window, signed out of Google, search "top tiles company in india" (used in section 1) and "top tiles company" (used in section 4). Ask someone outside Karnataka to do the same, because the order changes by place. If Naveen Tile's guide is still the first result, put that day's date in. If it has moved, write the position you see. If it isn't on the first page any more, delete the sentence.
 2. Check that your older pages give the same facts about Naveen Tile and Louver Studio as this one, because this page links to them.
 3. Keep the "Reviewed by" line, and `reviewedBy` and `lastReviewed` in the schema, only if Shreyas has read the page.
 
