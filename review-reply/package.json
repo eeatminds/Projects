@@ -1,0 +1,20 @@
+{
+  "name": "review-reply",
+  "version": "1.0.0",
+  "description": "Multi-client platform that replies to Google reviews with AI: sign in with Google, pick a business, turn it on.",
+  "type": "module",
+  "main": "src/server.js",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "express": "5.2.1",
+    "nodemailer": "11.4.1"
+  }
+}
